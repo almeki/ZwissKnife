@@ -69,32 +69,34 @@ ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for 
 
 📖 **[Full User Manual (PDF, 16 pages)](docs/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
 
-## Quick Installation
+## Installation
 
-Download **`ZwissKnife_v2_release.zip`** (and, optionally, the PDF User Manual) from the **GitHub Releases** page, then unzip it.
+**Requirements:** Adobe After Effects CC 2019 (16.0) or newer on macOS or Windows. In After Effects, enable **Settings / Preferences → Scripting & Expressions → Allow Scripts to Write Files and Access Network** (needed for Captions, Save Screenshot, and file utilities).
 
-### macOS
+### Option 1 — Signed `.zxp` package (recommended)
 
-1. Unzip the archive to get the `ZwissKnife` folder.
-2. Open **Terminal**, type `bash` followed by a space, drag `install.sh` into the Terminal window, and press **Return**.
+1. Download **`ZwissKnife-v1.0.0.zxp`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest).
+2. Install it with [Anastasiy's Extension Manager](https://install.anastasiy.com/) or [ZXP/UXP Installer](https://aescripts.com/learn/zxp-installer/) (drag and drop the `.zxp` file).
 3. Fully quit After Effects and open it again.
 4. Open **Window → Extensions → ZwissKnife**.
 
-### Windows
+### Option 2 — Manual ZIP installer (`install.sh` / `install.bat`)
 
-1. Extract the whole ZIP archive first (do not run the installer from inside the ZIP).
-2. Open the `ZwissKnife` folder and double-click `install.bat`.
-3. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
-4. Fully quit After Effects and open it again, then open **Window → Extensions → ZwissKnife**.
+Download **`ZwissKnife-v1.0.0.zip`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest) and extract the archive first.
 
-The installer enables loading of unsigned CEP panels and copies ZwissKnife to:
+- **macOS:** Open **Terminal**, type `bash ` (with a trailing space), drag `install.sh` into the Terminal window, and press **Return**.
+- **Windows:** Extract the whole ZIP archive first (do not run from inside the ZIP), open the `ZwissKnife` folder, and double-click `install.bat`. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
+
+Then fully quit After Effects, reopen it, and go to **Window → Extensions → ZwissKnife**.
+
+The script installer enables CEP `PlayerDebugMode` (CSXS 6–17) and copies ZwissKnife to:
 
 | System | Install location |
 | --- | --- |
 | macOS | `~/Library/Application Support/Adobe/CEP/extensions/com.zwissknife` |
 | Windows | `%APPDATA%\Adobe\CEP\extensions\com.zwissknife` |
 
-To update, run the installer again from the new version. To remove ZwissKnife, run `uninstall.sh` (macOS) or `uninstall.bat` (Windows). Developers on macOS can run `bash install.sh --link` to link the folder instead of copying it. Full details are in [INSTALL.txt](INSTALL.txt).
+To update, install the new `.zxp` or run the installer script from the new version. To remove a script-installed copy, run `uninstall.sh` (macOS) or `uninstall.bat` (Windows). Developers on macOS can run `bash install.sh --link` to symlink the folder instead of copying it. Manual script details are in [INSTALL.txt](INSTALL.txt).
 
 ## Panels
 
@@ -124,7 +126,7 @@ To update, run the installer again from the new version. To remove ZwissKnife, r
 | 15 | **HEVC** | Transparent HEVC (Alpha HEVC) video compression (macOS) |
 | 16 | **Cards** | Staggered card deck cascade generator |
 | 17 | **Filter** | Regex and attribute layer filter with batch actions |
-| 18 | **Captions** | Speech-to-text captions, 8 animations and SRT export |
+| 18 | **Captions** | Speech-to-text captions (bring your own OpenAI, Groq, Deepgram, ElevenLabs, or custom API key), 8 animations and SRT export |
 | 19 | **Duplicator** | True recursive composition and precomp duplicator |
 | 20 | **Sound** | Audio utilities, music cut and sound library (PlugSound) |
 
@@ -134,7 +136,7 @@ Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures 
 
 ## Documentation
 
-The [Full User Manual (PDF)](docs/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each **GitHub Release**.
+The [Full User Manual (PDF)](docs/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each [GitHub Release](https://github.com/almeki/ZwissKnife/releases/latest).
 
 ## Support
 
