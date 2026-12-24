@@ -18,6 +18,49 @@
   <img src="docs/screenshots/carousel.png" alt="Carousel panel" height="400">
 </p>
 
+## See it in action
+
+Real renders straight from After Effects, built with ZwissKnife's own tools.
+
+<table align="center">
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/demos/grid.gif" alt="Grid demo" width="300"><br>
+      <sub><b>Grid</b> — multi-cell layouts with live gap and roundness</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/carousel.gif" alt="Carousel demo" width="300"><br>
+      <sub><b>Carousel</b> — 3D circular orbit of cards</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/slider.gif" alt="Slider demo" width="300"><br>
+      <sub><b>Slider</b> — arc slider with proximity scaling</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="300"><br>
+      <sub><b>Rail + Spring</b> — layers riding a path with spring follow-through</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/easy-bounce.gif" alt="Easy Bounce demo" width="300"><br>
+      <sub><b>Easy Bounce</b> — physics bounce with squash &amp; stretch</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/counter.gif" alt="Counter demo" width="300"><br>
+      <sub><b>Counter</b> — different fonts, spacing stays steady while counting</sub>
+    </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td align="center" width="33%">
+      <img src="docs/demos/captions.gif" alt="Captions demo" width="300"><br>
+      <sub><b>Captions</b> — animated captions with word-by-word highlight</sub>
+    </td>
+    <td></td>
+  </tr>
+</table>
+
 ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
 
 📖 **[Full User Manual (PDF, 16 pages)](docs/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
