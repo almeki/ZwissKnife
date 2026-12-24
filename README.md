@@ -20,8 +20,6 @@
 
 ## See it in action
 
-Real renders straight from After Effects, built with ZwissKnife's own tools.
-
 <table align="center">
   <tr>
     <td align="center" width="25%">
