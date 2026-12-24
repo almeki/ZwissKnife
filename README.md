@@ -76,7 +76,7 @@ ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for 
 ### Option 1 — Signed `.zxp` package (recommended)
 
 1. Download **`ZwissKnife-v1.0.0.zxp`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest).
-2. Install it with [Anastasiy's Extension Manager](https://install.anastasiy.com/) or [ZXP/UXP Installer](https://aescripts.com/learn/zxp-installer/) (drag and drop the `.zxp` file).
+2. Install it with [Anastasiy's Extension Manager](https://install.anastasiy.com/) or [ZXP/UXP Installer](https://aescripts.com/learn/post/zxp-installer/) (drag and drop the `.zxp` file).
 3. Fully quit After Effects and open it again.
 4. Open **Window → Extensions → ZwissKnife**.
 
