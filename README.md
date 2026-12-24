@@ -24,40 +24,40 @@ Real renders straight from After Effects, built with ZwissKnife's own tools.
 
 <table align="center">
   <tr>
-    <td align="center" width="33%">
-      <img src="docs/demos/grid.gif" alt="Grid demo" width="300"><br>
-      <sub><b>Grid</b> — multi-cell layouts with live gap and roundness</sub>
+    <td align="center" width="25%">
+      <img src="docs/demos/grid.gif" alt="Grid demo" width="180"><br>
+      <sub><b>Grid</b> — multi-cell layouts with live gap &amp; roundness</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="docs/demos/carousel.gif" alt="Carousel demo" width="300"><br>
+    <td align="center" width="25%">
+      <img src="docs/demos/carousel.gif" alt="Carousel demo" width="180"><br>
       <sub><b>Carousel</b> — 3D circular orbit of cards</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="docs/demos/slider.gif" alt="Slider demo" width="300"><br>
+    <td align="center" width="25%">
+      <img src="docs/demos/slider.gif" alt="Slider demo" width="180"><br>
       <sub><b>Slider</b> — arc slider with proximity scaling</sub>
     </td>
+    <td align="center" width="25%">
+      <img src="docs/demos/slider-closeup.gif" alt="Slider glow demo" width="180"><br>
+      <sub><b>Slider (Glow)</b> — card focus &amp; outline glow</sub>
+    </td>
   </tr>
   <tr>
-    <td align="center" width="33%">
-      <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="300"><br>
-      <sub><b>Rail + Spring</b> — layers riding a path with spring follow-through</sub>
+    <td align="center" width="25%">
+      <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="180"><br>
+      <sub><b>Rail + Spring</b> — path motion with spring follow-through</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="docs/demos/easy-bounce.gif" alt="Easy Bounce demo" width="300"><br>
+    <td align="center" width="25%">
+      <img src="docs/demos/easy-bounce.gif" alt="Easy Bounce demo" width="180"><br>
       <sub><b>Easy Bounce</b> — physics bounce with squash &amp; stretch</sub>
     </td>
-    <td align="center" width="33%">
-      <img src="docs/demos/counter.gif" alt="Counter demo" width="300"><br>
-      <sub><b>Counter</b> — different fonts, spacing stays steady while counting</sub>
+    <td align="center" width="25%">
+      <img src="docs/demos/counter.gif" alt="Counter demo" width="180"><br>
+      <sub><b>Counter</b> — steady spacing across different fonts</sub>
     </td>
-  </tr>
-  <tr>
-    <td></td>
-    <td align="center" width="33%">
-      <img src="docs/demos/captions.gif" alt="Captions demo" width="300"><br>
-      <sub><b>Captions</b> — animated captions with word-by-word highlight</sub>
+    <td align="center" width="25%">
+      <img src="docs/demos/captions.gif" alt="Captions demo" width="180"><br>
+      <sub><b>Captions</b> — word-by-word animated highlight</sub>
     </td>
-    <td></td>
   </tr>
 </table>
 
