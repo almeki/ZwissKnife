@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pictures group</title>
+    <link rel="stylesheet" href="./css/styles.css?v=306" />
+    <link rel="stylesheet" href="./css/kit.css?v=24" />
+</head>
+<body class="dup-window kit-window pictures-window">
+    <div class="dup-card kit-card">
+        <div class="size-fields pictures-size">
+            <label class="field">
+                <input id="picW" type="text" inputmode="numeric" value="1080" placeholder="1080" autocomplete="off" spellcheck="false" />
+                <span>W</span>
+            </label>
+            <label class="field">
+                <input id="picH" type="text" inputmode="numeric" value="1920" placeholder="1920" autocomplete="off" spellcheck="false" />
+                <span>H</span>
+            </label>
+        </div>
+        <div class="preset-grid seg" id="picPresets">
+            <button type="button" class="preset" data-w="1080" data-h="1920" data-ratio="9x16">9x16</button>
+            <button type="button" class="preset" data-w="1080" data-h="1080" data-ratio="1x1">1x1</button>
+            <button type="button" class="preset" data-w="1080" data-h="1350" data-ratio="4x5">4x5</button>
+            <button type="button" class="preset" data-w="1920" data-h="1080" data-ratio="16x9">16x9</button>
+        </div>
+        <div class="link-row" id="linkRow">
+            <label class="field link-index">
+                <input id="batchIndex" type="text" inputmode="numeric" value="1" maxlength="4" autocomplete="off" spellcheck="false" data-tip="Index. Shift ±10" />
+                <span>Idx</span>
+            </label>
+            <button id="fitComps" class="apply-btn" type="button" data-tip="Fit comps">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7,17V1H5V5H1V7H5V17A2,2 0 0,0 7,19H17V23H19V19H23V17H7M17,15H19V7C19,5.89 18.1,5 17,5H9V7H17V15Z"/></svg>
+                <span>Fit</span>
+            </button>
+            <button id="zoomApply" class="apply-btn" type="button" data-tip="Zoom and move">Transform</button>
+            <button id="sendApply" class="apply-btn" type="button" data-tip="Copy into the batch">Send</button>
+            <button id="clearApply" class="apply-btn" type="button" data-tip="Keep the picture">Clear</button>
+            <button id="removeApply" class="icon-btn" type="button" aria-label="Remove" data-tip="Delete from the batch">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/></svg>
+            </button>
+        </div>
+        <div id="picStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/pictures.js?v=3"></script>
+</body>
+</html>

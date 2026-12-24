@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carousel</title>
+    <link rel="stylesheet" href="./css/styles.css?v=4" />
+</head>
+<body>
+<div class="app">
+    <section class="block">
+        <div class="block-head">
+            <span>Orbit</span>
+            <span id="sub" class="block-info"></span>
+        </div>
+        <div class="stage" id="stage">
+            <svg id="board" viewBox="-120 -50 240 100" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="fields">
+            <label>Radius
+                <input id="radius" inputmode="decimal" spellcheck="false" data-tip="Orbit radius around the center, px. Shift ±10" />
+            </label>
+            <label>Depth
+                <input id="depth" inputmode="decimal" spellcheck="false" data-tip="How far the sides sit back, px. Shift ±10" />
+            </label>
+            <label>Pull
+                <input id="pull" inputmode="decimal" spellcheck="false" data-tip="Front card flies toward camera, px. Shift ±10" />
+            </label>
+            <label>Turn
+                <input id="turn" inputmode="decimal" spellcheck="false" data-tip="Angle of the back cards, degrees. 0 is straight, facing camera. Shift ±10" />
+            </label>
+        </div>
+        <div class="fields">
+            <label>Grow
+                <input id="grow" inputmode="decimal" spellcheck="false" data-tip="Extra size on the front card. Shift ±10" />
+            </label>
+            <label>Opacity
+                <input id="opacity" inputmode="decimal" spellcheck="false" data-tip="Opacity of the back cards. 100 is solid, 0 is hidden. Shift ±10" />
+            </label>
+            <label>Lag
+                <input id="lag" inputmode="decimal" spellcheck="false" data-tip="Frames between trailing cards. Shift ±10" />
+            </label>
+            <label>Scroll
+                <input id="scroll" inputmode="decimal" spellcheck="false" data-tip="Which card is in front. Wraps around. Shift ±10" />
+            </label>
+        </div>
+        <div class="fields">
+            <label>Saturation
+                <input id="sat" inputmode="decimal" spellcheck="false" data-tip="Saturation of the side cards. Shift ±10" />
+            </label>
+            <label>Blur
+                <input id="blur" inputmode="decimal" spellcheck="false" data-tip="Blur of the side cards, px. Shift ±10" />
+            </label>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head"><span>Move</span></div>
+        <div class="timing">
+            <label>Visible
+                <input id="visible" inputmode="numeric" spellcheck="false" data-tip="How many seats on the circle. One card in front, extras pass under it. Shift ±10" />
+            </label>
+            <label>Hold
+                <input id="hold" inputmode="numeric" spellcheck="false" data-tip="Pause on a card, frames. Shift ±10" />
+            </label>
+            <label>Move
+                <input id="move" inputmode="numeric" spellcheck="false" data-tip="Travel length, frames. Shift ±10" />
+            </label>
+            <label>Fade
+                <input id="fade" inputmode="numeric" spellcheck="false" data-tip="Fade to still when leaving the front, frames. Shift ±10" />
+            </label>
+        </div>
+        <div class="block-head">
+            <button type="button" id="playToggle" class="run-toggle" aria-pressed="true" aria-label="Play" data-tip="Front card plays if it has video"><span class="run-knob"></span></button>
+            <span>Play</span>
+            <button type="button" id="resetToggle" class="run-toggle" aria-pressed="true" aria-label="Reset" data-tip="On swipe, return to the first frame. Off holds the current frame"><span class="run-knob"></span></button>
+            <span>Reset</span>
+        </div>
+        <div class="order">
+            <button type="button" id="swipeBack" class="order-btn" data-tip="Previous card, around the orbit" aria-label="Previous">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+            </button>
+            <button type="button" id="swipe" class="order-btn" data-tip="Next card, around the orbit" aria-label="Next">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+            </button>
+        </div>
+        <div class="actions">
+            <button type="button" id="place" class="apply-btn" data-tip="Put selected layers on the orbit">Create</button>
+            <button type="button" id="add" class="icon-btn plus" data-tip="Add a card" aria-label="Add card"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg></button>
+            <button type="button" id="less" class="icon-btn minus" data-tip="Remove the selected card" aria-label="Remove card"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H5V11H19V13Z"/></svg></button>
+            <button type="button" id="keep" class="icon-btn keep" data-tip="Save as the default" aria-label="Save defaults"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z"/></svg></button>
+            <button type="button" id="remove" class="icon-btn" data-tip="Clear the orbit" aria-label="Clear orbit">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div id="status" class="status"></div>
+        <span class="ver">1.10</span>
+        <button type="button" id="reload" class="reload-btn" data-tip="Reload panel" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="dot" class="dot" title="Not connected"></span>
+    </footer>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="./js/CSInterface.js?v=2"></script>
+<script src="./js/host-guard.js?v=2" data-probe="carouselPing" data-host="host/index.jsx"></script>
+<script src="./js/orbit.js?v=16"></script>
+<script src="./js/main.js?v=14"></script>
+</body>
+</html>

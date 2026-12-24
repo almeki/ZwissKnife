@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Align</title>
+    <link rel="stylesheet" href="./css/styles.css?v=35" />
+</head>
+<body>
+<div class="app" id="app">
+    <div class="stack">
+        <div class="block">
+        <div class="btn-row" id="rowAlign"></div>
+        <i class="sep" aria-hidden="true"></i>
+        <div class="btn-row" id="rowDist"></div>
+        <i class="sep" aria-hidden="true"></i>
+        <div class="btn-row" id="rowMix"></div>
+        <i class="sep" aria-hidden="true"></i>
+        <div class="key-row" id="keyRow">
+            <div class="key-tools">
+                <button id="keyToggle" class="btn key-toggle" type="button" data-tip="Top layer stays put"></button>
+                <button id="gapToggle" class="btn key-toggle" type="button" data-tip="Equal gaps. Uses the number"></button>
+            </div>
+            <label class="key-field" id="keyField" data-tip="Distance from the key layer, in pixels">
+                <button id="keyMinus" class="step" type="button" data-tip="−1 px. Shift 10, Alt 0.1" aria-label="Decrease spacing">−</button>
+                <input id="keySpacing" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="" aria-label="Distance from the key layer" />
+                <button id="keyPlus" class="step" type="button" data-tip="+1 px. Shift 10, Alt 0.1" aria-label="Increase spacing">+</button>
+            </label>
+        </div>
+        <i class="sep" aria-hidden="true"></i>
+        <div class="btn-row" id="rowGuides" role="group" aria-label="Guides">
+            <button type="button" class="btn guide" data-guide="around" data-tip="Guides around" aria-label="Add Guides Around">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path class="guide-line" d="M7.5 4.5v16M17.5 4.5v16M4.5 7.5h16M4.5 17.5h16" stroke-width="1" stroke-linecap="round"/><rect x="9" y="9" width="7" height="7" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="left" data-tip="Guides left" aria-label="Add Guides Left">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="9" y="8" width="9" height="9" rx="1" fill="currentColor"/><path class="guide-line" d="M7.5 4.5v16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="right" data-tip="Guides right" aria-label="Add Guides Right">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="7" y="8" width="9" height="9" rx="1" fill="currentColor"/><path class="guide-line" d="M17.5 4.5v16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="top" data-tip="Guides top" aria-label="Add Guides Top">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="8" y="9" width="9" height="9" rx="1" fill="currentColor"/><path class="guide-line" d="M4.5 7.5h16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="bottom" data-tip="Guides bottom" aria-label="Add Guides Bottom">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="8" y="7" width="9" height="9" rx="1" fill="currentColor"/><path class="guide-line" d="M4.5 17.5h16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="center" data-tip="Guides center" aria-label="Add Guides Center">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M9 8h2v9H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM14 8h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-2V8z" fill="currentColor"/><path class="guide-line" d="M12.5 4.5v16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="middle" data-tip="Guides middle" aria-label="Add Guides Middle">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M9 8h7a1 1 0 0 1 1 1v2H8V9a1 1 0 0 1 1-1zM8 14h9v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2z" fill="currentColor"/><path class="guide-line" d="M4.5 12.5h16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="anchor" data-tip="Guides anchor" aria-label="Add Guides Anchor">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M9 8h2v3H8V9a1 1 0 0 1 1-1zM14 8h2a1 1 0 0 1 1 1v2h-3V8zM8 14h3v3H9a1 1 0 0 1-1-1v-2zM14 14h3v2a1 1 0 0 1-1 1h-2v-3z" fill="currentColor"/><path class="guide-line" d="M4.5 12.5h16M12.5 4.5v16" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="btn guide" data-guide="clear" data-tip="Clear Guides" aria-label="Clear Guides">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M3.5 8.5h8M6.5 8.5V6.5h2v2M4.5 10.5v7h6v-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 10.5v5M8.5 10.5v5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path class="guide-line" d="M15.5 5.5v14M19.5 5.5v14M13.5 7.5h8M13.5 17.5h8" stroke-width="1" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <footer class="foot">
+        <span id="status" class="status">Align to comp</span>
+        <button id="panelReload" class="reload" type="button" data-tip="Reload panel" aria-label="Reload panel">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" title="Not connected"></span>
+    </footer>
+        </div>
+    </div>
+</div>
+<script src="./js/CSInterface.js"></script>
+<script src="./js/host-guard.js?v=2" data-probe="zkAlignPing"></script>
+<script src="./js/icons.js?v=3"></script>
+<script src="./js/main.js?v=38"></script>
+</body>
+</html>

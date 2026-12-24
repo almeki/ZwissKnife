@@ -1,0 +1,88 @@
+# ZwissKnife
+
+**All-in-one Adobe After Effects CEP toolkit — 20 integrated motion-design panels and 15 Layers child windows in a single workspace. Free & open-source for the Zcash community and motion designers.**
+
+<p align="center">
+  <img src="docs/screenshots/main.png" alt="Main panel" height="400">
+  &nbsp;
+  <img src="docs/screenshots/layers.png" alt="Layers panel" height="400">
+  &nbsp;
+  <img src="docs/screenshots/carousel.png" alt="Carousel panel" height="400">
+</p>
+
+ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
+
+📖 **[Full User Manual (PDF, 16 pages)](docs/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
+
+## Quick Installation
+
+Download **`ZwissKnife_v2_release.zip`** (and, optionally, the PDF User Manual) from the **GitHub Releases** page, then unzip it.
+
+### macOS
+
+1. Unzip the archive to get the `ZwissKnife` folder.
+2. Open **Terminal**, type `bash` followed by a space, drag `install.sh` into the Terminal window, and press **Return**.
+3. Fully quit After Effects and open it again.
+4. Open **Window → Extensions → ZwissKnife**.
+
+### Windows
+
+1. Extract the whole ZIP archive first (do not run the installer from inside the ZIP).
+2. Open the `ZwissKnife` folder and double-click `install.bat`.
+3. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
+4. Fully quit After Effects and open it again, then open **Window → Extensions → ZwissKnife**.
+
+The installer enables loading of unsigned CEP panels and copies ZwissKnife to:
+
+| System | Install location |
+| --- | --- |
+| macOS | `~/Library/Application Support/Adobe/CEP/extensions/com.zwissknife` |
+| Windows | `%APPDATA%\Adobe\CEP\extensions\com.zwissknife` |
+
+To update, run the installer again from the new version. To remove ZwissKnife, run `uninstall.sh` (macOS) or `uninstall.bat` (Windows). Developers on macOS can run `bash install.sh --link` to link the folder instead of copying it. Full details are in [INSTALL.txt](INSTALL.txt).
+
+## Panels
+
+### Core panels (tabs 1–11)
+
+| # | Panel | What it does |
+| --- | --- | --- |
+| 1 | **Main** | Comp sizing, background color, template renamer, project organizer |
+| 2 | **Layers** | 5×5 anchor grid, timing, easing, shapes, PathPro, CamRig, interpolation, loops, animation, text, expressions |
+| 3 | **Markers** | Shift, stagger, randomize and slot named markers |
+| 4 | **Grid** | Multi-cell video and image layouts (Grid, Pair, Stack) |
+| 5 | **Zones** | Social-media safe-zone overlays (TikTok, Reels, Shorts, Ads) |
+| 6 | **Loop** | One-click keyframe, clip, wiggle, spin and orbit loops |
+| 7 | **Wiggle** | Visual wiggle generator with seamless loop and fps steps |
+| 8 | **Spring** | Spring-physics follow-through with XY pad and baking |
+| 9 | **Rail** | Attach and distribute layers along a path |
+| 10 | **Tween** | Extrapolate and in-between copies with a custom ease curve |
+| 11 | **Fly** | Echo-based multi-copy flight along a Start→End path |
+
+### Guest panels (tabs 12–20)
+
+| # | Panel | What it does |
+| --- | --- | --- |
+| 12 | **Align** | Horizontal align, distribute, key-layer spacing and guides |
+| 13 | **Slider** | 2D/3D arc carousel with proximity and outline glow |
+| 14 | **Carousel** | 3D circular orbit card carousel |
+| 15 | **HEVC** | Transparent HEVC (Alpha HEVC) video compression (macOS) |
+| 16 | **Cards** | Staggered card deck cascade generator |
+| 17 | **Filter** | Regex and attribute layer filter with batch actions |
+| 18 | **Captions** | Speech-to-text captions, 8 animations and SRT export |
+| 19 | **Duplicator** | True recursive composition and precomp duplicator |
+| 20 | **Sound** | Audio utilities, music cut and sound library (PlugSound) |
+
+### Layers child windows (15)
+
+Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures Group · Delayer · Bounce · Find & Replace Text · Replace Fonts · Split Text · Text Reveal · Highlight Text · Find & Replace Expressions · Add Expression · Create New Object
+
+## Documentation
+
+The [Full User Manual (PDF)](docs/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each **GitHub Release**.
+
+## License
+
+ZwissKnife is released under the [MIT License](LICENSE).
+
+Third-party assets are credited in [NOTICE.txt](NOTICE.txt): the panel includes icon paths from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Pictogrammers), licensed under the Apache License 2.0.

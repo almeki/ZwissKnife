@@ -1,0 +1,578 @@
+#tabMarkers.tab-pane.is-on {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+#tabMarkers { --live: #45c46a; --accent-soft: #151f2c; }
+
+#tabMarkers button,
+#tabMarkers input { font: inherit; color: inherit; }
+#tabMarkers button {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+#tabMarkers button:focus,
+#tabMarkers input:focus { outline: none; }
+#tabMarkers input { user-select: text; -webkit-user-select: text; }
+#tabMarkers .block {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+#tabMarkers .block.is-hidden { display: none; }
+#tabMarkers .block-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 14px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+#tabMarkers .block-head::after {
+    content: "";
+    order: 1;
+    flex: 1;
+    min-width: 12px;
+    height: 1px;
+    background: var(--line);
+}
+#tabMarkers .sel-n {
+    order: 2;
+    flex: none;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+#tabMarkers .wand {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 30px;
+    height: 26px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-in);
+    color: var(--icon);
+    cursor: pointer;
+}
+#tabMarkers .wand svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    stroke: none;
+}
+#tabMarkers .wand:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .wand.pending {
+    border-color: transparent;
+    color: #fff;
+    background:
+        radial-gradient(95% 85% at 0% 0%, #90c29a 0%, transparent 62%),
+        radial-gradient(90% 80% at 100% 0%, #a798cc 0%, transparent 60%),
+        radial-gradient(95% 90% at 0% 100%, #5e9af8 0%, transparent 64%),
+        radial-gradient(100% 95% at 100% 100%, #cb70b1 0%, transparent 66%),
+        linear-gradient(155deg, #8eb4b6 0%, #7aa3d8 46%, #8688ee 100%);
+}
+#tabMarkers .wand.pending:hover {
+    border-color: transparent;
+    color: #fff;
+}
+#tabMarkers .wand:disabled { opacity: 0.4; }
+#tabMarkers .num { display: block; min-width: 0; }
+#tabMarkers .pair {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+}
+#tabMarkers .pair .num { min-width: 0; }
+#tabMarkers .pair .stepper { width: 100%; }
+#tabMarkers .action-row {
+    --gutter: 28px;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+#tabMarkers .action-row .radios {
+    flex: none;
+    gap: 6px;
+}
+#tabMarkers .action-row .counts {
+    flex: 1;
+    min-width: 0;
+}
+#tabMarkers .counts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+#tabMarkers .count {
+    display: grid;
+    grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+    grid-template-rows: auto 30px;
+    row-gap: 3px;
+    min-width: 0;
+}
+#tabMarkers .count-name {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+#tabMarkers .count .stepper {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+}
+#tabMarkers .radios {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    min-width: 0;
+}
+#tabMarkers .preset.radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 11px;
+}
+#tabMarkers .preset.radio.on {
+    border-color: transparent;
+    background: transparent;
+    color: #fff;
+}
+#tabMarkers .pip {
+    position: relative;
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border: 1px solid #6a6a6a;
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+#tabMarkers .preset.radio.on .pip { border-color: var(--accent); }
+#tabMarkers .preset.radio.on .pip::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+#tabMarkers .stepper {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+}
+#tabMarkers .stepper:focus-within { border-color: var(--accent); }
+#tabMarkers .stepper input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    color: #f0f0f0;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+#tabMarkers .step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 20px;
+    margin: 0 3px;
+    padding: 0;
+    align-self: center;
+    border: 1px solid #5a5a5a;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--icon);
+    font-size: 14px;
+    line-height: 1;
+}
+#tabMarkers .step:hover {
+    border-color: var(--accent);
+    color: #fff;
+}
+#tabMarkers .step:disabled { opacity: 0.4; }
+#tabMarkers .step svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    fill: none;
+    stroke: currentColor;
+}
+#tabMarkers .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 2px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+}
+#tabMarkers .preset {
+    min-width: 0;
+    height: 100%;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+#tabMarkers .preset:hover:not(.radio) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .preset.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+#tabMarkers .act {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 62px;
+    padding: 6px 2px 5px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+    color: var(--muted);
+}
+#tabMarkers .act svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    fill: currentColor;
+}
+#tabMarkers .act .play { fill: currentColor; opacity: 0.28; }
+#tabMarkers .act .dot { fill: currentColor; opacity: 0.38; }
+#tabMarkers .actions.is-bottom .dot.bot,
+#tabMarkers .actions:not(.is-bottom) .dot.top { fill: var(--accent); opacity: 1; }
+#tabMarkers .act span {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0;
+}
+#tabMarkers .act:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .act:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+#tabMarkers .inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    min-height: 26px;
+    align-items: center;
+}
+#tabMarkers .inside .chip {
+    max-width: 100%;
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-in);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#tabMarkers .inside .chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .inside .empty {
+    color: var(--muted);
+    font-size: 11px;
+}
+#tabMarkers #insideTitle {
+    max-width: 80%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#tabMarkers .marks {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+}
+#tabMarkers .mark,
+#tabMarkers .op,
+#tabMarkers .slot-name {
+    height: 26px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-in);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+#tabMarkers .mark {
+    min-width: 0;
+    padding: 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#tabMarkers .marks.armed .mark {
+    border-color: #3d4d60;
+    background: #171e27;
+    color: #d5dde6;
+}
+#tabMarkers .marks.armed .mark:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .mark.flash {
+    animation: mark-out 0.7s ease forwards;
+}
+#tabMarkers .mark.saved {
+    animation: mark-saved 0.7s ease forwards;
+}
+@keyframes mark-out {
+    0%, 45% {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: #fff;
+    }
+    100% {
+        border-color: var(--line);
+        background: var(--bg-in);
+        color: var(--muted);
+    }
+}
+@keyframes mark-saved {
+    0%, 45% {
+        border-color: var(--live);
+        background: #16301f;
+        color: #fff;
+    }
+    100% {
+        border-color: var(--line);
+        background: var(--bg-in);
+        color: var(--muted);
+    }
+}
+#tabMarkers .mark:hover,
+#tabMarkers .op:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .name-row {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-in);
+}
+#tabMarkers .name-row.armed { border-color: var(--accent); }
+#tabMarkers .slot-name {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0 8px;
+    color: #f0f0f0;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-align: center;
+}
+#tabMarkers .slot-name:focus { border-color: transparent; }
+#tabMarkers .slot-name::placeholder {
+    color: var(--muted);
+    font-weight: 700;
+}
+#tabMarkers .slot-name[readonly] { cursor: pointer; }
+#tabMarkers .name-ok {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 22px;
+    height: 20px;
+    margin-right: 3px;
+    padding: 0;
+    border: 1px solid #5a5a5a;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--icon);
+}
+#tabMarkers .name-row.armed .name-ok { display: flex; }
+#tabMarkers .name-ok svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+}
+#tabMarkers .name-ok:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .name-row.armed .name-ok:not(:disabled) {
+    border-color: var(--live);
+    color: var(--live);
+}
+#tabMarkers .name-ok:disabled { opacity: 0.35; }
+#tabMarkers .ops {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+#tabMarkers #assign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+#tabMarkers #assign svg { display: block; width: 16px; height: 16px; }
+#tabMarkers #assign:hover,
+#tabMarkers #assign.on {
+    border-color: #2f7a47;
+    background: #15261b;
+    color: #8be0a4;
+}
+#tabMarkers #delMarker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+#tabMarkers #delMarker svg { display: block; width: 14px; height: 14px; }
+#tabMarkers #delMarker:hover {
+    border-color: #ff8a8a;
+    background: var(--bg-in);
+    color: #ff8a8a;
+}
+#tabMarkers .op:hover,
+#tabMarkers .op.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabMarkers .op:disabled { opacity: 0.4; }
+#tabMarkers .ver {
+    flex: none;
+    font-size: 10px;
+    color: #6a6a6a;
+}
+#tabMarkers .status {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+#tabMarkers .status.ok { color: var(--live); }
+#tabMarkers .status.err { color: #ff8d8d; }
+#tabMarkers .reload-btn {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--icon);
+}
+#tabMarkers .reload-btn svg { display: block; width: 12px; height: 12px; }
+#tabMarkers .reload-btn:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-soft);
+}
+#tabMarkers .dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5a5a5a;
+}
+#tabMarkers .dot.on { background: var(--live); }
+#tabMarkers .dot.bad { background: #e25b4a; }
+#tabMarkers .tip {
+    position: fixed;
+    z-index: 30;
+    max-width: 240px;
+    padding: 5px 8px;
+    border: 1px solid #343434;
+    border-radius: 8px;
+    background: #202020;
+    color: #d2d2d2;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    font-size: 11px;
+    line-height: 1.35;
+    pointer-events: none;
+}
+#tabMarkers .tip[hidden] { display: none; }

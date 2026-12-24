@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Highlight Text</title>
+    <link rel="stylesheet" href="./css/styles.css?v=251" />
+    <link rel="stylesheet" href="./css/kit.css?v=32" />
+</head>
+<body class="dup-window kit-window highlight-window">
+    <div class="dup-card kit-card highlight-card">
+        <div class="highlight-top">
+            <fieldset class="highlight-box highlight-style">
+                <legend>Style</legend>
+                <button type="button" class="highlight-style-btn" data-style="underline" aria-pressed="false">
+                    <span class="hi-preview hi-preview-underline">Underline</span>
+                </button>
+                <button type="button" class="highlight-style-btn is-on" data-style="scribble" aria-pressed="true">
+                    <span class="hi-preview hi-preview-scribble">Scribble<svg viewBox="0 0 72 8" aria-hidden="true"><path d="M1 4.4c5.2-2.8 9.4 2.4 14.8.1 4.8-2 8.2 2.5 13.4.2 4.7-2.1 8.3 2.4 13.4.3 4.6-1.9 8.4 2.3 13.2.2 3.6-1.6 7.2 1.8 11.2.2"/></svg></span>
+                </button>
+                <button type="button" class="highlight-style-btn" data-style="textbox" aria-pressed="false">
+                    <span class="hi-preview hi-preview-textbox">Textbox</span>
+                </button>
+                <button type="button" class="highlight-style-btn" data-style="marker" aria-pressed="false">
+                    <span class="hi-preview hi-preview-marker">Marker</span>
+                </button>
+            </fieldset>
+            <div class="highlight-side">
+                <fieldset class="highlight-box highlight-options">
+                    <legend>Options</legend>
+                    <div class="highlight-color-row">
+                        <label class="highlight-check">
+                            <input id="hiShape" type="checkbox" checked />
+                            <span>Shape</span>
+                        </label>
+                        <input id="hiSwatch" class="highlight-swatch" type="color" value="#FFAE00" />
+                        <span class="highlight-hash">#</span>
+                        <input id="hiColor" class="highlight-hex" type="text" value="FFAE00" maxlength="6" spellcheck="false" />
+                    </div>
+                    <div class="highlight-color-row">
+                        <label class="highlight-check">
+                            <input id="hiRecolor" type="checkbox" checked />
+                            <span>Text colour</span>
+                        </label>
+                        <input id="hiTextSwatch" class="highlight-swatch" type="color" value="#000000" />
+                        <span class="highlight-hash">#</span>
+                        <input id="hiTextColor" class="highlight-hex" type="text" value="000000" maxlength="6" spellcheck="false" />
+                    </div>
+                    <div class="highlight-nums" id="hiStrokeRow">
+                        <label>Stroke: <input id="hiStroke" type="number" value="5" step="1" /></label>
+                        <label>Offset: <input id="hiOffset" type="number" value="0" step="1" /></label>
+                    </div>
+                    <div class="highlight-nums" id="hiMarginRow" hidden>
+                        <label>Margin: <input id="hiMarginW" type="number" value="10" step="1" /></label>
+                        <label>Height: <input id="hiMarginH" type="number" value="10" step="1" /></label>
+                    </div>
+                </fieldset>
+                <button type="button" class="apply-btn main-btn" id="hiApply">Generate Highlight</button>
+            </div>
+        </div>
+        <div id="hiStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/highlight-text.js?v=5"></script>
+</body>
+</html>

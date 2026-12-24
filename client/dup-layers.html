@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duplicate Layers</title>
+    <link rel="stylesheet" href="./css/styles.css?v=227" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window">
+    <div class="dup-card">
+        <div class="dup-grid">
+            <label class="field"><input id="dupCount" type="text" inputmode="numeric" value="1" /><span>N</span></label>
+            <label class="field"><input id="dupX" type="text" inputmode="decimal" value="0" /><span>X</span></label>
+            <label class="field"><input id="dupY" type="text" inputmode="decimal" value="0" /><span>Y</span></label>
+            <label class="field"><input id="dupZ" type="text" inputmode="decimal" value="0" /><span>Z</span></label>
+            <label class="field"><input id="dupRot" type="text" inputmode="decimal" value="0" /><span>°</span></label>
+            <label class="field"><input id="dupScale" type="text" inputmode="decimal" value="0" /><span>%</span></label>
+            <label class="field"><input id="dupOpacity" type="text" inputmode="decimal" value="0" /><span>Op</span></label>
+            <label class="field"><input id="dupFrames" type="text" inputmode="decimal" value="0" /><span>f</span></label>
+        </div>
+        <select id="dupParent">
+            <option value="0">No parenting</option>
+            <option value="1">Parent to original</option>
+            <option value="2">Chain copies</option>
+        </select>
+        <label class="check dup-above"><input id="dupAbove" type="checkbox" /><span>Copies above the original</span></label>
+        <div class="modal-actions dup-actions">
+            <button id="dupReset" class="apply-btn" type="button">Reset</button>
+            <button id="dupApply" class="apply-btn" type="button">Duplicate</button>
+        </div>
+        <div id="dupStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/dup-layers.js?v=1"></script>
+</body>
+</html>

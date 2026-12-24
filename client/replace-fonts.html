@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Replace Fonts</title>
+    <link rel="stylesheet" href="./css/styles.css?v=251" />
+    <link rel="stylesheet" href="./css/kit.css?v=24" />
+</head>
+<body class="dup-window kit-window fonts-window">
+    <div class="dup-card kit-card fonts-card">
+        <div class="fonts-top">
+            <fieldset class="fonts-box">
+                <legend>Font</legend>
+                <label class="fonts-row">
+                    <span>Find</span>
+                    <select id="fontFind"></select>
+                </label>
+                <label class="fonts-row">
+                    <span>Replace</span>
+                    <select id="fontFamily"></select>
+                </label>
+                <label class="fonts-row fonts-row-style">
+                    <span></span>
+                    <select id="fontStyle"></select>
+                </label>
+            </fieldset>
+            <fieldset class="fonts-box">
+                <legend>Search in</legend>
+                <select id="fontScope">
+                    <option value="layers">Selected Layers</option>
+                    <option value="comp" selected>Active Composition</option>
+                    <option value="comps">Selected Compositions</option>
+                    <option value="project">Entire Project</option>
+                </select>
+                <label class="fonts-check">
+                    <input id="fontNested" type="checkbox" checked />
+                    <span>Include precomps</span>
+                </label>
+            </fieldset>
+        </div>
+        <div class="fonts-table">
+            <div class="fonts-head">
+                <span>Comp</span>
+                <span>Layer</span>
+                <span>Where</span>
+            </div>
+            <div id="fontHits" class="fonts-body"><div class="kit-empty">No text layers</div></div>
+        </div>
+        <div class="fonts-foot">
+            <div id="fontStatus" class="status dup-status"></div>
+            <button type="button" class="apply-btn" id="fontReplaceBtn">Replace</button>
+        </div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/replace-fonts.js?v=2"></script>
+</body>
+</html>

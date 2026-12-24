@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find and Replace Text</title>
+    <link rel="stylesheet" href="./css/styles.css?v=251" />
+    <link rel="stylesheet" href="./css/kit.css?v=23" />
+</head>
+<body class="dup-window kit-window">
+    <div class="dup-card kit-card">
+        <textarea id="textFind" class="kit-area" rows="2" placeholder="Find" autocomplete="off" spellcheck="false"></textarea>
+        <textarea id="textReplace" class="kit-area" rows="2" placeholder="Replace" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" class="apply-btn" id="textFindBtn">Find</button>
+        <select id="textScope">
+            <option value="layers" selected>Selected text layers</option>
+            <option value="comp">Active composition</option>
+            <option value="comps">Selected compositions</option>
+            <option value="project">Entire project</option>
+        </select>
+        <div class="kit-checks">
+            <label class="check"><input id="textCase" type="checkbox" /><span>Match case</span></label>
+            <label class="check"><input id="textWord" type="checkbox" /><span>Not inside words</span></label>
+        </div>
+        <div id="textHits" class="kit-list"><div class="kit-empty">Find to list text layers</div></div>
+        <div class="kit-actions">
+            <button type="button" class="apply-btn main-btn is-quiet" id="textReplaceAll">Replace All</button>
+        </div>
+        <div id="textFindStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/find-replace-text.js?v=1"></script>
+</body>
+</html>

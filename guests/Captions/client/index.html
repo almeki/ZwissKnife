@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Captions</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <link rel="stylesheet" href="./css/styles.css?v=56" />
+</head>
+<body>
+<div id="app">
+    <header>
+        <nav class="tabs">
+            <button type="button" class="tab active" data-view="captions">Captions</button>
+            <button type="button" class="tab" data-view="animate">Animate</button>
+            <button type="button" class="tab" data-view="settings">Settings</button>
+        </nav>
+    </header>
+
+    <div class="content on-captions">
+        <section class="view active" id="view-captions">
+            <div class="tool-row">
+                <div>
+                    <label class="field" for="language">Language</label>
+                    <select id="language">
+                        <option value="auto">Auto</option>
+                        <option value="en">English</option>
+                        <option value="ru">Russian</option>
+                        <option value="es">Spanish</option>
+                        <option value="pt">Portuguese</option>
+                        <option value="fr">French</option>
+                        <option value="de">German</option>
+                        <option value="it">Italian</option>
+                        <option value="ko">Korean</option>
+                        <option value="ja">Japanese</option>
+                        <option value="zh">Chinese</option>
+                        <option value="uk">Ukrainian</option>
+                        <option value="pl">Polish</option>
+                        <option value="tr">Turkish</option>
+                        <option value="ar">Arabic</option>
+                        <option value="hi">Hindi</option>
+                        <option value="nl">Dutch</option>
+                        <option value="sv">Swedish</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field" for="wordLimit">Words</label>
+                    <input id="wordLimit" type="number" min="1" max="20" step="1" />
+                </div>
+                <div>
+                    <label class="field" for="maxLines">Lines</label>
+                    <input id="maxLines" type="number" min="1" max="8" step="1" />
+                </div>
+                <div>
+                    <label class="field">Layout</label>
+                    <div id="layoutSeg" class="seg">
+                        <button type="button" data-value="layers" title="One text layer per caption">Layers</button>
+                        <button type="button" data-value="single" title="One text layer driven by markers">One</button>
+                    </div>
+                    <select id="layout" class="hidden" aria-hidden="true" tabindex="-1">
+                        <option value="layers">Layers</option>
+                        <option value="single">One layer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="checks">
+                <label class="check"><input id="punctuation" type="checkbox" /><span>Punctuation</span></label>
+                <label class="check"><input id="workArea" type="checkbox" /><span>Work area</span></label>
+                <label class="check"><input id="replace" type="checkbox" /><span>Replace previous</span></label>
+            </div>
+
+            <div class="head"><span>Transcript</span><span id="logStatus"></span></div>
+            <p class="hint" id="previewCount"></p>
+            <textarea class="preview" id="preview" spellcheck="true" placeholder="No transcript yet." readonly></textarea>
+
+            <div class="actions">
+                <button id="btnTranscribe" class="main" type="button">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h1M4.5 5.5v5M7 3v10M9.5 5v6M12 6.5v3M14 8h0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    <span>Transcribe</span>
+                </button>
+                <div class="split">
+                    <button id="btnPlace" class="soft" type="button" disabled>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.4"/><path d="M4.5 9.5h7M5.5 11.5h5"/></g></svg>
+                        <span>Place captions</span>
+                    </button>
+                    <button id="btnSrt" class="soft" type="button" disabled>
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 1.8h5.5L12.5 5v9.2H4Z"/><path d="M9.5 1.8V5h3"/><path d="M6 8.5h4.5M6 11h3"/></g></svg>
+                        <span>Export SRT</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="view-animate">
+            <div class="util-grid" id="animGrid">
+                <button type="button" class="util-tile" data-anim="fade" title="The active word rises and takes the highlight color.">
+                    <span class="pv pv-fade"><i>Word</i><i>by</i><i>word</i></span>
+                    <span class="name">Rise</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="bubble" title="A shape follows the active word. Adds a [Bubble] layer.">
+                    <span class="pv pv-bubble"><i>Word</i><i>by</i><i>word</i></span>
+                    <span class="name">Bubble</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="type" title="Types the marker text. No extra layer.">
+                    <span class="pv pv-type"><b>Type captions</b><s></s></span>
+                    <span class="name">Type</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="color" title="The active word takes the highlight color.">
+                    <span class="pv pv-color"><i>Word</i><i>by</i><i>word</i></span>
+                    <span class="name">Color</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="wiggle" title="Wiggles position and rotation.">
+                    <span class="pv pv-wiggle">Make it shake</span>
+                    <span class="name">Wiggle</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="fill" title="Words turn the highlight color and stay.">
+                    <span class="pv pv-fill"><i>Make</i><i>it</i><i>fill</i></span>
+                    <span class="name">Fill</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="letters" title="Highlight sweeps one character at a time.">
+                    <span class="pv pv-letters"><b>Fill each one</b><b>Fill each one</b></span>
+                    <span class="name">Letters</span>
+                </button>
+                <button type="button" class="util-tile" data-anim="scale" title="The active word scales up.">
+                    <span class="pv pv-scale"><i>Make</i><i>it</i><i>pop</i></span>
+                    <span class="name">Pop</span>
+                </button>
+                <button type="button" class="util-tile util-tile-remove" data-anim="reset" title="Remove the animation, the bubble, and the control null. Caption text stays.">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 4.2h10.4M6.2 4.2V2.6h3.6v1.6M4.2 4.2l.7 9.2h6.2l.7-9.2M6.8 6.6v4.6M9.2 6.6v4.6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Remove animation</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="view" id="view-settings">
+            <div class="head"><span>Provider</span></div>
+            <div class="providers">
+                <label class="prov">
+                    <input type="radio" name="providerPick" value="openai" />
+                    <a href="https://platform.openai.com/api-keys">OpenAI</a>
+                    <input type="password" id="keyOpenai" placeholder="API key" autocomplete="off" />
+                </label>
+                <label class="prov">
+                    <input type="radio" name="providerPick" value="groq" />
+                    <a href="https://console.groq.com/keys">Groq</a>
+                    <input type="password" id="keyGroq" placeholder="API key" autocomplete="off" />
+                </label>
+                <label class="prov">
+                    <input type="radio" name="providerPick" value="deepgram" />
+                    <a href="https://console.deepgram.com/signup">Deepgram</a>
+                    <input type="password" id="keyDeepgram" placeholder="API key" autocomplete="off" />
+                </label>
+                <label class="prov">
+                    <input type="radio" name="providerPick" value="elevenlabs" />
+                    <a href="https://elevenlabs.io/app/settings/api-keys">ElevenLabs</a>
+                    <input type="password" id="keyElevenlabs" placeholder="API key" autocomplete="off" />
+                </label>
+                <label class="prov">
+                    <input type="radio" name="providerPick" value="custom" />
+                    <span>Custom</span>
+                    <input type="password" id="keyCustom" placeholder="API key" autocomplete="off" />
+                </label>
+                <div id="customExtra" class="custom-extra">
+                    <label class="field" for="customModel">Model</label>
+                    <input type="text" id="customModel" spellcheck="false" placeholder="model name" />
+                    <label class="field" for="customEndpoint">Endpoint</label>
+                    <input type="text" id="customEndpoint" spellcheck="false" placeholder="https://..." />
+                </div>
+            </div>
+
+            <div class="head"><span>Names</span></div>
+            <textarea id="spellings" class="spellings" spellcheck="false"></textarea>
+
+            <button id="btnSave" class="primary" type="button"><span>Save settings</span></button>
+            <p class="hint" id="appNote">Captions 1.0 · After Effects</p>
+        </section>
+
+        <footer id="log" class="foot">
+            <div id="logMsg">Ready.</div>
+            <button id="btnReload" class="reload" type="button" title="Reload the panel" aria-label="Reload">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                    <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                </svg>
+            </button>
+            <span id="statusDot" class="dot" title="API key not set"></span>
+        </footer>
+    </div>
+</div>
+
+<script src="./js/CSInterface.js?v=53"></script>
+<script src="./js/host-guard.js?v=2" data-probe="acJson"></script>
+<script src="./js/cues.js?v=53"></script>
+<script src="./js/main.js?v=53"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expression</title>
+    <link rel="stylesheet" href="./css/styles.css?v=242" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window kit-window expr-window">
+    <form id="exprEdit" class="expr-edit kit-card">
+        <div class="expr-edit-top">
+            <input id="exprName" type="text" maxlength="24" placeholder="Name" autocomplete="off" spellcheck="false" />
+            <input id="exprLabel" type="text" maxlength="2" placeholder="Fx" autocomplete="off" spellcheck="false" aria-label="Button letters" />
+        </div>
+        <select id="exprProp" aria-label="Property">
+            <option value="selected">Selected property</option>
+            <option value="position">Position</option>
+            <option value="scale">Scale</option>
+            <option value="rotation">Rotation</option>
+            <option value="opacity">Opacity</option>
+            <option value="timeRemap">Time Remap</option>
+        </select>
+        <textarea id="exprBody" spellcheck="false" placeholder="Expression"></textarea>
+        <div class="expr-edit-actions">
+            <button type="button" id="exprDelete" class="expr-delete" hidden>Delete</button>
+            <button type="submit" id="exprSave">Save</button>
+        </div>
+        <div id="exprStatus" class="status dup-status"></div>
+    </form>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/store-bridge.js?v=5"></script>
+    <script src="./js/expression.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cards</title>
+    <link rel="stylesheet" href="./css/styles.css?v=14" />
+</head>
+<body>
+<div class="app">
+    <div class="card">
+        <div id="rootName" class="root-name">Select a layer</div>
+        <div id="rootSub" class="root-sub">Animated layer, like the first card</div>
+    </div>
+
+    <div class="row">
+        <span class="label">Every</span>
+        <div class="stepper">
+            <button type="button" id="btnMinus" aria-label="Fewer frames">−</button>
+            <label class="num"><input id="frames" type="number" min="1" max="240" step="1" value="3" /><span class="unit">frames</span></label>
+            <button type="button" id="btnPlus" aria-label="More frames">+</button>
+        </div>
+    </div>
+
+    <section class="box" id="deckBox">
+        <div class="box-head">
+            <span class="box-title">Deck</span>
+            <span id="deckInfo" class="deck-info">Off</span>
+            <span class="spacer"></span>
+            <button type="button" id="btnDeckLoad" class="load" title="Select card files or a folder in the Project panel, then click Load">Load</button>
+            <button type="button" id="btnDeckReverse" class="icon hidden" title="Reverse the order">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M5 13V3M2.5 5.5 5 3l2.5 2.5M11 3v10M8.5 10.5 11 13l2.5-2.5"/>
+                </svg>
+            </button>
+            <button type="button" id="btnDeckClear" class="icon hidden" title="Remove the deck">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="segment hidden" id="suitField">
+            <div class="segment-row" id="suitRow"></div>
+        </div>
+
+        <div class="picker hidden" id="firstField">
+            <div id="deckPicker" class="picker-wrap">
+                <button type="button" id="deckFirstBtn" class="picker-btn" title="The first copy gets this card, then the deck goes on in order and wraps around"></button>
+                <div id="deckList" class="picker-list hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="row" id="copiesField">
+        <span class="label">Copies</span>
+        <div class="segment-row" id="modeRow">
+            <button type="button" class="mode" data-mode="duplicate" title="Every card uses the same source">Duplicate</button>
+            <button type="button" class="mode" data-mode="unique" title="Every card gets its own precomp copy, so each one can be changed">Unique</button>
+        </div>
+    </div>
+
+    <div class="row hidden" id="fxField">
+        <span class="label">Effects</span>
+        <div class="segment-row" id="fxRow">
+            <button type="button" class="mode" data-fx="off" title="Copies without effects: faster to build and to render">Without</button>
+            <button type="button" class="mode" data-fx="on" title="Copies keep every effect of the source layer">With</button>
+        </div>
+    </div>
+
+    <button type="button" id="btnRun" class="primary" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="10" height="14" rx="2" opacity=".4"/><rect x="8" y="4" width="10" height="14" rx="2" opacity=".7"/><rect x="12" y="2" width="9" height="14" rx="2"/></svg>
+        <span id="btnRunLabel">Cascade</span>
+    </button>
+
+    <div class="foot">
+        <div id="status" class="status"></div>
+        <button type="button" id="btnReload" class="reload" title="Reload panel and reconnect to After Effects" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" title="Not connected"></span>
+    </div>
+</div>
+<script src="./js/CSInterface.js?v=10"></script>
+<script src="./js/host-guard.js?v=2" data-probe="cardsPing"></script>
+<script src="./js/main.js?v=11"></script>
+</body>
+</html>

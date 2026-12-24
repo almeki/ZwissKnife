@@ -1,0 +1,584 @@
+#tabSpring {
+    --pad: #121212;
+    --accent-ink: #07131f;
+    --accent-tint: #151f2c;
+    --danger: #ff8d8d;
+    --ok: #8fd48f;
+}
+
+#tabSpring.tab-pane.is-on {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#tabSpring button,
+#tabSpring input,
+#tabSpring select { font: inherit; color: inherit; }
+
+#tabSpring .list { flex: 1 1 auto; min-height: 48px; }
+
+
+#tabSpring .top {
+    flex: none;
+    display: flex;
+    gap: 8px;
+    height: 140px;
+}
+#tabSpring .side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+}
+#tabSpring .stage {
+    position: relative;
+    flex: none;
+    width: 42%;
+    min-width: 96px;
+    max-width: 200px;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--pad);
+    cursor: crosshair;
+}
+#tabSpring .stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+#tabSpring .reload-btn.icon-only {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: #d0d0d0;
+    cursor: pointer;
+}
+#tabSpring .reload-btn.icon-only svg {
+    display: block;
+    width: 10px;
+    height: 10px;
+    overflow: visible;
+}
+#tabSpring .reload-btn:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-tint);
+}
+#tabSpring .reload-btn:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+}
+#tabSpring .dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff6b6b;
+    pointer-events: none;
+}
+#tabSpring .dot.ok { background: var(--live); }
+#tabSpring .axis {
+    position: absolute;
+    font-size: 9px;
+    color: #4f4f4f;
+    pointer-events: none;
+}
+#tabSpring .axis-x { right: 5px; bottom: 3px; }
+#tabSpring .axis-y { left: 3px; bottom: 5px; transform-origin: left bottom; transform: rotate(-90deg) translate(0, 100%); }
+#tabSpring .kinds {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+#tabSpring .kind {
+    height: 24px;
+    min-width: 0;
+    padding: 0 2px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+#tabSpring .kind:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .kind.target {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .gsliders {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+#tabSpring .gslider {
+    display: grid;
+    grid-template-columns: 44px 1fr 30px;
+    align-items: center;
+    gap: 5px;
+    height: 18px;
+}
+#tabSpring .gslider .slider-name { font-size: 11px; }
+#tabSpring .gslider .num {
+    height: 18px;
+    padding: 0 4px;
+    font-size: 11px;
+}
+#tabSpring .row {
+    flex: none;
+    display: flex;
+    gap: 6px;
+}
+#tabSpring .chip,
+#tabSpring .apply {
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--icon);
+    cursor: pointer;
+}
+#tabSpring .chip {
+    min-width: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#tabSpring .chip.grow { flex: 1; }
+#tabSpring .chip.sq { width: 32px; padding: 0; flex: none; font-size: 15px; }
+#tabSpring .spacer { flex: 1; min-width: 0; }
+#tabSpring .chip.trash { color: var(--muted); }
+#tabSpring .chip.trash svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+#tabSpring .chip.trash:hover {
+    color: #ff8a8a;
+    border-color: #ff8a8a;
+    background: var(--bg);
+}
+#tabSpring .chip.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .apply {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-color: var(--btn-lite-line);
+    background: var(--btn-lite);
+    color: var(--btn-lite-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+#tabSpring .apply svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+#tabSpring .apply:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .apply.busy,
+#tabSpring .apply:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+#tabSpring .chip:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-soft);
+}
+#tabSpring .row.small { gap: 4px; }
+#tabSpring .row.small .chip {
+    height: 24px;
+    min-width: 24px;
+    padding: 0 10px;
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+#tabSpring .row.small .chip.sq { width: 24px; padding: 0; }
+#tabSpring .row.small .seg { height: 24px; border-radius: 7px; }
+#tabSpring .row.small .seg button { padding: 0 11px; font-size: 11px; }
+#tabSpring .row.small .chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .row.small .chip.trash:hover {
+    border-color: #ff8a8a;
+    background: var(--bg);
+    color: #ff8a8a;
+}
+#tabSpring .row.small .chip svg { width: 12px; height: 12px; }
+#tabSpring .chip:disabled { opacity: 0.45; pointer-events: none; }
+#tabSpring .list {
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--pad);
+    overflow: hidden;
+}
+#tabSpring .list-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+}
+#tabSpring .sel-info {
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#tabSpring .rows {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px;
+}
+#tabSpring .rows::-webkit-scrollbar { width: 8px; }
+#tabSpring .rows::-webkit-scrollbar-thumb { background: #343434; border-radius: 4px; }
+#tabSpring .empty {
+    padding: 12px 10px;
+    color: #666;
+    text-align: center;
+    line-height: 1.5;
+}
+#tabSpring .item {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    margin-bottom: 2px;
+}
+#tabSpring .item.open {
+    border-color: var(--line);
+    background: #171717;
+}
+#tabSpring .item-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    min-width: 0;
+}
+#tabSpring .item-head:hover { background: #181818; }
+#tabSpring .kdot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid #5a5a5a;
+    background: transparent;
+}
+#tabSpring .kdot.on { border-color: var(--live); background: var(--live); }
+#tabSpring .kdot.off { border-color: var(--live); }
+#tabSpring .kdot.other { border-color: var(--danger); }
+#tabSpring .iname {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--muted);
+}
+#tabSpring .iname b { font-weight: 600; color: var(--text); }
+#tabSpring .badge {
+    flex: none;
+    font-size: 9px;
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+}
+#tabSpring .badge.other { color: var(--danger); }
+#tabSpring .ivals {
+    flex: none;
+    color: #6a6a6a;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+#tabSpring .caret {
+    flex: none;
+    width: 10px;
+    color: #6a6a6a;
+    transition: transform 0.12s;
+}
+#tabSpring .item.open .caret { transform: rotate(90deg); }
+#tabSpring .item-body {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 8px 6px;
+}
+#tabSpring .item-sliders {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    column-gap: 14px;
+    row-gap: 2px;
+}
+#tabSpring .item-sliders .slider {
+    grid-template-columns: 50px 1fr 40px;
+    gap: 6px;
+    height: 18px;
+}
+#tabSpring .item-sliders .slider-name { font-size: 11px; }
+#tabSpring .item-sliders .num {
+    height: 18px;
+    padding: 0 13px 0 4px;
+    font-size: 11px;
+}
+#tabSpring .item-sliders .unit {
+    right: 4px;
+    font-size: 10px;
+}
+#tabSpring .item.open .item-body { display: flex; }
+#tabSpring .slider {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    gap: 8px;
+}
+#tabSpring .slider-name { color: var(--muted); }
+#tabSpring .num-wrap {
+    position: relative;
+    display: block;
+}
+#tabSpring .num {
+    width: 100%;
+    height: 22px;
+    padding: 0 16px 0 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: #141414;
+    color: var(--text);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+#tabSpring .unit {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+#tabSpring .num:hover { border-color: var(--line); }
+#tabSpring .num:focus {
+    border-color: var(--accent);
+    background: #0d0d0d;
+}
+#tabSpring input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+}
+#tabSpring input[type="range"]:focus { outline: none; }
+#tabSpring input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(to right, var(--accent) var(--p, 0%), #4a4a4a var(--p, 0%));
+    border-radius: 2px;
+}
+#tabSpring input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--text);
+    cursor: pointer;
+}
+#tabSpring .opts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    color: var(--muted);
+}
+#tabSpring .opts label { display: flex; align-items: center; gap: 5px; }
+#tabSpring .opts select {
+    height: 20px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #141414;
+    font-size: 11px;
+    outline: none;
+}
+#tabSpring .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+#tabSpring .seg button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 2px 8px;
+    cursor: pointer;
+}
+#tabSpring .seg button.on {
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .row.small .seg { flex: none; background: var(--bg); }
+#tabSpring .row.small .seg button { height: 100%; }
+#tabSpring .row.small .seg button + button { border-left: 1px solid var(--line); }
+#tabSpring .row.small .seg button:hover { color: #fff; background: var(--accent-soft); }
+#tabSpring .row.small.acts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+#tabSpring .acts .seg { grid-column: span 2; display: flex; }
+#tabSpring .acts .seg button { flex: 1; min-width: 0; padding: 0; }
+#tabSpring .acts > .chip { width: 100%; min-width: 0; padding: 0; }
+#tabSpring .acts .bake { grid-column: span 2; }
+#tabSpring .row > .chip.sq svg { display: block; width: 15px; height: 15px; }
+#tabSpring .weights {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+#tabSpring .weights canvas {
+    width: 100%;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #0f0f0f;
+    cursor: ns-resize;
+}
+#tabSpring .wtools,
+#tabSpring .item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#tabSpring .item-actions {
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+}
+#tabSpring .item-sliders .item-actions {
+    flex-wrap: nowrap;
+    height: 18px;
+}
+#tabSpring .item-sliders .item-actions button {
+    flex: 1;
+    min-width: 0;
+    height: 18px;
+    padding: 0 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#tabSpring .wtools button,
+#tabSpring .item-actions button {
+    height: 20px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 10px;
+    cursor: pointer;
+}
+#tabSpring .wtools button:hover,
+#tabSpring .item-actions button:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabSpring .confirm {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--pad);
+}
+#tabSpring .confirm span { flex: 1; color: var(--text); }
+#tabSpring .confirm .chip { height: 24px; }
+#tabSpring .foot {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 20px;
+}
+#tabSpring .status {
+    flex: 1;
+    min-width: 0;
+    color: var(--muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#tabSpring .status.err { color: var(--danger); }
+#tabSpring .status.ok { color: #8ec0ff; }
+#tabSpring .pop {
+    position: fixed;
+    top: 0;
+    right: 8px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+#tabSpring .pop label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+#tabSpring .hidden { display: none !important; }

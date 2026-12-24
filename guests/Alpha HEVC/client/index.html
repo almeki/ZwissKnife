@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alpha HEVC</title>
+    <link rel="stylesheet" href="./css/styles.css?v=14" />
+</head>
+<body>
+<div class="app">
+    <header id="head">
+        <div class="root-meta">
+            <div id="rootName" class="root-name">Alpha HEVC</div>
+            <div id="rootSub" class="root-sub"></div>
+        </div>
+    </header>
+
+    <div class="seg source" id="sourceSeg">
+        <button type="button" id="srcComp" class="on">Composition</button>
+        <button type="button" id="srcFile">File</button>
+    </div>
+
+    <div id="compRow" class="source-row">
+        <div id="compName" class="ellipsis">No composition</div>
+        <button type="button" id="btnRefresh">Refresh</button>
+    </div>
+    <div id="fileRow" class="source-row" hidden>
+        <button type="button" id="btnFile">Choose file</button>
+        <div id="fileName" class="ellipsis"></div>
+    </div>
+
+    <div id="meta" class="meta"></div>
+
+    <button type="button" id="btnAlpha" class="primary" disabled>Create alpha</button>
+
+    <div class="sizes" id="sizes">
+        <button type="button" class="size" data-tier="smaller" disabled>
+            <span class="size-k">Smaller</span>
+            <span class="size-v" id="mbSmall">—</span>
+        </button>
+        <button type="button" class="size on" data-tier="standard" disabled>
+            <span class="size-k">Standard</span>
+            <span class="size-v" id="mbStandard">—</span>
+        </button>
+        <button type="button" class="size" data-tier="high" disabled>
+            <span class="size-k">High</span>
+            <span class="size-v" id="mbHigh">—</span>
+        </button>
+    </div>
+
+    <div class="rates">
+        <label class="custom">
+            <span>Bitrate</span>
+            <span class="field">
+                <input id="kbps" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" disabled />
+                <span class="unit">kb/s</span>
+            </span>
+        </label>
+        <label class="custom">
+            <span>Final size</span>
+            <span class="field">
+                <input id="mb" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" readonly />
+                <span class="unit">MB</span>
+            </span>
+        </label>
+    </div>
+
+    <div class="out-row">
+        <div id="outName" class="ellipsis">Where to save</div>
+        <button type="button" id="btnOut" disabled>Save as</button>
+        <button type="button" id="btnReveal" disabled>Reveal</button>
+    </div>
+
+    <label class="check" id="audioWrap" hidden>
+        <input id="keepAudio" type="checkbox" />
+        <span>Keep audio</span>
+    </label>
+
+    <div class="meter" id="meter" hidden><div id="meterBar"></div></div>
+
+    <button type="button" id="btnRun" class="primary" disabled>Compress</button>
+
+    <footer class="foot" id="foot">
+        <div id="status" class="status"></div>
+        <span class="ver">1.0</span>
+        <button type="button" id="btnReload" class="reload" title="Reload the panel" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" title="Not connected"></span>
+    </footer>
+</div>
+<script src="./js/CSInterface.js?v=2"></script>
+<script src="./js/host-guard.js?v=2" data-probe="ahvPing" data-host="host/index.jsx"></script>
+<script src="./js/quote.js?v=8"></script>
+<script src="./js/main.js?v=13"></script>
+</body>
+</html>

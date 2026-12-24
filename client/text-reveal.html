@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Text Reveal</title>
+    <link rel="stylesheet" href="./css/styles.css?v=251" />
+    <link rel="stylesheet" href="./css/kit.css?v=29" />
+</head>
+<body class="dup-window kit-window reveal-window">
+    <div class="dup-card kit-card reveal-card">
+        <fieldset class="reveal-box">
+            <legend>IN</legend>
+            <label class="reveal-row">
+                <span>Enable:</span>
+                <input id="revIn" type="checkbox" checked />
+            </label>
+            <label class="reveal-row">
+                <span>Direction:</span>
+                <select id="revDirIn">
+                    <option value="1">Left</option>
+                    <option value="2">Right</option>
+                    <option value="3">Top</option>
+                    <option value="4" selected>Bottom</option>
+                </select>
+            </label>
+            <label class="reveal-row">
+                <span>Easing:</span>
+                <select id="revEaseIn">
+                    <option value="1">Manual</option>
+                    <option value="2">Circle</option>
+                    <option value="3">Cubic</option>
+                    <option value="4">Quad</option>
+                    <option value="5" selected>Quart</option>
+                    <option value="6">Quint</option>
+                    <option value="7">Sine</option>
+                </select>
+            </label>
+        </fieldset>
+        <fieldset class="reveal-box">
+            <legend>OUT</legend>
+            <label class="reveal-row">
+                <span>Enable:</span>
+                <input id="revOut" type="checkbox" checked />
+            </label>
+            <label class="reveal-row">
+                <span>Direction:</span>
+                <select id="revDirOut">
+                    <option value="1">Left</option>
+                    <option value="2">Right</option>
+                    <option value="3" selected>Top</option>
+                    <option value="4">Bottom</option>
+                </select>
+            </label>
+            <label class="reveal-row">
+                <span>Easing:</span>
+                <select id="revEaseOut">
+                    <option value="1">Manual</option>
+                    <option value="2">Circle</option>
+                    <option value="3">Cubic</option>
+                    <option value="4">Quad</option>
+                    <option value="5" selected>Quart</option>
+                    <option value="6">Quint</option>
+                    <option value="7">Sine</option>
+                </select>
+            </label>
+        </fieldset>
+        <label class="reveal-check">
+            <input id="revCtrl" type="checkbox" />
+            <span>Controller layer</span>
+        </label>
+        <label class="reveal-check">
+            <input id="revClose" type="checkbox" />
+            <span>Auto-close</span>
+        </label>
+        <button type="button" class="apply-btn main-btn" id="revApply">Apply</button>
+        <div id="revStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/text-reveal.js?v=3"></script>
+</body>
+</html>

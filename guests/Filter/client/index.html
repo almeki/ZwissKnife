@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filter</title>
+    <link rel="stylesheet" href="./css/styles.css?v=6" />
+</head>
+<body>
+<div class="app" id="app">
+    <header class="bar">
+        <nav class="tabs" id="tabs"></nav>
+        <div class="mode" id="mode">
+            <button type="button" data-mode="any" data-tip="Match any filter">Any</button>
+            <button type="button" data-mode="all" data-tip="All: a layer must pass every filter">All</button>
+        </div>
+    </header>
+
+    <div class="search">
+        <input id="nameInput" type="text" spellcheck="false" placeholder="Layer name (regex)" data-tip="Name filter. Regex" />
+        <label class="check" data-tip="Select as filters change">
+            <input id="autoSelect" type="checkbox" />
+            <span>Auto-select</span>
+        </label>
+    </div>
+
+    <section class="chips" id="chips"></section>
+
+    <section class="actions">
+        <div class="box-title">Apply to matching layers</div>
+        <div class="actions-grid" id="actions"></div>
+        <div class="labels-row">
+            <span class="row-title">Label</span>
+            <div class="swatches" id="labelActions"></div>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <span id="status" class="status">Turn on a filter</span>
+        <button id="clearBtn" class="foot-btn" type="button" data-tip="Turn off all filters">Clear</button>
+        <button id="recountBtn" class="foot-btn" type="button" data-tip="Recount matches">Recount</button>
+        <button id="panelReload" class="reload" type="button" data-tip="Reload" aria-label="Reload panel">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" title="Not connected"></span>
+    </footer>
+</div>
+<div class="tip" id="tip"></div>
+<script src="./js/CSInterface.js"></script>
+<script src="./js/host-guard.js?v=2" data-probe="filterPing"></script>
+<script src="./js/icons.js"></script>
+<script src="./js/filters.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

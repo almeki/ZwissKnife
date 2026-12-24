@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create New Object</title>
+    <link rel="stylesheet" href="./css/styles.css?v=253" />
+    <link rel="stylesheet" href="./css/kit.css?v=42" />
+</head>
+<body class="dup-window kit-window object-window">
+    <div class="dup-card kit-card object-card">
+        <div class="object-layout">
+            <div class="object-tabs" id="objTabs" role="tablist">
+                <button type="button" class="object-tab is-on" data-tab="fav">Favorites</button>
+                <button type="button" class="object-tab" data-tab="rect">Rect &amp; Oval</button>
+                <button type="button" class="object-tab" data-tab="poly">Polygons</button>
+                <button type="button" class="object-tab" data-tab="star">Stars</button>
+                <button type="button" class="object-tab" data-tab="line">Lines</button>
+                <button type="button" class="object-tab" data-tab="arrow">Arrows</button>
+                <button type="button" class="object-tab" data-tab="path">Path Arrows</button>
+                <button type="button" class="object-tab" data-tab="mine">My Shapes</button>
+            </div>
+            <div class="object-main">
+                <fieldset class="object-box" id="objOptions">
+                    <legend>Options</legend>
+                    <div class="object-row" id="objSizeRow">
+                        <span class="object-label">Size</span>
+                        <span class="object-step">
+                            <input id="objSize" type="text" inputmode="numeric" value="300" />
+                            <span class="object-nudge">
+                                <button type="button" data-step="objSize" data-dir="1" aria-label="Increase size"></button>
+                                <button type="button" data-step="objSize" data-dir="-1" aria-label="Decrease size"></button>
+                            </span>
+                        </span>
+                        <label class="object-check" id="objFitWrap"><input id="objFit" type="checkbox" /><span>Fit</span></label>
+                    </div>
+                    <div class="object-row" id="objFillRow">
+                        <label class="object-check"><input id="objFill" type="checkbox" checked /><span>Fill</span></label>
+                        <input id="objFillColor" class="object-swatch" type="color" value="#e63333" />
+                    </div>
+                    <div class="object-row" id="objStrokeRow">
+                        <label class="object-check"><input id="objStroke" type="checkbox" /><span>Stroke</span></label>
+                        <input id="objStrokeColor" class="object-swatch" type="color" value="#ffffff" />
+                        <span class="object-step">
+                            <input id="objStrokeWidth" type="text" inputmode="numeric" value="10" />
+                            <span class="object-nudge">
+                                <button type="button" data-step="objStrokeWidth" data-dir="1" aria-label="Increase stroke"></button>
+                                <button type="button" data-step="objStrokeWidth" data-dir="-1" aria-label="Decrease stroke"></button>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="object-row" id="objLineRow" hidden>
+                        <span class="object-label">Stroke</span>
+                        <input id="objLineColor" class="object-swatch" type="color" value="#ffffff" />
+                        <span class="object-step">
+                            <input id="objLineWidth" type="text" inputmode="numeric" value="10" />
+                            <span class="object-nudge">
+                                <button type="button" data-step="objLineWidth" data-dir="1" aria-label="Increase stroke"></button>
+                                <button type="button" data-step="objLineWidth" data-dir="-1" aria-label="Decrease stroke"></button>
+                            </span>
+                        </span>
+                    </div>
+                    <label class="object-check" id="objRoundWrap" hidden><input id="objRound" type="checkbox" checked /><span>Round Corner</span></label>
+                    <div class="object-row" id="objArrowRow" hidden>
+                        <span class="object-label">Color</span>
+                        <input id="objArrowColor" class="object-swatch" type="color" value="#e63333" />
+                        <button type="button" class="object-path" id="objPath">Apply Path</button>
+                    </div>
+                </fieldset>
+                <div class="object-mine" id="objMine" hidden>
+                    <button type="button" class="object-path" id="objAddSelected">Add Selected</button>
+                    <button type="button" class="object-path" id="objPickShape">Choose Shape</button>
+                    <button type="button" class="object-path" id="objLibrary">Library Folder</button>
+                    <div class="object-pick" id="objPick" hidden></div>
+                </div>
+                <div class="object-pathbox" id="objPathBox" hidden>
+                    <div class="object-easy-row">
+                        <span>Create End Arrow</span>
+                        <input id="objEndArrow" type="checkbox" />
+                        <button type="button" class="object-help" data-tip="End arrow">?</button>
+                    </div>
+                    <div class="object-easy-row">
+                        <span>Precomp Layers</span>
+                        <input id="objPrecomp" type="checkbox" />
+                        <button type="button" class="object-help" data-tip="Precomp">?</button>
+                    </div>
+                    <div class="object-easy-gap"></div>
+                    <div class="object-easy-row">
+                        <button type="button" class="object-easy-btn" id="objMakePath">Create Path Arrow</button>
+                        <button type="button" class="object-help" data-tip="From the path">?</button>
+                    </div>
+                    <div class="object-easy-row">
+                        <button type="button" class="object-easy-btn" id="objUpdatePath">Update Arrow</button>
+                        <button type="button" class="object-help" data-tip="After path edits">?</button>
+                    </div>
+                </div>
+                <div class="object-grid" id="objGrid"></div>
+            </div>
+        </div>
+        <label class="object-check object-close"><input id="objClose" type="checkbox" /><span>Auto-close</span></label>
+        <div id="objStatus" class="status dup-status"></div>
+        <div id="objTip" class="object-tip" hidden></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/create-object.js?v=22"></script>
+</body>
+</html>

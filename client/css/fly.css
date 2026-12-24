@@ -1,0 +1,270 @@
+#tabFly.tab-pane.is-on {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#tabFly .stage {
+    position: relative;
+    flex: none;
+    height: 160px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--bg-in);
+}
+
+#tabFly .stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#tabFly .body {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#tabFly .bin {
+    flex: none;
+    min-height: 52px;
+    max-height: 156px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+}
+
+#tabFly .bin-cap {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 5px 8px 0;
+    background: var(--bg-in);
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#tabFly .bin-empty {
+    padding: 8px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+#tabFly .bin-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+}
+
+#tabFly .bin-item {
+    position: relative;
+    width: 46px;
+    background: transparent;
+}
+
+#tabFly .bin-face {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 6px;
+    border: 1px solid #2a2a2a;
+    background: #0c0c0c;
+    overflow: hidden;
+}
+
+#tabFly .bin-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#tabFly .bin-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+#tabFly .bin-count,
+#tabFly .bin-size {
+    display: block;
+    width: 46px;
+    height: 16px;
+    margin-top: 3px;
+    padding: 0;
+    border: 1px solid #2a2a2a;
+    border-radius: 4px;
+    background: #181818;
+    color: var(--text);
+    text-align: center;
+    font-size: 10px;
+}
+
+#tabFly .bin-count:focus,
+#tabFly .bin-size:focus { border-color: var(--accent); }
+
+#tabFly .bin-x {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    border-radius: 0 0 0 4px;
+    background: rgba(0, 0, 0, 0.62);
+    color: #ddd;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 12px;
+}
+
+#tabFly .bin-x:hover { color: #ff8a8a; background: #2a1818; }
+
+#tabFly .bin-row {
+    flex: none;
+    display: flex;
+    gap: 6px;
+}
+
+#tabFly .ghost {
+    flex: 1;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#tabFly .ghost:hover { border-color: var(--line-2); color: #fff; }
+#tabFly .ghost:disabled { opacity: 0.45; cursor: default; }
+
+#tabFly .slider {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 8px;
+}
+
+#tabFly .slider-name { color: var(--muted); font-size: 11px; }
+
+#tabFly .num {
+    width: 100%;
+    height: 22px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    background: var(--bg-in);
+    color: var(--text);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    cursor: text;
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+#tabFly .num:hover { border-color: var(--line); }
+#tabFly .num:focus { border-color: var(--accent); background: #0d0d0d; }
+#tabFly .num.bad { border-color: #ff8a8a; }
+
+#tabFly input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 16px;
+    margin: 0;
+    background: transparent;
+}
+
+#tabFly input[type="range"]:focus { outline: none; }
+
+#tabFly input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(to right, var(--accent) var(--p, 0%), #4a4a4a var(--p, 0%));
+    border-radius: 2px;
+}
+
+#tabFly input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--text);
+    cursor: pointer;
+}
+
+#tabFly .row {
+    flex: none;
+    display: flex;
+    gap: 6px;
+}
+
+#tabFly .apply,
+#tabFly .chip {
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    cursor: pointer;
+}
+
+#tabFly .apply {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#tabFly .apply svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#tabFly .apply:hover { background: #1b2a3d; }
+#tabFly .apply:disabled { opacity: 0.55; cursor: default; }
+
+#tabFly .chip.trash {
+    width: 32px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+}
+
+#tabFly .chip.trash svg { display: block; width: 15px; height: 15px; }
+#tabFly .chip.trash:hover { color: #ff8a8a; border-color: #ff8a8a; }
+#tabFly .chip.trash:disabled { opacity: 0.45; pointer-events: none; }

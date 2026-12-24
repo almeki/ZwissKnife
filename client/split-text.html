@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Split Text Object</title>
+    <link rel="stylesheet" href="./css/styles.css?v=251" />
+    <link rel="stylesheet" href="./css/kit.css?v=27" />
+</head>
+<body class="dup-window kit-window split-window">
+    <div class="dup-card kit-card split-card">
+        <div class="split-top">
+            <fieldset class="split-box">
+                <legend>Split</legend>
+                <div class="split-actions">
+                    <button type="button" class="apply-btn" data-split="characters">Split into Characters</button>
+                    <button type="button" class="apply-btn" data-split="words">Split into Words</button>
+                    <button type="button" class="apply-btn" data-split="lines">Split into Lines</button>
+                </div>
+            </fieldset>
+            <fieldset class="split-box">
+                <legend>Options</legend>
+                <label class="split-check">
+                    <input id="splitDelete" type="checkbox" />
+                    <span>Delete original</span>
+                </label>
+                <label class="split-check">
+                    <input id="splitConvert" type="checkbox" />
+                    <span>Convert to shapes</span>
+                </label>
+                <label class="split-check">
+                    <input id="splitAnim" type="checkbox" />
+                    <span>Remove animators</span>
+                </label>
+            </fieldset>
+        </div>
+        <div class="split-foot">
+            <div id="splitStatus" class="status dup-status"></div>
+        </div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/split-text.js?v=2"></script>
+</body>
+</html>

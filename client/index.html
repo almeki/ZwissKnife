@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <script>
+        (function () {
+            var known = { main: 1, layers: 1, markers: 1, grid: 1, zones: 1, loop: 1, wiggle: 1, spring: 1, rail: 1, tween: 1, fly: 1, align: 1, slider: 1, carousel: 1, hevc: 1, cards: 1, filter: 1, captions: 1, dup: 1, sound: 1 };
+            var id = "";
+            var tool = "";
+            var match;
+            try { id = window.__adobe_cep__ && window.__adobe_cep__.getExtensionId(); } catch (e) { id = ""; }
+            id = String(id || "");
+            if (id.indexOf("com.zwissknife.") === 0) tool = id.slice("com.zwissknife.".length);
+            if (tool === "panel") tool = "";
+            if (!tool) {
+                match = /[?&]tool=(main|layers|markers|grid|zones|loop|wiggle|spring|rail|tween|fly|align|slider|carousel|hevc|cards|filter|captions|dup|sound|noodle|kangaroo|taxon)(?:&|$)/.exec(location.search || "");
+                if (match) tool = match[1];
+            }
+            if (tool === "noodle") tool = "spring";
+            if (tool === "kangaroo") tool = "tween";
+            if (tool === "taxon") tool = "filter";
+            if (known[tool]) document.documentElement.setAttribute("data-tool", tool);
+            if (tool === "layers") document.documentElement.classList.add("lks-on");
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZwissKnife</title>
+    <link rel="stylesheet" href="./css/styles.css?v=322" />
+    <link rel="stylesheet" href="./css/spring.css?v=9" />
+    <link rel="stylesheet" href="./css/markers.css?v=8" />
+    <link rel="stylesheet" href="./css/rail.css?v=25" />
+    <link rel="stylesheet" href="./css/tween.css?v=8" />
+    <link rel="stylesheet" href="./css/fly.css?v=2" />
+    <link rel="stylesheet" href="./css/zones.css?v=2" />
+</head>
+<body>
+<div class="app">
+    <nav class="tabs" id="tabs">
+        <button type="button" class="tab is-on" data-tab="main">Main</button>
+        <button type="button" class="tab" data-tab="layers">Layers</button>
+        <button type="button" class="tab" data-tab="markers">Markers</button>
+        <button type="button" class="tab" data-tab="grid">Grid</button>
+        <button type="button" class="tab" data-tab="zones">Zones</button>
+        <button type="button" class="tab" data-tab="loop">Loop</button>
+        <button type="button" class="tab" data-tab="wiggle">Wiggle</button>
+        <button type="button" class="tab" data-tab="spring">Spring</button>
+        <button type="button" class="tab" data-tab="rail">Rail</button>
+        <button type="button" class="tab" data-tab="tween">Tween</button>
+        <button type="button" class="tab" data-tab="fly">Fly</button>
+        <button type="button" class="tab" data-tab="align" data-tip="Align">Align</button>
+        <button type="button" class="tab" data-tab="slider" data-tip="Slider">Slider</button>
+        <button type="button" class="tab" data-tab="carousel" data-tip="Carousel">Carousel</button>
+        <button type="button" class="tab" data-tab="hevc" data-tip="Alpha HEVC">HEVC</button>
+        <button type="button" class="tab" data-tab="cards" data-tip="Cards">Cards</button>
+        <button type="button" class="tab" data-tab="filter" data-tip="Filter">Filter</button>
+        <button type="button" class="tab" data-tab="captions" data-tip="Captions">Captions</button>
+        <button type="button" class="tab" data-tab="dup" data-tip="Duplicator">Duplicator</button>
+        <button type="button" class="tab" data-tab="sound" data-tip="PlugSound">Sound</button>
+    </nav>
+    <button type="button" id="tabReturn" class="tab-return" data-tip="Hold to put back"><i class="tab-return-fill" aria-hidden="true"></i><span>Put back</span></button>
+    <div id="tabMain" class="tab-pane is-on" data-tab="main">
+    <section class="block">
+        <div class="size-fields">
+            <label class="field">
+                <input id="sizeW" type="text" inputmode="numeric" placeholder="1080" autocomplete="off" spellcheck="false" />
+                <span>W</span>
+            </label>
+            <label class="field">
+                <input id="sizeH" type="text" inputmode="numeric" placeholder="1920" autocomplete="off" spellcheck="false" />
+                <span>H</span>
+            </label>
+            <label class="field field-fps">
+                <input id="sizeFps" type="text" inputmode="decimal" placeholder="30" autocomplete="off" spellcheck="false" />
+                <span>FPS</span>
+            </label>
+            <label class="field field-dur">
+                <input id="sizeDur" type="text" inputmode="text" placeholder="0:00:15:00" autocomplete="off" spellcheck="false" />
+                <span id="sizeDurUnit" data-mode="s">s</span>
+            </label>
+        </div>
+
+        <div class="preset-grid seg">
+            <button type="button" class="preset" data-w="1080" data-h="1920" data-ratio="9x16">9x16</button>
+            <button type="button" class="preset" data-w="1080" data-h="1080" data-ratio="1x1">1x1</button>
+            <button type="button" class="preset" data-w="1080" data-h="1350" data-ratio="4x5">4x5</button>
+            <button type="button" class="preset" data-w="1920" data-h="1080" data-ratio="16x9">16x9</button>
+        </div>
+
+        <div class="size-apply-row">
+            <div class="size-apply-group">
+                <button id="sizeApply" class="apply-btn main-btn is-quiet" type="button" data-tip="Size, FPS and duration">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20,2H4C2.89,2 2,2.89 2,4V20C2,21.11 2.89,22 4,22H20C21.11,22 22,21.11 22,20V4C22,2.89 21.11,2 20,2M12,4L15,7H13V9H11V7H9M7,15L4,12L7,9V11H9V13H7M12,20L9,17H11V15H13V17H15M17,15V13H15V11H17V9L20,12"/></svg>
+                    <span>Apply</span>
+                </button>
+                <button id="unprecompApply" class="icon-btn" type="button" data-tip="Unprecomp. Unpack layers from the composition" aria-label="Unprecomp">
+                    <svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><clipPath id="unprecompApplyClip"><path d="M0 2H9.5V13H20V22H0Z"/></clipPath><g clip-path="url(#unprecompApplyClip)"><path fill-rule="evenodd" d="M0 2H20V22H0V2ZM6.47472 12.6764L10.4121 6.37656C9.75113 4.58083 8.02516 3.30005 6.00005 3.30005C3.40431 3.30005 1.30005 5.40431 1.30005 8.00005C1.30005 10.5958 3.40431 12.7 6.00005 12.7C6.16027 12.7 6.31862 12.692 6.47472 12.6764ZM10.5 8.19995L9.80003 9.29998L9.80183 9.30296L3.00002 19.7L4.45003 19.7H16.5V19.7H17.7L10.5 8.19995ZM5.23315 18.5L10.4918 10.442L15.3731 18.5H5.23315ZM17.8999 8V15.2H16L11.5 8H17.8999Z"/></g><path d="M14.5 0h7.5v7.5h-1.45V2.9l-7.17 7.17-1.1-1.1L20.55 1.45H14.5V0z"/></svg>
+                </button>
+                <button id="nullBind" class="icon-btn wand-btn" type="button" data-tip="Null per layer. Position and Scale go to Essential Graphics" aria-label="Null controls">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z"/></svg>
+                </button>
+                <button id="sizeBg" class="icon-btn bg-btn" type="button" data-tip="Background color" aria-label="Background color">
+                    <span id="sizeBgSwatch" class="bg-swatch"></span>
+                </button>
+                <button id="sizeReset" class="icon-btn" type="button" data-tip="Clear size fields" aria-label="Clear">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/></svg>
+                </button>
+            </div>
+            <div class="size-checks">
+                <label class="check" data-tip="FPS on nested comps">
+                    <input id="fpsNested" type="checkbox" />
+                    <span>FPS in nested</span>
+                </label>
+                <label class="check" data-tip="Color on every comp">
+                    <input id="bgAll" type="checkbox" />
+                    <span>BG in all comps</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head">
+            <span>Name</span>
+            <span id="namePreview" class="block-info"></span>
+        </div>
+        <div id="nameFields" class="name-fields"></div>
+        <div class="name-actions">
+            <button id="nameApply" class="apply-btn main-btn is-quiet" type="button" data-tip="Rename selected comps">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M21.41,11.58L12.41,2.58C12.05,2.22 11.55,2 11,2H4C2.89,2 2,2.89 2,4V11C2,11.55 2.22,12.05 2.59,12.41L11.58,21.41C11.95,21.77 12.45,22 13,22C13.55,22 14.05,21.77 14.41,21.41L21.41,14.41C21.78,14.05 22,13.55 22,13C22,12.44 21.77,11.94 21.41,11.58Z"/></svg>
+                <span>Rename</span>
+            </button>
+            <button id="nameAdd" class="icon-btn name-add" type="button" data-tip="Add a name field" aria-label="Add field">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>
+            </button>
+            <button id="nameEdit" class="icon-btn name-edit" type="button" aria-pressed="false" data-tip="Edit the fields" aria-label="Edit layout">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/></svg>
+            </button>
+            <button id="nameSave" class="apply-btn name-save" type="button" data-tip="Save as default" aria-label="Save">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head"><span>Project</span></div>
+        <div class="proj-row">
+            <button id="orgApply" class="apply-btn" type="button" data-tip="Sort the selected folder">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4C2.89 4 2 4.89 2 6V18C2 19.11 2.9 20 4 20H12.08A7 7 0 0 1 12 19A7 7 0 0 1 19 12A7 7 0 0 1 22 12.69V8C22 6.89 21.1 6 20 6H12L10 4H4M18 14C17.87 14 17.76 14.09 17.74 14.21L17.55 15.53C17.25 15.66 16.96 15.82 16.7 16L15.46 15.5C15.35 15.5 15.22 15.5 15.15 15.63L14.15 17.36C14.09 17.47 14.11 17.6 14.21 17.68L15.27 18.5C15.25 18.67 15.24 18.83 15.24 19C15.24 19.17 15.25 19.33 15.27 19.5L14.21 20.32C14.12 20.4 14.09 20.53 14.15 20.64L15.15 22.37C15.21 22.5 15.34 22.5 15.46 22.5L16.7 22C16.96 22.18 17.24 22.35 17.55 22.47L17.74 23.79C17.76 23.91 17.86 24 18 24H20C20.11 24 20.22 23.91 20.24 23.79L20.43 22.47C20.73 22.34 21 22.18 21.27 22L22.5 22.5C22.63 22.5 22.76 22.5 22.83 22.37L23.83 20.64C23.89 20.53 23.86 20.4 23.77 20.32L22.7 19.5C22.72 19.33 22.74 19.17 22.74 19C22.74 18.83 22.73 18.67 22.7 18.5L23.76 17.68C23.85 17.6 23.88 17.47 23.82 17.36L22.82 15.63C22.76 15.5 22.63 15.5 22.5 15.5L21.27 16C21 15.82 20.73 15.65 20.42 15.53L20.23 14.21C20.22 14.09 20.11 14 20 14H18M19 17.5C19.83 17.5 20.5 18.17 20.5 19C20.5 19.83 19.83 20.5 19 20.5C18.16 20.5 17.5 19.83 17.5 19C17.5 18.17 18.17 17.5 19 17.5Z"/></svg>
+                <span>Organize</span>
+            </button>
+            <button id="reduceApply" class="apply-btn" type="button" data-tip="Remove unused">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 19C13 19.34 13.04 19.67 13.09 20H4C2.9 20 2 19.11 2 18V6C2 4.89 2.89 4 4 4H10L12 6H20C21.1 6 22 6.89 22 8V13.81C21.12 13.3 20.1 13 19 13C15.69 13 13 15.69 13 19M22.54 16.88L21.12 15.47L19 17.59L16.88 15.47L15.47 16.88L17.59 19L15.47 21.12L16.88 22.54L19 20.41L21.12 22.54L22.54 21.12L20.41 19L22.54 16.88Z"/></svg>
+                <span>Reduce</span>
+            </button>
+            <button id="collectApply" class="apply-btn" type="button" data-tip="Collect files">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20,6A2,2 0 0,1 22,8V18A2,2 0 0,1 20,20H4C2.89,20 2,19.1 2,18V6C2,4.89 2.89,4 4,4H10L12,6H20M19.25,13H16V9H14V13H10.75L15,17.25"/></svg>
+                <span>Collect</span>
+            </button>
+        </div>
+    </section>
+    </div>
+
+    <div id="tabLayers" class="tab-pane" data-tab="layers">
+    <section class="block" id="lksBlock">
+        <div class="block-head block-head-mid">
+            <span id="lksGrip" data-tip="Drag out as its own panel">Layers | Keys | Shapes</span>
+            <span id="layerInfo" class="block-info block-info-mid"></span>
+            <button type="button" id="lksEdit" class="lks-edit" aria-pressed="false" data-tip="Rearrange. Click a button to mark it" aria-label="Rearrange">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/></svg>
+            </button>
+            <button type="button" id="lksArrangeReset" class="lks-arrange-reset" data-tip="Put every button back">Reset</button>
+            <button type="button" id="lksArrangeGap" class="lks-arrange-gap" data-tip="Add an empty block" aria-label="Add an empty block">+</button>
+        </div>
+        <div class="lks-top">
+            <div class="anchor-grid" role="group" aria-label="Anchor point">
+                <button type="button" class="anchor-dot is-main" data-anchor="0,0" data-tip="Anchor, top left" aria-label="Anchor top left"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.25,0" data-tip="Anchor 25% left, top" aria-label="Anchor 25% top"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="0.5,0" data-tip="Anchor, top" aria-label="Anchor top"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.75,0" data-tip="Anchor 75% left, top" aria-label="Anchor 75% top"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="1,0" data-tip="Anchor, top right" aria-label="Anchor top right"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0,0.25" data-tip="Anchor, left, 25% down" aria-label="Anchor left 25%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.25,0.25" data-tip="Anchor 25%, 25%" aria-label="Anchor 25% 25%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.5,0.25" data-tip="Anchor, center, 25% down" aria-label="Anchor center 25%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.75,0.25" data-tip="Anchor 75% left, 25% down" aria-label="Anchor 75% 25%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="1,0.25" data-tip="Anchor, right, 25% down" aria-label="Anchor right 25%"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="0,0.5" data-tip="Anchor, left" aria-label="Anchor left"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.25,0.5" data-tip="Anchor 25% left, center" aria-label="Anchor 25% center"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="0.5,0.5" data-tip="Anchor, center" aria-label="Anchor center"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.75,0.5" data-tip="Anchor 75% left, center" aria-label="Anchor 75% center"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="1,0.5" data-tip="Anchor, right" aria-label="Anchor right"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0,0.75" data-tip="Anchor, left, 75% down" aria-label="Anchor left 75%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.25,0.75" data-tip="Anchor 25% left, 75% down" aria-label="Anchor 25% 75%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.5,0.75" data-tip="Anchor, center, 75% down" aria-label="Anchor center 75%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.75,0.75" data-tip="Anchor 75%, 75%" aria-label="Anchor 75% 75%"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="1,0.75" data-tip="Anchor, right, 75% down" aria-label="Anchor right 75%"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="0,1" data-tip="Anchor, bottom left" aria-label="Anchor bottom left"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.25,1" data-tip="Anchor 25% left, bottom" aria-label="Anchor 25% bottom"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="0.5,1" data-tip="Anchor, bottom" aria-label="Anchor bottom"></button>
+                <button type="button" class="anchor-dot is-half" data-anchor="0.75,1" data-tip="Anchor 75% left, bottom" aria-label="Anchor 75% bottom"></button>
+                <button type="button" class="anchor-dot is-main" data-anchor="1,1" data-tip="Anchor, bottom right" aria-label="Anchor bottom right"></button>
+            </div>
+            <div class="lks-rows">
+        <div class="layer-row">
+            <label class="field layer-field">
+                <input id="layerNum" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false" data-tip="Frames" />
+                <span>Num</span>
+            </label>
+            <label class="field layer-field">
+                <input id="layerStep" type="text" inputmode="decimal" value="1" autocomplete="off" spellcheck="false" data-tip="Layers per group" />
+                <span>Step</span>
+            </label>
+            <div class="layer-modes" id="layerModes">
+                <div class="tool-seg" role="group" aria-label="Layer time" data-lks="time" data-group="1" data-home="modes">
+                <button id="layerAlign" class="icon-btn" type="button" data-lks="align" data-home="modes" data-tip="To the playhead" aria-label="Move to current time">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="1.8" height="18"/><rect x="6.4" y="3.2" width="14" height="3"/><rect x="6.4" y="8" width="14" height="3"/><rect x="6.4" y="12.8" width="14" height="3"/><rect x="6.4" y="17.6" width="14" height="3"/></svg>
+                </button>
+                <button id="layerStagger" class="icon-btn" type="button" data-lks="stagger" data-home="modes" data-tip="Stagger down by Num" aria-label="Stagger from top">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.2" width="11.5" height="3"/><rect x="4.6" y="8" width="11.5" height="3"/><rect x="7.2" y="12.8" width="11.5" height="3"/><rect x="9.8" y="17.6" width="11.5" height="3"/></svg>
+                </button>
+                <button id="layerStaggerUp" class="icon-btn" type="button" data-lks="staggerUp" data-home="modes" data-tip="Stagger up by Num" aria-label="Stagger from bottom">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9.8" y="3.2" width="11.5" height="3"/><rect x="7.2" y="8" width="11.5" height="3"/><rect x="4.6" y="12.8" width="11.5" height="3"/><rect x="2" y="17.6" width="11.5" height="3"/></svg>
+                </button>
+                <button id="layerRandom" class="icon-btn" type="button" data-lks="random" data-home="modes" data-tip="Scatter within Num" aria-label="Scatter within Num">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.2" width="9" height="3"/><rect x="11" y="8" width="9" height="3"/><rect x="4" y="12.8" width="9" height="3"/><rect x="8" y="17.6" width="9" height="3"/></svg>
+                </button>
+                </div>
+                <button id="layerLeft" class="icon-btn layer-nudge" type="button" data-lks="left" data-home="modes" data-tip="Earlier by Num" aria-label="Nudge earlier">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg>
+                </button>
+                <button id="layerRight" class="icon-btn layer-nudge" type="button" data-lks="right" data-home="modes" data-tip="Later by Num" aria-label="Nudge later">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg>
+                </button>
+                <button id="layerReverse" class="icon-btn" type="button" data-lks="reverse" data-home="modes" data-tip="Reverse order" aria-label="Reverse layer order">
+                    <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M8.5 7.5v10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M6.8 9.2 8.5 7.5 10.2 9.2M6.8 15.8 8.5 17.5 10.2 15.8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5h5M14.5 9.5h5M14.5 12.5h5M14.5 15.5h5M14.5 18.5h5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+                </button>
+                <button id="layerChain" class="icon-btn" type="button" data-lks="chain" data-home="modes" data-tip="Sequence from the bottom" aria-label="Sequence from bottom">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1.2" y="12.4" width="8.8" height="4.4" rx="0.8"/><rect x="14" y="12.4" width="8.8" height="4.4" rx="0.8"/><rect x="11.55" y="4.6" width="0.9" height="16.8" rx="0.45" fill="var(--accent)"/><path d="M2.4 5.1h4.6L5.5 3.4l1.05-1.05 3.15 3.15-3.15 3.15L5.5 7.6 7 5.9H2.4z"/><path d="M21.6 5.1h-4.6l1.5-1.7-1.05-1.05-3.15 3.15 3.15 3.15 1.05-1.05L16.6 5.9h4.99z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div id="toolRow" class="tool-row">
+            <button type="button" class="icon-btn" data-tool="stroke" data-lks="stroke" data-home="tools" data-tip="Stroke cap and join" aria-label="Toggle stroke cap and join">
+                <svg viewBox="0 0 35 33" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16.9227 0L24.7399 12.7545L21.3295 14.8447L17.0155 7.80608L12.9523 14.8039L9.49314 12.7953L16.9227 0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M34.7229 29.976L32.9316 32.907L21.3248 32.7837L21.3673 28.7839L29.6223 28.8716L25.8552 21.7101L29.3953 19.8479L34.7229 29.976Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="M2.55121 32.9214C0.617653 32.9166 -0.609522 30.8483 0.312968 29.149L4.42643 21.5716C4.93113 20.6419 6.09397 20.2973 7.02369 20.802C7.95341 21.3067 8.29795 22.4696 7.79324 23.3993C7.79324 23.3993 5.51508 27.166 5.15714 27.8254C4.7992 28.4848 4.8379 29.1114 5.79563 29.1114H11.019C12.0768 29.114 12.9323 29.9737 12.9297 31.0315C12.9271 32.0894 12.0674 32.9449 11.0095 32.9423L2.55121 32.9214Z" fill="currentColor"/></svg>
+            </button>
+                        <div class="tool-seg" role="group" aria-label="Merge and extract" data-lks="strokes" data-group="1" data-home="tools">
+            <button type="button" class="icon-btn" data-tool="merge" data-lks="merge" data-home="tools" data-tip="Merge shapes. Option: keep" aria-label="Merge shapes">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="16" height="16" fill-opacity="0"/><path d="M1.4 1.4h5v4.8H1.4z"/><path d="M7.8 1.4h6.8v4.8H7.8z"/><path d="M1.4 7.6h5v7H1.4z"/><path d="M7.8 7.6h6.8v7H7.8z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="extract" data-lks="extract" data-home="tools" data-tip="Extract groups. Option: keep" aria-label="Extract shapes">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect width="16" height="16" fill-opacity="0"/><path d="M0 0h5v4.8H0z"/><path d="M9.2 0h6.8v4.8H9.2z"/><path d="M0 9h5v7H0z"/><path d="M9.2 9h6.8v7H9.2z"/></svg>
+            </button>
+            </div>
+            <div class="tool-seg" role="group" aria-label="Select" data-lks="selects" data-group="1" data-home="tools">
+                <button type="button" class="icon-btn" data-tool="selectPath" data-lks="selectPath" data-home="tools" data-tip="Select path points" aria-label="Select paths and masks">
+                    <svg viewBox="0 0 20 10" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.91465 2.49597C2.70873 3.07857 2.15311 3.49597 1.5 3.49597C0.671573 3.49597 0 2.8244 0 1.99597C0 1.16754 0.671573 0.495972 1.5 0.495972C2.15311 0.495972 2.70873 0.913375 2.91465 1.49597H7.43858C6.70324 1.73143 6.00235 2.06762 5.35657 2.49597H2.91465ZM8.5 0.795972C8.5 0.630286 8.63431 0.495972 8.8 0.495972H11.2C11.3657 0.495972 11.5 0.630286 11.5 0.795972V1.63781C11.7443 1.68445 11.9859 1.74239 12.224 1.81131C12.7715 1.96977 13.3005 2.18629 13.8019 2.45708C14.4779 2.8222 15.1037 3.28597 15.6569 3.83912C17.0342 5.21644 17.8574 7.04428 17.9831 8.97627C18.0018 9.26286 17.7672 9.49597 17.48 9.49597C17.1928 9.49597 16.962 9.26282 16.9406 8.97644C16.8167 7.32053 16.1037 5.75675 14.9215 4.57451C13.9757 3.62878 12.7859 2.98333 11.5 2.69951V3.19597C11.5 3.36166 11.3657 3.49597 11.2 3.49597H8.8C8.63431 3.49597 8.5 3.36166 8.5 3.19597V2.69951C7.21413 2.98333 6.02426 3.62878 5.07854 4.57451C3.89629 5.75675 3.18329 7.32053 3.0594 8.97644C3.03798 9.26283 2.80719 9.49597 2.52 9.49597C2.23281 9.49597 1.99824 9.26286 2.01688 8.97627C2.14258 7.04428 2.96582 5.21644 4.34315 3.83912C4.87683 3.30543 5.47816 2.85493 6.12698 2.49597H6.12688C6.86619 2.08694 7.66717 1.79676 8.5 1.63779V0.795972ZM18.5 3.49597C19.3284 3.49597 20 2.8244 20 1.99597C20 1.16754 19.3284 0.495972 18.5 0.495972C17.8469 0.495972 17.2913 0.913375 17.0854 1.49597H12.5613C13.2966 1.73143 13.9975 2.06762 14.6433 2.49597H17.0854C17.2913 3.07857 17.8469 3.49597 18.5 3.49597Z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" class="icon-btn" data-tool="selectFill" data-lks="selectFill" data-home="tools" data-tip="Select fills" aria-label="Select fills">
+                    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M1 1H13V13H1V1ZM0 14V0H14V14H0ZM12 2H2V12H12V2Z" fill="currentColor"/></svg>
+                </button>
+                <button type="button" class="icon-btn" data-tool="selectStroke" data-lks="selectStroke" data-home="tools" data-tip="Select strokes" aria-label="Select strokes">
+                    <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M13 1H1V13H13V1ZM0 0V14H14V0H0Z" fill="currentColor"/></svg>
+                </button>
+            </div>
+            <div id="lksVectorBreak" class="lks-six-break" aria-hidden="true"></div>
+            <button type="button" class="icon-btn" data-tool="vector" data-lks="vector" data-home="tools" data-tip="Vector shapes. Option: delete. Shift: artboards" aria-label="Shapes from vector">
+                <svg viewBox="0 0 38 37" fill="none" aria-hidden="true"><path d="M29.378 21.6584L31.6775 26.1642L36.6733 26.9588L33.0986 30.5381L33.8867 35.5349L29.378 33.2413L24.8693 35.5349L25.6574 30.5381L22.0827 26.9588L27.0785 26.1642L29.378 21.6584Z" fill="currentColor"/><path d="M21.7713 24.0274C22.0475 24.0274 22.2713 23.8036 22.2713 23.5274V19.0274C22.2713 18.7513 22.0475 18.5274 21.7713 18.5274C21.4952 18.5274 21.2713 18.7513 21.2713 19.0274V23.0274H17.2713C16.9952 23.0274 16.7713 23.2513 16.7713 23.5274C16.7713 23.8036 16.9952 24.0274 17.2713 24.0274H21.7713ZM15.0366 17.4998L21.4178 23.881L22.1249 23.1739L15.7437 16.7927L15.0366 17.4998Z" fill="var(--accent)"/><path d="M0.951172 0H9.38898L13.2243 3.83537V15.3415H0.951172V0Z" fill="currentColor"/><path d="M9.38904 0L13.2244 3.83537H9.38904V0Z" fill="#575757"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="artboard" data-lks="artboard" data-home="tools" data-tip="Remove artboard" aria-label="Remove artboard">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M1.15 3.85V1.15H3.85V2.28H2.28V3.85H1.15ZM7.15 1.15H11.35V2.28H7.15V1.15ZM13.65 1.15H17.85V2.28H13.65V1.15ZM23.85 8.55H22.72V16.45H23.85V8.55ZM23.85 21.15H22.72V22.72H21.15V23.85H23.85V21.15ZM17.85 23.85V22.72H13.65V23.85H17.85ZM11.35 23.85V22.72H7.15V23.85H11.35ZM3.85 23.85V22.72H2.28V21.15H1.15V23.85H3.85ZM1.15 16.45H2.28V8.55H1.15V16.45Z"/><path d="M18.7 1.45L22.7 5.45M22.7 1.45L18.7 5.45" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M12.50 7.20 L13.96 11.34 L18.35 11.45 L14.86 14.12 L16.11 18.33 L12.50 15.83 L8.89 18.33 L10.14 14.12 L6.65 11.45 L11.04 11.34 Z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="trimApply" data-lks="trim" data-home="tools" data-tip="Trim Paths" aria-label="Trim Paths Controller">
+                <svg viewBox="4.1 4.1 16.8 16.8" fill="none" aria-hidden="true"><path d="M14.5 5.5h5v14h-5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15.5 11.5 7.5M10.5 15.5 6.5 7.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="11" cy="17" r="1.45" stroke="currentColor" stroke-width="1"/><circle cx="7" cy="17" r="1.45" stroke="currentColor" stroke-width="1"/></svg>
+            </button>
+            <div id="lksKeyBlock" class="lks-key-block" role="group" aria-label="Keyframe interpolation"></div>
+            <div id="lksKitBreak" class="lks-six-break" aria-hidden="true"></div>
+            <div id="lksKitBreak2" class="lks-six-break" aria-hidden="true"></div>
+            <div id="lksKitBreak3" class="lks-six-break" aria-hidden="true"></div>
+            <div id="lksKitBreak4" class="lks-six-break" aria-hidden="true"></div>
+            <div id="lksSixBreak" class="lks-six-break" aria-hidden="true"></div>
+            <button type="button" class="icon-btn" data-tool="path" data-lks="path" data-home="tools" data-tip="Nulls on path. Option: count" aria-label="Slider to path">
+                <svg viewBox="0 0 14 15" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.7477 4.94685C7.98538 6.31702 6.0146 6.31702 5.25228 4.94685L4.28814 3.21394C5.08844 2.7595 6.01391 2.5 7 2.5C7.98608 2.5 8.91155 2.7595 9.71184 3.21393L8.7477 4.94685ZM10.0799 1.7122C9.15047 1.25611 8.10514 1 7 1C5.89485 1 4.84951 1.25611 3.9201 1.71221C4.058 0.786077 4.84506 0 5.90145 0L8.09853 0C9.15491 0 9.94197 0.78607 10.0799 1.7122ZM10.0799 1.7122C10.1411 2.1235 10.0743 2.56241 9.84624 2.97237L9.71184 3.21393C11.3768 4.15936 12.5 5.94851 12.5 8C12.5 11.0376 10.0376 13.5 7 13.5C3.96243 13.5 1.5 11.0376 1.5 8C1.5 5.94852 2.62318 4.15937 4.28814 3.21394L4.15374 2.97237C3.92565 2.56242 3.85886 2.1235 3.9201 1.71221C1.59831 2.85163 0 5.23916 0 8C0 11.866 3.13401 15 7 15C10.866 15 14 11.866 14 8C14 5.23915 12.4017 2.85161 10.0799 1.7122Z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="pathPro" data-lks="pathPro" data-home="tools" data-tip="PathPro. Link to a mask or shape path. Option: unlink" aria-label="PathPro">
+                <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M10.667 18L6.667 14L10.667 7.333L4 11.333L0 7.333L18 0Z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="camRig" data-lks="camRig" data-home="tools" data-tip="CamRig" aria-label="CamRig">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.5 13.5h11v-3l4 2v-6l-4 2v-3h-11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 19.5l2-4h6l2 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 15.5V19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="crop" data-lks="crop" data-home="tools" data-tip="Crop to pixels" aria-label="Crop comp">
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.0909 11.4545H14.7273V4.90909C14.7273 4.00909 13.9909 3.27273 13.0909 3.27273H6.54545V4.90909H13.0909V11.4545ZM4.90909 13.0909V0H3.27273V3.27273H0V4.90909H3.27273V13.0909C3.27273 13.9909 4.00909 14.7273 4.90909 14.7273H13.0909V18H14.7273V14.7273H18V13.0909H4.90909Z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="limb" data-lks="limb" data-home="tools" data-tip="Add a limb" aria-label="Add limb">
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 4C0 1.79086 1.79086 0 4 0C6.20914 0 8 1.79086 8 4V6L9 9L6 8L4 8C1.79086 8 0 6.20914 0 4ZM12 10L9 9L10 12V14C10 16.2091 11.7909 18 14 18C16.2091 18 18 16.2091 18 14C18 11.7909 16.2091 10 14 10H12Z" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="icon-btn tool-grow" data-tool="parent" data-lks="parent" data-home="tools" data-tip="Parent null. Option: top left. Shift: each layer" aria-label="Parent null">
+                <svg viewBox="0 0 18 18" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M16 2H2V16H16V2ZM2 1H1V2V16V17H2H16H17V16V2V1H16H2ZM0 0H2V2H0V0ZM2 16H0V18H2V16ZM18 16H16V18H18V16ZM10 0H8V2H10V0ZM8 16H10V18H8V16ZM2 8H0V10H2V8ZM16 8H18V10H16V8ZM18 0H16V2H18V0ZM9 8C8.44772 8 8 8.44772 8 9C8 9.55228 8.44772 10 9 10C9.55228 10 10 9.55228 10 9C10 8.44772 9.55228 8 9 8ZM10.937 9.5H12V8.5H10.937C10.7561 7.7972 10.2028 7.2439 9.5 7.06301V6H8.5V7.06301C7.7972 7.2439 7.2439 7.7972 7.06301 8.5H6V9.5H7.06301C7.2439 10.2028 7.7972 10.7561 8.5 10.937V12H9.5V10.937C10.2028 10.7561 10.7561 10.2028 10.937 9.5Z" fill="currentColor"/></svg>
+            </button>
+            <div id="lksDup" class="lks-dup">
+                <button id="lksPrecomp" class="icon-btn" type="button" data-tip="Precomp each layer. Option: one composition" aria-label="Precomp">
+                    <svg viewBox="0 2 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 2H20V22H0V2ZM6.47472 12.6764L10.4121 6.37656C9.75113 4.58083 8.02516 3.30005 6.00005 3.30005C3.40431 3.30005 1.30005 5.40431 1.30005 8.00005C1.30005 10.5958 3.40431 12.7 6.00005 12.7C6.16027 12.7 6.31862 12.692 6.47472 12.6764ZM10.5 8.19995L9.80003 9.29998L9.80183 9.30296L3.00002 19.7L4.45003 19.7H16.5V19.7H17.7L10.5 8.19995ZM5.23315 18.5L10.4918 10.442L15.3731 18.5H5.23315ZM17.8999 8V15.2H16L11.5 8H17.8999Z"/></svg>
+                </button>
+                <button id="lksUnprecomp" class="icon-btn" type="button" data-tip="Unprecomp. Unpack layers from the composition" aria-label="Unprecomp">
+                    <svg viewBox="0 0 22 22" fill="currentColor" aria-hidden="true"><clipPath id="lksUnprecompClip"><path d="M0 2H9.5V13H20V22H0Z"/></clipPath><g clip-path="url(#lksUnprecompClip)"><path fill-rule="evenodd" d="M0 2H20V22H0V2ZM6.47472 12.6764L10.4121 6.37656C9.75113 4.58083 8.02516 3.30005 6.00005 3.30005C3.40431 3.30005 1.30005 5.40431 1.30005 8.00005C1.30005 10.5958 3.40431 12.7 6.00005 12.7C6.16027 12.7 6.31862 12.692 6.47472 12.6764ZM10.5 8.19995L9.80003 9.29998L9.80183 9.30296L3.00002 19.7L4.45003 19.7H16.5V19.7H17.7L10.5 8.19995ZM5.23315 18.5L10.4918 10.442L15.3731 18.5H5.23315ZM17.8999 8V15.2H16L11.5 8H17.8999Z"/></g><path d="M14.5 0h7.5v7.5h-1.45V2.9l-7.17 7.17-1.1-1.1L20.55 1.45H14.5V0z"/></svg>
+                </button>
+                <button id="lksNullBind" class="icon-btn" type="button" data-tip="Null controls" aria-label="Null controls">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="wand-stars" d="M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2"/><path fill="currentColor" d="M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z"/></svg>
+                </button>
+            </div>
+        </div>
+            </div>
+        </div>
+        <div class="key-row" id="keyRow">
+            <button type="button" class="icon-btn" data-tool="linear" data-lks="linear" data-home="keys" data-tip="Linear" aria-label="Linear"><svg viewBox="8 352 33 24" width="33" height="24" aria-hidden="true"><path fill="currentColor" transform="translate(-0.5 0)" d="M25,370.2l-6.2-6.2,6.2-6.2,6.2,6.2-6.2,6.2Z"/></svg></button>
+            <button type="button" class="icon-btn" data-tool="ease" data-lks="ease" data-home="keys" data-tip="Ease, 33%" aria-label="Ease"><svg viewBox="58 352 33 24" width="33" height="24" aria-hidden="true"><path fill="currentColor" transform="translate(74.5 364) scale(0.953846) translate(-73.95 -365)" d="M72.8,365.5l-4.6,4.7c-.5.5-.1,1.3.5,1.3h10.5c.7,0,1-.8.5-1.3l-5.2-5.2,5.2-5.2c.5-.5.1-1.3-.5-1.3h-10.5c-.7,0-1,.8-.5,1.3l4.7,4.7c.3.3.3.8-.1,1Z"/></svg></button>
+            <button type="button" class="icon-btn" data-tool="continuous" data-lks="continuous" data-home="keys" data-tip="Continuous" aria-label="Continuous"><svg viewBox="158 352 33 24" width="33" height="24" aria-hidden="true"><circle fill="currentColor" cx="174.5" cy="364" r="6.2"/></svg></button>
+            <button type="button" class="icon-btn" data-tool="hold" data-lks="hold" data-home="keys" data-tip="Hold" aria-label="Hold"><svg viewBox="108 352 33 24" width="33" height="24" aria-hidden="true"><rect fill="currentColor" x="118.3" y="357.8" width="12.4" height="12.4"/></svg></button>
+            <button type="button" class="icon-btn" data-tool="roving" data-lks="roving" data-home="keys" data-tip="Roving" aria-label="Roving"><svg viewBox="208 352 32 24" width="32" height="24" aria-hidden="true"><circle fill="currentColor" cx="224.5" cy="364" r="2.5"/></svg></button>
+            <button type="button" class="icon-btn" data-tool="freeze" data-lks="freeze" data-home="keys" data-tip="Freeze frame" aria-label="Freeze frame"><svg viewBox="0 0 33 24" width="33" height="24" aria-hidden="true"><g transform="translate(16.5 13) scale(0.62) translate(-13 -13)"><path fill="currentColor" fill-rule="evenodd" d="M14,4.05V2h2.5A0.5,0.5,0,0,0,17,1.5v-1A0.5,0.5,0,0,0,16.5,0h-7A0.5,0.5,0,0,0,9,.5v1a0.5,0.5,0,0,0,.5.5H12V4.049A10.95,10.95,0,0,0,6.454,6.174L5.28,4.962l0.4-.4a0.5,0.5,0,0,0,0-.707L4.975,3.146a0.5,0.5,0,0,0-.707,0L2.146,5.268a0.5,0.5,0,0,0,0,.707L2.854,6.682a0.5,0.5,0,0,0,.707,0l0.305-.305L4.961,7.509A10.993,10.993,0,1,0,14,4.05ZM13,24A9,9,0,1,1,18.573,7.942l-6.351,6.351a1,1,0,1,0,1.414,1.414L20,9.346A9,9,0,0,1,13,24Z"/></g></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="spatialLinear" data-lks="spatialLinear" data-home="keys" data-tip="Spatial linear" aria-label="Spatial linear"><svg viewBox="25 403 51 23" width="51" height="23" aria-hidden="true"><polygon class="key-dim" points="39 423 38 423 38 422 47 413 47 414 48 414"/><polygon class="key-dim" points="62 423 63 423 63 422 54 413 54 414 53 414"/><rect x="48" y="408" width="5" height="5" fill="currentColor"/></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="spatialBezier" data-lks="spatialBezier" data-home="keys" data-tip="Spatial bezier" aria-label="Spatial bezier"><svg viewBox="125 403 51 23" width="51" height="23" aria-hidden="true"><defs><clipPath id="ksBezL"><polygon points="147 412 141 412 135 417 135 423 147 423"/></clipPath><clipPath id="ksBezR"><polygon points="154 412 160 412 166 417 166 423 154 423"/></clipPath></defs><path class="key-line" stroke-width="1.5" clip-path="url(#ksBezL)" d="M137.5,423c0-5.8,4.2-12,13-12s13,6.2,13,12"/><path class="key-line" stroke-width="1.5" clip-path="url(#ksBezR)" d="M163.5,423c0-5.8-4.2-12-13-12s-13,6.2-13,12"/><rect class="key-accent-fill" x="139" y="410" width="8" height="1"/><rect class="key-accent-fill" x="154" y="410" width="8" height="1"/><circle fill="currentColor" cx="137" cy="410.5" r="1"/><circle fill="currentColor" cx="164" cy="410.5" r="1"/><rect x="148" y="408" width="5" height="5" fill="currentColor"/></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="nearest" data-lks="nearest" data-home="keys" data-tip="Nearest frame" aria-label="Align to nearest frame"><svg viewBox="20 251 61 25" width="61" height="25" aria-hidden="true"><rect class="key-dim" x="50" y="251" width="1" height="9"/><rect class="key-dim" x="50" y="267" width="1" height="9"/><rect class="key-accent-fill" x="39.5" y="259.5" width="1" height="8" transform="translate(-223.5 303.5) rotate(-90)"/><rect class="key-accent-fill" x="60.5" y="259.5" width="1" height="8" transform="translate(324.5 202.5) rotate(90)"/><polyline class="key-accent" stroke-width="1.2" stroke-linejoin="round" points="40.6 267.3 44.4 263.5 40.6 259.7"/><polyline class="key-accent" stroke-width="1.2" stroke-linejoin="round" points="60.4 259.7 56.6 263.5 60.4 267.3"/><rect fill="currentColor" x="48.6" y="261.6" width="3.9" height="3.9" transform="translate(-171.5 112.9) rotate(-45)"/></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="fixSpatial" data-lks="fixSpatial" data-home="keys" data-tip="Fix spatial" aria-label="Fix spatial interpolation"><svg viewBox="216 403 69 23" width="69" height="23" aria-hidden="true"><defs><clipPath id="ksInfT"><polygon points="232 413 245 413 245 411 256 411 256 413 269 413 269 406 232 406"/></clipPath><clipPath id="ksInfB"><polygon points="269 416 256 416 256 418 245 418 245 416 232 416 232 423 269 423"/></clipPath></defs><path class="key-accent" stroke-width="1" clip-path="url(#ksInfT)" d="M260,407.5c-4,0-8,4.8-9.5,6.5-1.5-1.6-5.5-6.5-9.5-6.5s-7,3.1-7,7,3.1,7,7,7,8-4.8,9.5-6.5c1.5,1.6,5.5,6.5,9.5,6.5s7-3.1,7-7-3.1-7-7-7Z"/><path class="key-accent" stroke-width="1" clip-path="url(#ksInfB)" d="M241,421.5c4,0,8-4.8,9.5-6.5,1.5,1.6,5.5,6.5,9.5,6.5s7-3.1,7-7-3.1-7-7-7-8,4.8-9.5,6.5c-1.5-1.6-5.5-6.5-9.5-6.5s-7,3.1-7,7,3.1,7,7,7Z"/><rect class="key-dim" x="228" y="414" width="18" height="1"/><rect class="key-dim" x="255" y="414" width="18" height="1"/><rect x="248" y="412" width="5" height="5" fill="currentColor"/></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="speed" data-lks="speed" data-home="keys" data-tip="Constant speed" aria-label="Constant speed"><svg viewBox="120 251 61 25" width="61" height="25" aria-hidden="true"><path class="key-line" stroke-width="1" d="M138,263.5c-4.4,0-7.5,3.6-7.5,8v4.5"/><path class="key-line" stroke-width="1" d="M163,263.5c4.4,0,7.5-3.6,7.5-8v-4.5"/><rect class="key-accent-fill" x="150" y="259" width="1" height="9" transform="translate(414 113) rotate(90)"/><rect fill="currentColor" x="140.1" y="261.6" width="3.9" height="3.9" transform="translate(-144.7 177.6) rotate(-45)"/><rect fill="currentColor" x="157.1" y="261.6" width="3.9" height="3.9" transform="translate(-139.8 189.6) rotate(-45)"/></svg></button>
+            <button type="button" class="icon-btn k-wide" data-tool="overlap" data-lks="overlap" data-home="keys" data-tip="Clear keys between" aria-label="Overlap cleaning"><svg viewBox="220 251 61 25" width="61" height="25" aria-hidden="true"><rect fill="currentColor" x="235.6" y="261.6" width="3.9" height="3.9" transform="translate(-116.8 245.1) rotate(-45)"/><rect fill="currentColor" x="261.6" y="261.6" width="3.9" height="3.9" transform="translate(-109.1 263.5) rotate(-45)"/><rect class="key-accent" stroke-width="1.2" x="248" y="261" width="4.9" height="4.9" transform="translate(-113 254.3) rotate(-45)"/></svg></button>
+        </div>
+        <div id="easeGrid" class="ease-grid"></div>
+        <div id="lksBin" class="lks-bin" aria-label="Hidden buttons">
+            <span class="lks-bin-label">Hidden</span>
+            <button id="lksReset" class="lks-reset" type="button" data-tip="Put every button back">Reset</button>
+        </div>
+        <div id="lksLoop" class="lks-loop" role="group" aria-label="Loop"></div>
+        <div id="kitLaunch" class="kit-launch tool-seg" role="group" aria-label="Project tools">
+            <button type="button" class="icon-btn" id="dupOpen" data-kit-open="duplicate" data-lks="duplicate" data-home="acts" data-tip="Duplicate Layers" aria-label="Duplicate Layers">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.5 12.5h6M8.5 9.5v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14.5 6.5h5M14.5 9.5h5M14.5 12.5h5M14.5 15.5h5M14.5 18.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="counter" data-lks="counter" data-home="acts" data-tip="Counter. Option: new one" aria-label="Counter">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><g transform="translate(2.9 3.74)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M16.82 1.15v2.82h-2.82" stroke-width="1.25"/><path d="M4.54 2.84a8.13 8.13 0 0 1 11.33.17" stroke-width="1.25"/><path d="M3.41 16.36v-2.82h2.82" stroke-width="1.25"/><path d="M15.69 14.67a8.13 8.13 0 0 1-11.33-.17" stroke-width="1.25"/><path d="M9.06 7.38a1.41 1.41 0 0 1 1.43-1.07 1.33 1.33 0 0 1 1.39 1.37c-.06.97-.84 1.41-2.12 2.2-.82.51-.78 1.11-.78 1.11h2.9" stroke-width="1.35"/><path d="M.75 10.09a1.39 1.39 0 0 0 1.37.9c1.21 0 1.4-.77 1.39-1.24a1.2 1.2 0 0 0-1.22-1.1 1.23 1.23 0 0 0 1.22-1.1c.04-.36-.18-1.24-1.39-1.24a1.39 1.39 0 0 0-1.34.82" stroke-width="1.35"/><path d="M17.23 7.56 18.47 6.28v4.74" stroke-width="1.35"/><circle cx="6.39" cy="8.65" r="0.74" fill="currentColor" stroke="none"/><circle cx="14.63" cy="8.65" r="0.74" fill="currentColor" stroke="none"/></g></svg>
+            </button>
+            <button type="button" class="icon-btn" data-kit-open="find" data-tip="Find Effects" aria-label="Find Effects">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M18.88 6.5h-3.5v4.73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.38 9.26h2.12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M15.38 13.77 18.88 18.5M18.88 13.77 15.38 18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.94 13.19 11.94 16.19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.94" cy="11.19" r="2.75" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-kit-open="export" data-tip="Export Comps" aria-label="Export Comps">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M14.5 5.5H6.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 5.5v3M11.5 5.5v3M8.5 16.5v3M11.5 16.5v3M5.5 8.5h9M5.5 16.5h9" stroke="currentColor" stroke-width="1"/><path d="M11.5 12.5h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.5 9.5 20.5 12.5 17.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-kit-open="shot" data-tip="Screenshot. Cmd/Ctrl: last settings" aria-label="Save Screenshot">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="5" y="8" width="15" height="11" rx="1.6" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="13.5" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M9 8 10.2 6h4.6L16 8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="strokeApply" data-tip="Stroke. Click again to add another" aria-label="Stroke">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.25"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="picturesOpen" data-kit-open="pictures" data-lks="kitPictures" data-arrange="pair" data-tip="Pictures group" aria-label="Pictures group">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22,16V4A2,2 0 0,0 20,2H8A2,2 0 0,0 6,4V16A2,2 0 0,0 8,18H20A2,2 0 0,0 22,16M11,12L13.03,14.71L16,11L20,16H8M2,6V20A2,2 0 0,0 4,22H18V20H4V6"/></svg>
+                <span class="pictures-label">group</span>
+            </button>
+        </div>
+        <div id="animRow" class="anim-row act-row tool-seg" role="group" aria-label="Animation tools">
+            <button type="button" class="icon-btn" data-anim="bend" data-tip="Bend" aria-label="Bend">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.5 19.5C6.877 19.5 9.258 19.465 10.5 19.5A14.1 14.1 0 0 1 10.5 17.5C10.582 14.014 12.2 11.068 16.5 10.5A12.6 12.6 0 0 1 19.5 10.5V4.5C18.635 4.5 17.625 4.4 16.5 4.5C11.975 4.881 4.713 8.047 4.5 17.5C4.493 17.814 4.467 18.83 4.5 19.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="delayer" data-tip="Delayer. Cmd/Ctrl: last settings" aria-label="Delayer">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M8.2 4.8h8v3.1a2 2 0 0 1-.7 1.5l-6.6 5.8a2 2 0 0 0-.7 1.5v3.1h8v-3.1a2 2 0 0 0-.7-1.5l-6.6-5.8a2 2 0 0 1-.7-1.5V4.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.2 8.4 12.2 10.4 14.2 8.4" fill="currentColor"/><path d="M10.2 16.6 12.2 14.6 14.2 16.6" fill="currentColor"/><path d="M9.7 19.2h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="fader" data-tip="Auto Fader" aria-label="Auto Fader">
+                <svg viewBox="0 0 25 25" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5" width="1.4" height="15" rx="0.4"/><rect x="8.4" y="5" width="2.2" height="15" rx="0.4"/><rect x="12.1" y="5" width="3" height="15" rx="0.4"/><path d="M16.6 5h2.1c.6 0 1 .4 1 1v13c0 .6-.4 1-1 1h-2.1V5z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="blink" data-tip="Blinker" aria-label="Blinker Flicker">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><circle cx="8.5" cy="9.5" r="2.75" stroke="currentColor" stroke-width="1.5"/><path d="M18.5 7.5 14.5 9.5 18.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 16.5a5.271 5.271 0 0 0 5 3 5.271 5.271 0 0 0 5-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="spin" data-tip="Spin" aria-label="Spin">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M17.285 9.878A6 6 0 1 1 12.5 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11.5 5.5 13.5 7.5 11.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="bounce" data-tip="Bounce. Cmd/Ctrl: last settings" aria-label="Bounce">
+                <svg viewBox="0 0 18 18" fill="currentColor" data-lks-vb="keep" aria-hidden="true"><g font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" text-anchor="middle"><text x="9" y="8.4" font-size="11.2" textLength="17.2" lengthAdjust="spacingAndGlyphs">EA</text><text x="9" y="17.7" font-size="11.2" textLength="17.2" lengthAdjust="spacingAndGlyphs">SY</text></g></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="stop" data-tip="Stop Motion" aria-label="Stop Motion">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="5.4" y="5.4" width="14.2" height="14.2" rx="0.7" stroke="currentColor" stroke-width="1.2"/><path d="M5.4 8.35h14.2M5.4 16.65h14.2" stroke="currentColor" stroke-width="1"/><path d="M7.55 5.4v2.25M9.85 5.4v2.25M12.15 5.4v2.25M14.45 5.4v2.25M16.75 5.4v2.25M7.55 17.35v2.25M9.85 17.35v2.25M12.15 17.35v2.25M14.45 17.35v2.25M16.75 17.35v2.25" stroke="currentColor" stroke-width="1"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-anim="connect" data-tip="Connect" aria-label="Connect Elements">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><circle cx="7.2" cy="12.5" r="2.25" stroke="currentColor" stroke-width="1.5"/><circle cx="17.8" cy="7.2" r="2.25" stroke="currentColor" stroke-width="1.5"/><circle cx="17.8" cy="17.8" r="2.25" stroke="currentColor" stroke-width="1.5"/><path d="M9.2 11.4 15.6 8.2M9.2 13.6 15.6 16.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <div id="textRow" class="anim-row act-row tool-seg" role="group" aria-label="Text tools">
+            <button type="button" class="icon-btn" data-text="find" data-tip="Find and Replace Text" aria-label="Find and Replace Text">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.6 6.1h7.4M4.6 6.1v1.7M12 6.1v1.7M8.3 6.1v11.1M6.3 17.2h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.3" cy="14.3" r="3.15" stroke="currentColor" stroke-width="1.5"/><path d="M18.6 16.7 21.3 19.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="fonts" data-tip="Replace Fonts" aria-label="Replace Fonts">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M7.424 5.538v6.812M4.538 5.538h5.772" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.649 7.3v2.24h-2.24" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.31 7.982a5.027 5.027 0 0 1 5.748.967" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M7.362 17.7v-2.24H9.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.69 17.024a5.024 5.024 0 0 1-5.735-.973" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M15.883 19.461h3.386M17.576 12.65v6.812M14.689 13.845V12.652h5.772v1.193" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="split" data-tip="Split Text Object" aria-label="Split Text Object">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M6.2 6.2v3.1M18.8 6.2v3.1M8.4 7.7h8.2M12.5 7.7v9.4M9.3 17.1h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="type" data-tip="Typewriter" aria-label="Typewriter">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.3 6.3h6.1M4.3 6.3v1.6M10.4 6.3v1.6M7.35 6.3v9.3M5.6 15.6h3.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.15 10.1 13.45 14.7 15.75 10.1M13.45 14.7 12.55 17.7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><rect x="17.3" y="5.6" width="3.5" height="13.6" rx="0.7" fill="currentColor"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="box" data-tip="Text Box Generator" aria-label="Text Box Generator">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.2 8.4V5.4h3M16.8 5.4h3v3M19.8 16.6v3h-3M8.2 19.6h-3v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3 5.4h4.4M10.3 19.6h4.4M5.2 10.4v4.2M19.8 10.4v4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.7 9.3h7.6M8.7 9.3v1.5M16.3 9.3v1.5M12.5 9.3v6.3M10.6 15.6h3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="limit" data-tip="Text Area Limiter" aria-label="Text Area Limiter">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M3.8 6.6h3.1M6.9 3.8v3.1M18.1 6.6h3.1M18.1 3.8v3.1M18.1 18.4h3.1M18.1 18.1v3.1M3.8 18.4h3.1M6.9 18.1v3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.1 5.1h4.8M10.1 19.9h4.8M5.1 10.2v4.6M19.9 10.2v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.8 9.2h7.4M8.8 9.2v1.45M16.2 9.2v1.45M12.5 9.2v6.4M10.6 15.6h3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="wiggly" data-tip="Wiggly Text" aria-label="Wiggly Text">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.95 10.87L11.62 6.44M5.95 10.87L6.87 12.05M11.62 6.44L12.55 7.62M8.79 8.65L14.45 15.90M12.87 17.14L16.03 14.67M13.39 6.58L15.36 5.04M15.66 8.36L17.63 6.82M16.83 11.00L18.80 9.46" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="reveal" data-tip="Text Reveal" aria-label="Text Reveal">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.4 7.2h6.1M4.4 10.1h5.3M4.4 13h6.1M4.4 15.9h5.3M4.4 18.8h6.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.3 18.8 16.5 6.4 20.7 18.8M13.8 14.5h5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-text="highlight" data-tip="Highlight Text" aria-label="Highlight Text">
+                <svg viewBox="0 0 25 25" fill="currentColor" aria-hidden="true"><g transform="translate(1.15 0.01)"><path d="M14.1 10.72V4.97H3.97v15.05H14.1v-3.29a3.29 3.29 0 0 1-1.12-.9 3.39 3.39 0 0 1-.62-3.06A3.26 3.26 0 0 1 14.1 10.72Zm-1.75-.09a.75.75 0 0 1-.75-.75V9.1h-1.56v6.93h.78a.75.75 0 1 1 0 1.5H7.75a.75.75 0 0 1 0-1.5h.79V9.1H6.97v.78a.75.75 0 0 1-1.5 0V7.61H13.1v2.28a.75.75 0 0 1-.75.75Z"/><path d="M18.61 13.37a1.15 1.15 0 0 0 .03-.98 3.36 3.36 0 0 0-4.14-1.86 3.24 3.24 0 0 0-.4.19V12.6a1.75 1.75 0 0 1 .86-.64 2 2 0 0 1 .62-.1 1.82 1.82 0 0 1 1.47.74l-2.95.68v1.54l3.75-.86a1.14 1.14 0 0 0 .76-.59Z"/><path d="M15.49 17.04h.17a3.65 3.65 0 0 0 2.55-1.12.75.75 0 1 0-1.06-1.07 2.17 2.17 0 0 1-1.57.69 1.69 1.69 0 0 1-1.43-.66l-.05-.06v1.9a3.16 3.16 0 0 0 1.39.32Z"/></g></svg>
+            </button>
+        </div>
+        <div id="exprRow" class="expr-row act-row tool-seg" role="group" aria-label="Expressions">
+            <button type="button" class="icon-btn" data-tool="remap" data-tip="Time remap" aria-label="Time remap">
+                <svg viewBox="-2.1 -2.1 28.2 28.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.15v5.1l3.65 2.1"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="tilt" data-tip="Tilt with movement" aria-label="Tilt with movement">
+                <svg viewBox="-4.1 -3.3 30.3 30.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="m16.716 11.06l3.71-2.581c.614-.428.76-1.276.324-1.894a1.37 1.37 0 0 0-1.901-.345l-7.42 5.163l-.58.394l.03-2.539a1.529 1.529 0 0 0-3.044-.216l-.643 4.487c-.145 1.018-.218 1.527-.182 2.016c.056.745.297 1.465.7 2.095c.265.413.63.776 1.358 1.504l1.536 1.532a4.53 4.53 0 0 0 5.695.57l3.293-2.179l.371-.258c.615-.428.76-1.276.325-1.894a1.37 1.37 0 0 0-1.902-.345l-.37.258m-1.3-5.768l-1.113.775m1.113-.775a1.37 1.37 0 0 1 1.901.345c.436.618.29 1.466-.324 1.894l-.742.516m0 0l-.37.258m.37-.258a1.37 1.37 0 0 1 1.901.345c.436.618.29 1.466-.324 1.894l-.37.258"/><path d="M14.636 4.965c-.397.395-2.123.281-2.76.202m2.76-.202c.397-.396.409-2.328.329-2.963m-.329 2.963c-1.02-1.769-5.08-4.59-9.109-1.769C3.581 4.56 3.306 5.418 2.998 5.994M2.998 5.994c-.53-.18-1.195-1.777-1.407-2.383M2.998 5.994c.531.18 2.267-.668 2.801-1.022"/></svg>
+            </button>
+            <button type="button" class="icon-btn" data-tool="pulse" data-tip="Pulse with audio" aria-label="Scale pulse">
+                <svg viewBox="-2.2 -2.2 28.4 28.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.3 8.05v7.9M7.65 2.95v18.1M12 8.05v7.9M16.35 2.95v18.1M20.7 8.05v7.9"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="exprRemove" data-tip="Remove expressions" aria-label="Remove Expressions">
+                <svg viewBox="3.34 4.39 18.08 18.08" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.55 5.85h1.2c1 0 1.65.66 1.65 1.58v3.45l2.2 2.42-2.2 2.42v3.45c0 .92-.65 1.58-1.65 1.58h-1.2"/><path d="M3.15 8.55h10.15"/><path d="M5.55 8.55V6.82c0-.62.5-1.12 1.12-1.12h2.86c.62 0 1.12.5 1.12 1.12v1.73"/><path d="M4.2 8.55l.68 11.05c.06.88.78 1.55 1.66 1.55h3.72c.88 0 1.6-.67 1.66-1.55l.68-11.05"/><path d="M7.05 11.25v6.7M9.95 11.25v6.7" stroke-width="1.2"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="exprFindReplace" data-tip="Find expressions" aria-label="Find and Replace Expressions">
+                <svg viewBox="3.87 3.89 16.21 16.21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.05" cy="10.35" r="4.7"/><path d="M10.55 13.95 13.85 17.25"/><path d="M16.55 4.55h1.2c1 0 1.65.66 1.65 1.58v3.45l2.2 2.42-2.2 2.42v3.45c0 .92-.65 1.58-1.65 1.58h-1.2"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="exprTrash" data-tip="Delete an expression" aria-label="Delete expression" hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="exprAdd" data-tip="Add an expression" aria-label="Add expression">
+                <svg viewBox="1.9 1.9 19.8 19.8" fill="currentColor" aria-hidden="true"><path d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>
+            </button>
+        </div>
+        <div id="objectRow" class="object-launch">
+            <button type="button" class="object-launch-btn" id="createObjectBtn" data-lks="createObject" data-tip="Create New Object" aria-label="Create New Object">
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><rect x="4.2" y="5.2" width="9.2" height="9.2" rx="1.4" stroke="currentColor" stroke-width="1.5"/><circle cx="16.6" cy="16.4" r="4.4" stroke="currentColor" stroke-width="1.5"/></svg>
+                <span>Create New Object</span>
+            </button>
+        </div>
+    </section>
+
+    </div>
+
+    <div id="tabLoop" class="tab-pane" data-tab="loop">
+        <div class="loop-stack" id="loopStack">
+            <div class="loop-row" id="loopRowA"></div>
+            <div class="loop-row" id="loopRowB"></div>
+        </div>
+    </div>
+
+    <div id="tabGrid" class="tab-pane" data-tab="grid">
+        <section class="block">
+            <div class="block-head">
+                <span>Grid</span>
+                <span id="gridSub" class="block-info"></span>
+            </div>
+            <div class="stage" data-tip="Click to skip">
+                <div id="gridBoard" class="board"></div>
+            </div>
+            <div class="nums nums-3">
+                <label class="num">Columns
+                    <span class="stepper">
+                        <button type="button" class="step" data-for="cols" data-step="-1" data-tip="Fewer columns" aria-label="Fewer columns">−</button>
+                        <input id="gridCols" inputmode="numeric" maxlength="2" spellcheck="false" />
+                        <button type="button" class="step" data-for="cols" data-step="1" data-tip="More columns" aria-label="More columns">+</button>
+                    </span>
+                </label>
+                <label class="num">Rows
+                    <span class="stepper">
+                        <button type="button" class="step" data-for="rows" data-step="-1" data-tip="Fewer rows" aria-label="Fewer rows">−</button>
+                        <input id="gridRows" inputmode="numeric" maxlength="2" spellcheck="false" />
+                        <button type="button" class="step" data-for="rows" data-step="1" data-tip="More rows" aria-label="More rows">+</button>
+                    </span>
+                </label>
+                <label class="num" data-tip="Join width, px">Band
+                    <input id="gridBand" inputmode="numeric" spellcheck="false" />
+                </label>
+            </div>
+            <div class="row2">
+                <div class="seg" id="gridFill">
+                    <button type="button" class="preset" data-fill="across" data-tip="Fill left to right">Across</button>
+                    <button type="button" class="preset" data-fill="down" data-tip="Fill top to bottom">Down</button>
+                </div>
+                <div class="seg" id="gridFit">
+                    <button type="button" class="preset" data-fit="cover" data-tip="Fill and crop">Cover</button>
+                    <button type="button" class="preset" data-fit="fit" data-tip="Fit the whole">Fit</button>
+                </div>
+            </div>
+            <div class="seg" id="gridLayout">
+                <button type="button" class="preset" data-layout="grid" data-tip="Equal cells">Grid</button>
+                <button type="button" class="preset" data-layout="pair" data-tip="Small, then large">Pair</button>
+                <button type="button" class="preset" data-layout="stack" data-tip="Middle in front">Stack</button>
+            </div>
+            <div class="seg" id="gridFormat">
+                <button type="button" class="preset" data-format="9x16" data-w="1080" data-h="1920" data-tip="1080×1920. Again clears">9:16</button>
+                <button type="button" class="preset" data-format="4x5" data-w="1080" data-h="1350" data-tip="1080×1350. Again clears">4:5</button>
+                <button type="button" class="preset" data-format="1x1" data-w="1080" data-h="1080" data-tip="1080×1080. Again clears">1:1</button>
+                <button type="button" class="preset" data-format="16x9" data-w="1920" data-h="1080" data-tip="1920×1080. Again clears">16:9</button>
+            </div>
+            <button type="button" id="gridReplace" class="apply-btn replace-btn" data-tip="Swap with the selection">Replace</button>
+        </section>
+        <section class="block">
+            <div class="checks">
+                <label class="check" id="gridStaticWrap" data-tip="Gradient, eye and a count on each cell"><input id="gridStatic" type="checkbox" /><span>Static</span></label>
+                <label class="check" data-tip="Null Position and Scale"><input id="gridEssential" type="checkbox" /><span>Essential Graphics</span></label>
+            </div>
+            <button type="button" id="gridEg" class="apply-btn eg-btn" data-tip="Update Essential" hidden>Apply</button>
+        </section>
+        <button type="button" id="gridBuild" class="apply-btn" data-tip="Build the grid" disabled>Create grid</button>
+    </div>
+
+    <div id="tabWiggle" class="tab-pane" data-tab="wiggle">
+        <div class="stage">
+            <canvas id="wiggleStage"></canvas>
+        </div>
+        <div class="kinds" id="wiggleKinds">
+            <button class="kind" type="button" data-kind="pos" data-tip="Wiggle Position"><span class="kdot"></span>Pos</button>
+            <button class="kind" type="button" data-kind="scale" data-tip="Wiggle Scale"><span class="kdot"></span>Scale</button>
+            <button class="kind" type="button" data-kind="rot" data-tip="Wiggle Rotation"><span class="kdot"></span>Rot</button>
+            <button class="kind" type="button" data-kind="opac" data-tip="Wiggle Opacity"><span class="kdot"></span>Opac</button>
+            <button class="kind" type="button" data-kind="anchor" data-tip="Wiggle Anchor Point"><span class="kdot"></span>Anch</button>
+        </div>
+        <div class="controls">
+            <div class="slider">
+                <label class="slider-name" for="wiggleFreq">Speed</label>
+                <input id="wiggleFreq" type="range" min="0" max="30" step="0.1" value="1" />
+                <input id="wiggleFreqVal" class="num" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" value="1" data-tip="Wiggles per second" />
+            </div>
+            <div class="slider">
+                <label class="slider-name" for="wiggleAmp">Amount</label>
+                <input id="wiggleAmp" type="range" min="0" max="100" step="1" value="20" />
+                <input id="wiggleAmpVal" class="num" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" value="20" data-tip="Wiggle amount" />
+            </div>
+            <div class="slider dim" id="wiggleLoopRow">
+                <span class="slider-name loop-name">
+                    <button id="wiggleLoopBtn" class="switch" type="button" data-tip="Loop the wiggle" aria-label="Loop"></button>Loop
+                </span>
+                <input id="wiggleLoopDur" type="range" min="1" max="30" step="1" value="10" disabled />
+                <span class="num-wrap">
+                    <input id="wiggleLoopVal" class="num" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" value="10" data-tip="Loop, seconds" disabled />
+                    <span class="unit">s</span>
+                </span>
+            </div>
+            <div class="slider dim" id="wiggleStepRow">
+                <span class="slider-name loop-name">
+                    <button id="wiggleStepBtn" class="switch" type="button" data-tip="Hold each step" aria-label="Steps"></button>Steps
+                </span>
+                <input id="wiggleStepFps" type="range" min="1" max="30" step="1" value="12" disabled />
+                <span class="num-wrap">
+                    <input id="wiggleStepVal" class="num fps-num" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" value="12" data-tip="Steps per second" disabled />
+                    <span class="unit">fps</span>
+                </span>
+            </div>
+            <div class="axes-row">
+                <span class="slider-name">Axes</span>
+                <div class="seg" id="wiggleAxes">
+                    <button id="wiggleAll" type="button" data-tip="All axes">All</button>
+                    <button id="wiggleX" type="button" data-tip="X only">X</button>
+                    <button id="wiggleY" type="button" data-tip="Y only">Y</button>
+                    <button id="wiggleZ" type="button" data-tip="Z only">Z</button>
+                </div>
+            </div>
+        </div>
+        <div class="wiggle-row">
+            <button id="wiggleApply" class="wiggle-apply" type="button" data-tip="Wiggle selection">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12l3-5 3 9 3-11 3 13 3-9 3 5h2" /></svg>
+                <span>Apply</span>
+            </button>
+            <button id="wiggleRemove" class="wiggle-trash" type="button" data-tip="Remove wiggles" aria-label="Remove wiggles">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div id="tabSpring" class="tab-pane" data-tab="spring">
+        <div class="top">
+            <div class="stage">
+                <canvas id="nPad"></canvas>
+                <span class="axis axis-x">Bounce →</span>
+                <span class="axis axis-y">Freedom →</span>
+            </div>
+            <div class="side">
+                <div class="kinds" id="nPresets"></div>
+                <div class="row small acts">
+                    <div class="seg">
+                        <button id="nOnBtn" type="button" data-tip="Turn springs on">On</button>
+                        <button id="nOffBtn" type="button" data-tip="Turn springs off">Off</button>
+                    </div>
+                    <button id="nBakeBtn" class="chip bake" type="button" data-tip="Bake to keys. Shift: work area">Bake</button>
+                </div>
+                <div class="gsliders" id="nGlobalSliders"></div>
+            </div>
+        </div>
+        <div class="row">
+            <button id="nSpringBtn" class="apply" type="button" data-tip="Spring selection">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17c3 0 3-10 6-10s3 10 6 10 3-6 6-6h2" /></svg>
+                <span>Spring</span>
+            </button>
+            <button id="nRemoveBtn" class="chip sq trash" type="button" data-tip="Remove springs" aria-label="Remove springs">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/>
+                </svg>
+            </button>
+            <button id="nMenuBtn" class="chip sq" type="button" data-tip="Settings" aria-label="Settings">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.5" cy="8" r="1.4" fill="currentColor"/></svg>
+            </button>
+        </div>
+        <section class="list">
+            <div class="list-head">
+                <span id="nSelInfo" class="sel-info">Select a layer or properties</span>
+            </div>
+            <div id="nRows" class="rows"></div>
+        </section>
+        <div id="nConfirmBar" class="confirm hidden">
+            <span id="nConfirmText"></span>
+            <button id="nConfirmYes" class="chip on" type="button">Replace</button>
+            <button id="nConfirmNo" class="chip" type="button">Skip</button>
+        </div>
+        <div id="nMenuPop" class="pop hidden">
+            <label><input type="checkbox" id="nOptVariation" /> Natural variation between properties</label>
+            <label><input type="checkbox" id="nOptWorkArea" /> Bake only inside the work area</label>
+            <label><input type="checkbox" id="nOptAutoApply" /> Apply while dragging the pad</label>
+        </div>
+    </div>
+
+<div id="tabMarkers" class="tab-pane" data-tab="markers">
+<section class="block">
+        <div class="block-head"><span>Move</span><span class="sel-n" data-tip="Selected layers">0 layers</span></div>
+        <div class="pair">
+            <div class="radios" id="scopeSeg">
+                <button type="button" class="preset radio" data-scope="all" data-tip="All markers"><span class="pip" aria-hidden="true"></span>All</button>
+                <button type="button" class="preset radio" data-scope="work" data-tip="In the work area"><span class="pip" aria-hidden="true"></span>Work area</button>
+            </div>
+            <label class="num" data-tip="Frames to move">
+                <span class="stepper">
+                    <button type="button" class="step arrow" id="nudgeLeft" data-tip="Earlier" aria-label="Move markers earlier">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.25 3.5 5.75 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <input id="nudge" inputmode="decimal" spellcheck="false" />
+                    <button type="button" class="step arrow" id="nudgeRight" data-tip="Later" aria-label="Move markers later">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.75 3.5 10.25 8 5.75 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </span>
+            </label>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head"><span>Actions</span><span class="sel-n" data-tip="Selected layers">0 layers</span></div>
+        <div class="action-row">
+        <div class="radios" id="orderSeg">
+            <button type="button" class="preset radio" data-order="0" data-tip="Keep the top"><span class="pip" aria-hidden="true"></span>Top</button>
+            <button type="button" class="preset radio" data-order="1" data-tip="Keep the bottom"><span class="pip" aria-hidden="true"></span>Bottom</button>
+        </div>
+        <div class="counts">
+            <label class="count" data-tip="Frames between groups">
+                <span class="count-name">Num</span>
+                <span class="stepper">
+                    <button type="button" class="step" id="framesDown" data-tip="Fewer frames" aria-label="Fewer frames">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                    <input id="frames" inputmode="decimal" spellcheck="false" />
+                    <button type="button" class="step" id="framesUp" data-tip="More frames" aria-label="More frames">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                </span>
+            </label>
+            <label class="count" data-tip="Layers on one time">
+                <span class="count-name">Step</span>
+                <span class="stepper">
+                    <button type="button" class="step" id="stepDown" data-tip="Smaller groups" aria-label="Smaller groups">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                    <input id="step" inputmode="numeric" spellcheck="false" />
+                    <button type="button" class="step" id="stepUp" data-tip="Larger groups" aria-label="Larger groups">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </button>
+                </span>
+            </label>
+        </div>
+        </div>
+        <div class="actions" id="actions">
+            <button type="button" class="act" data-mode="line" data-tip="At the playhead">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <rect class="play" x="7.35" y="0.8" width="1.3" height="14.4" rx="0.5"/>
+                    <circle class="dot top" cx="8" cy="2.2" r="1.35"/>
+                    <circle class="dot" cx="8" cy="6.07" r="1.35"/>
+                    <circle class="dot" cx="8" cy="9.93" r="1.35"/>
+                    <circle class="dot bot" cx="8" cy="13.8" r="1.35"/>
+                </svg>
+                <span>Line</span>
+            </button>
+            <button type="button" class="act" data-mode="forward" data-tip="Later by Num">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle class="dot top" cx="2.2" cy="2.2" r="1.35"/>
+                    <circle class="dot" cx="6.07" cy="6.07" r="1.35"/>
+                    <circle class="dot" cx="9.93" cy="9.93" r="1.35"/>
+                    <circle class="dot bot" cx="13.8" cy="13.8" r="1.35"/>
+                </svg>
+                <span>Forward</span>
+            </button>
+            <button type="button" class="act" data-mode="backward" data-tip="Earlier by Num">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle class="dot top" cx="13.8" cy="2.2" r="1.35"/>
+                    <circle class="dot" cx="9.93" cy="6.07" r="1.35"/>
+                    <circle class="dot" cx="6.07" cy="9.93" r="1.35"/>
+                    <circle class="dot bot" cx="2.2" cy="13.8" r="1.35"/>
+                </svg>
+                <span>Backward</span>
+            </button>
+            <button type="button" class="act" data-mode="random" data-tip="Scatter ± Num">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <circle class="dot top" cx="3.4" cy="2.2" r="1.35"/>
+                    <circle class="dot" cx="9.2" cy="6.07" r="1.35"/>
+                    <circle class="dot" cx="5.6" cy="9.93" r="1.35"/>
+                    <circle class="dot bot" cx="12.2" cy="13.8" r="1.35"/>
+                </svg>
+                <span>Random</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="block is-hidden" id="insideBlock">
+        <div class="block-head" id="insideHead" data-tip="Click to place"><span id="insideTitle">In comp</span><button type="button" id="wand" class="wand" data-tip="Remap and a null" aria-label="Set up remap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5,5.6L5,7L6.4,4.5L5,2L7.5,3.4L10,2L8.6,4.5L10,7L7.5,5.6M19.5,15.4L22,14L20.6,16.5L22,19L19.5,17.6L17,19L18.4,16.5L17,14L19.5,15.4M22,2L20.6,4.5L22,7L19.5,5.6L17,7L18.4,4.5L17,2L19.5,3.4L22,2M13.34,12.78L15.78,10.34L13.66,8.22L11.22,10.66L13.34,12.78M14.37,7.29L16.71,9.63C17.1,10 17.1,10.65 16.71,11.04L5.04,22.71C4.65,23.1 4,23.1 3.63,22.71L1.29,20.37C0.9,20 0.9,19.35 1.29,18.96L12.96,7.29C13.35,6.9 14,6.9 14.37,7.29Z"/></svg></button></div>
+        <div class="inside" id="inside"></div>
+    </section>
+
+    <section class="block">
+        <div class="block-head"><span>Markers</span><span class="sel-n" data-tip="Selected layers">0 layers</span></div>
+        <div class="marks" id="marks">
+            <button type="button" class="mark" data-slot="0" data-tip="Place at the playhead">1</button>
+            <button type="button" class="mark" data-slot="1" data-tip="Place at the playhead">2</button>
+            <button type="button" class="mark" data-slot="2" data-tip="Place at the playhead">3</button>
+            <button type="button" class="mark" data-slot="3" data-tip="Place at the playhead">4</button>
+            <button type="button" class="mark" data-slot="4" data-tip="Place at the playhead">5</button>
+            <button type="button" class="mark" data-slot="5" data-tip="Place at the playhead">6</button>
+            <button type="button" class="mark" data-slot="6" data-tip="Place at the playhead">7</button>
+            <button type="button" class="mark" data-slot="7" data-tip="Place at the playhead">8</button>
+            <button type="button" class="mark" data-slot="8" data-tip="Place at the playhead">9</button>
+            <button type="button" class="mark" data-slot="9" data-tip="Place at the playhead">10</button>
+        </div>
+        <div class="name-row" id="nameRow">
+            <input id="slotName" class="slot-name" placeholder="Rename" spellcheck="false" readonly data-tip="Then type a name" />
+            <button type="button" id="nameOk" class="name-ok" disabled data-tip="Save the name" aria-label="Save name">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.2 6.4 11.2 12.5 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+        <div class="ops">
+            <button type="button" id="assign" class="op" data-tip="Store the nearest" aria-label="Store the nearest marker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z"/></svg></button>
+            <button type="button" id="delMarker" class="op" data-tip="Delete the nearest" aria-label="Delete the nearest marker"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/></svg></button>
+        </div>
+    </section>
+</div>
+<div id="tabRail" class="tab-pane" data-tab="rail">
+<div class="card">
+        <div id="rootName" class="root-name">No path yet</div>
+        <div id="rootSub" class="root-sub">Press Path</div>
+    </div>
+
+    <div class="scheme-row">
+        <div class="count">
+            <button type="button" id="countAuto" title="Auto count">Auto</button>
+            <div class="stepper">
+                <button type="button" id="countMinus" aria-label="Fewer">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+                <input id="countInput" type="number" min="1" max="500" step="1" title="How many riders" />
+                <button type="button" id="countPlus" aria-label="More">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="tiles two" id="sourceRow">
+            <button type="button" class="tile scheme" data-source="curve" title="Even along the path">
+                <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 13C10 13 12 3 20 3s10 10 18 10" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><circle cx="6" cy="12.3" r="1.9" fill="currentColor"/><circle cx="13" cy="7.5" r="1.9" fill="currentColor"/><circle cx="20" cy="3" r="1.9" fill="currentColor"/><circle cx="27" cy="7.5" r="1.9" fill="currentColor"/><circle cx="34" cy="12.3" r="1.9" fill="currentColor"/></svg>
+                <span>Even on curve</span>
+            </button>
+            <button type="button" class="tile scheme" data-source="points" title="One per point">
+                <svg viewBox="0 0 40 16" aria-hidden="true"><path d="M2 13L14 3l12 10 12-10" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><rect x="0" y="11" width="4" height="4" fill="currentColor"/><rect x="12" y="1" width="4" height="4" fill="currentColor"/><rect x="24" y="11" width="4" height="4" fill="currentColor"/><rect x="36" y="1" width="4" height="4" fill="currentColor"/></svg>
+                <span>On points</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="run">
+        <button type="button" id="pathBtn" title="Line, stroke 1">Path</button>
+        <button type="button" id="attachBtn" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18C8 18 9 6 14 6s5 6 7 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="12" r="2.4" fill="currentColor"/></svg>
+            <span>Attach</span>
+        </button>
+        <button type="button" id="detachBtn" title="Remove from selection">Detach</button>
+    </div>
+<span class="info" tabindex="0" aria-label="How to use" data-tip="Path, then Attach. CNTRL stays on top.">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                <path fill="currentColor" d="M7.3 7h1.4v4.6H7.3zM8 4.2a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7z"/>
+            </svg>
+            <span class="tip" role="tooltip">Path, then Attach. CNTRL stays on top.</span>
+        </span>
+</div>
+<div id="tabTween" class="tab-pane" data-tab="tween">
+<div class="row" id="nextRow">
+        <button id="nextBtn" class="act label" type="button"
+            title="Continue into copies">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1.5" y="8" width="7" height="8" rx="1.5" class="ghost" />
+                <rect x="10" y="6.5" width="8" height="11" rx="1.6" class="mid" />
+                <path d="M19.6 9.2l2.9 2.8-2.9 2.8" class="arrow" />
+            </svg>
+            <span>Next</span>
+        </button>
+        <div class="step" id="nextStep" title="How many copies">
+            <button type="button" data-d="-1" aria-label="Fewer">−</button>
+            <span class="num">1</span>
+            <button type="button" data-d="1" aria-label="More">+</button>
+        </div>
+    </div>
+
+    <div class="row" id="betweenRow">
+        <button id="betweenBtn" class="act label" type="button"
+            title="Copies between two layers">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="1" y="6" width="5.5" height="12" rx="1.4" class="mid" />
+                <rect x="8.2" y="8.5" width="3.2" height="7" rx="1" class="ghost" />
+                <rect x="12.6" y="8.5" width="3.2" height="7" rx="1" class="ghost" />
+                <rect x="17.5" y="6" width="5.5" height="12" rx="1.4" class="mid" />
+            </svg>
+            <span>In-Between</span>
+        </button>
+        <div class="step" id="betweenStep" title="How many copies">
+            <button type="button" data-d="-1" aria-label="Fewer">−</button>
+            <span class="num">1</span>
+            <button type="button" data-d="1" aria-label="More">+</button>
+        </div>
+    </div>
+
+    <div id="session" class="tray off">
+        <div id="curve" class="curve"
+            title="Drag handles. Double-click is linear"></div>
+        <div class="tray-side">
+            <div class="chips" id="chips"></div>
+            <div class="tray-actions">
+                <button id="rebuildBtn" class="act sm" type="button" title="Reset to linear">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 8.5A7.5 7.5 0 0 0 5.2 7.4M5 15.5a7.5 7.5 0 0 0 13.8 1.1" class="arrow" />
+                        <path d="M4.6 3.6v4.3h4.3M19.4 20.4v-4.3h-4.3" class="arrow" />
+                    </svg>
+                </button>
+                <button id="doneBtn" class="apply-btn done" type="button" title="Finish the session">Done</button>
+            </div>
+        </div>
+    </div>
+<div id="presetPop" class="pop hidden"></div>
+<div class="seg" id="mode">
+            <button type="button" data-mode="keys" title="All keyframes">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.2" y="4.2" width="7.6" height="7.6" rx="1" transform="rotate(45 8 8)" /></svg>Keys
+            </button>
+            <button type="button" data-mode="time" title="Current time only">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5h7v4.2L8 9 4.5 5.7z" /><rect x="7.35" y="8.5" width="1.3" height="6.5" rx="0.6" /></svg>Now
+            </button>
+        </div>
+</div>
+<div id="tabFly" class="tab-pane" data-tab="fly">
+    <div class="stage">
+        <canvas id="flyStage"></canvas>
+    </div>
+    <div class="body">
+        <div class="bin" id="flyBin">
+            <div class="bin-cap" id="flyBinCap" style="display:none"></div>
+            <div class="bin-empty" id="flyBinEmpty">Select a controller, or add from the Project panel</div>
+            <div class="bin-list" id="flyBinList"></div>
+        </div>
+        <div class="bin-row">
+            <button type="button" id="flyAdd" class="ghost" data-tip="Project selection, or timeline layers">Add</button>
+            <button type="button" id="flyClear" class="ghost" data-tip="Clear the list">Clear</button>
+        </div>
+        <div class="slider">
+            <span class="slider-name">Total</span>
+            <input id="flyCountRange" type="range" min="1" max="100" step="1" value="8" data-tip="Total copies" />
+            <input id="flyCountVal" class="num" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" value="8" data-tip="Copies. Type past 100" />
+        </div>
+        <div class="slider">
+            <span class="slider-name">Size</span>
+            <input id="flySizeRange" type="range" min="10" max="200" step="1" value="100" data-tip="Size %. 100 is original" />
+            <input id="flySizeVal" class="num" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" value="100" data-tip="Type 1–400" />
+        </div>
+    </div>
+    <div class="row">
+        <button id="flyGo" class="apply" type="button" data-tip="Split across layers">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16c4-9 14-9 18 0" /></svg>
+            <span id="flyLabel">Fly</span>
+        </button>
+        <button id="flyRemove" class="chip trash" type="button" data-tip="Remove and restore" aria-label="Remove fly">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" d="M6 1.5h4a.5.5 0 0 1 .5.5v1H13a.5.5 0 0 1 0 1h-.6l-.7 9.6A1.5 1.5 0 0 1 10.2 15H5.8a1.5 1.5 0 0 1-1.5-1.4L3.6 4H3a.5.5 0 0 1 0-1h2.5V2a.5.5 0 0 1 .5-.5zm.5 1.5h3v-.5h-3V3zM4.6 4l.7 9.5a.5.5 0 0 0 .5.5h4.4a.5.5 0 0 0 .5-.5l.7-9.5H4.6zm1.9 1.5a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5z"/>
+            </svg>
+        </button>
+    </div>
+</div>
+<div id="tabZones" class="tab-pane" data-tab="zones">
+    <section class="block">
+        <div class="block-head">
+            <span>Zones</span>
+            <span id="znSub" class="block-info"></span>
+        </div>
+        <div class="stage" data-tip="Tint is the UI. Clear is safe">
+            <div id="znFrame" class="frame">
+                <div id="znBarTop" class="bar top"></div>
+                <div id="znBarBottom" class="bar bottom"></div>
+                <div id="znBarLeft" class="bar left"></div>
+                <div id="znBarRight" class="bar right"></div>
+                <div id="znBarLow" class="bar low" hidden></div>
+            </div>
+        </div>
+        <div class="checks">
+            <label class="check" data-tip="Visible, not in the render"><input id="znGuide" type="checkbox" checked /><span>Guide layer</span></label>
+            <label class="check" data-tip="Wider right margin below">
+                <input id="znColumn" type="checkbox" /><span>Button column</span>
+            </label>
+            <label class="check" data-tip="Lock after creating"><input id="znLock" type="checkbox" /><span>Lock</span></label>
+        </div>
+        <div id="znColumnRow" class="nums" hidden>
+            <label class="num">Below
+                <input id="znBelow" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+            <label class="num">Buttons
+                <input id="znButtons" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+        </div>
+        <div id="znPresets" class="presets"></div>
+        <div class="nums nums-5">
+            <label class="num">Top
+                <input id="znTop" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+            <label class="num">Bottom
+                <input id="znBottom" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+            <label class="num">Left
+                <input id="znLeft" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+            <label class="num">Right
+                <input id="znRight" inputmode="decimal" maxlength="5" spellcheck="false" />
+            </label>
+            <button type="button" id="znReset" class="reset-btn" data-tip="Reset these margins">Reset</button>
+            <button type="button" id="znSave" class="save-btn" data-tip="Save these margins" aria-label="Save">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h8l2 2v10H3z M5.5 2v3.5h5V2 M5.5 14v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+    </section>
+    <button type="button" id="znAdd" class="apply-btn" data-tip="Add zone. Same name replaces">Add zone</button>
+    <div class="row2">
+        <button type="button" id="znRemove" class="apply-btn quiet" data-tip="Remove this zone">Remove</button>
+        <button type="button" id="znClear" class="apply-btn quiet" data-tip="Remove every zone">Clear all</button>
+    </div>
+</div>
+
+    <div id="tabAlign" class="tab-pane guest-pane" data-tab="align"></div>
+    <div id="tabSlider" class="tab-pane guest-pane" data-tab="slider"></div>
+    <div id="tabCarousel" class="tab-pane guest-pane" data-tab="carousel"></div>
+    <div id="tabHevc" class="tab-pane guest-pane" data-tab="hevc"></div>
+    <div id="tabCards" class="tab-pane guest-pane" data-tab="cards"></div>
+    <div id="tabFilter" class="tab-pane guest-pane" data-tab="filter"></div>
+    <div id="tabCaptions" class="tab-pane guest-pane" data-tab="captions"></div>
+    <div id="tabDup" class="tab-pane guest-pane" data-tab="dup"></div>
+    <div id="tabSound" class="tab-pane guest-pane" data-tab="sound"></div>
+
+    <footer class="foot">
+        <div id="sizeStatus" class="status">Select compositions in the active window</div>
+        <button id="panelReload" class="reload-btn" type="button" data-tip="Reload the panel" aria-label="Reload">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z"/></svg>
+        </button>
+        <button id="tipOpen" class="tip-open" type="button" data-tip="Luck, and a quiet thank-you" aria-label="Luck and a quiet thank-you" aria-expanded="false" aria-controls="tipPop">
+            <img src="./img/zcash-mark.png?v=3" width="12" height="12" alt="" />
+        </button>
+        <span id="statusDot" class="dot" data-tip="Not connected"></span>
+    </footer>
+</div>
+
+<div id="tipPop" class="tip-pop" hidden>
+    <img class="tip-qr" src="./img/zcash-qr.png?v=2" width="148" height="148" alt="Zcash QR" />
+    <p class="tip-wish">If a click got saved — luck, and creative wins.</p>
+    <p class="tip-kind">Zcash</p>
+    <button id="tipAddr" class="tip-addr" type="button" data-tip="Copy address">u1857lm8xl6llf6l46n4l7gevrc9yavsqzeauexjaekqfehdvuvtltcwpxrf6eqrjgas572xs4gkalg84xn6r5crc6gmr8tvel4vlncvhw</button>
+    <p id="tipCopied" class="tip-copied" hidden>Copied</p>
+</div>
+
+<div id="colorPop" class="color-pop" hidden>
+    <div id="colorSv" class="color-sv"><span id="colorDot" class="color-dot"></span></div>
+    <input id="colorHue" class="color-hue" type="range" min="0" max="360" step="1" value="0" aria-label="Hue" />
+    <div class="color-row">
+        <input id="colorHex" class="color-hex" spellcheck="false" maxlength="7" aria-label="Hex color" />
+        <button type="button" id="colorPick" class="eyedrop" aria-label="Pick a color from the screen" data-tip="Pick a color from the screen"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.35,11.72L17.22,13.85L15.81,12.43L8.1,20.14L3.5,22L5.36,17.4L13.07,9.69L11.66,8.28L13.79,6.15L19.35,11.72M16.76,3C17.93,1.83 19.83,1.83 21,3C22.17,4.17 22.17,6.07 21,7.24L19.08,9.16L14.84,4.92L16.76,3Z"/></svg></button>
+    </div>
+</div>
+<div id="modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+        <div id="modalTitle" class="modal-title">Reduce Project</div>
+        <div id="modalText" class="modal-text"></div>
+        <ul id="modalList" class="modal-list hidden"></ul>
+        <div class="modal-actions">
+            <button id="modalCancel" class="apply-btn" type="button">Cancel</button>
+            <button id="modalOk" class="apply-btn modal-ok" type="button">Delete</button>
+        </div>
+    </div>
+</div>
+<script src="./js/CSInterface.js?v=2"></script>
+<script src="./js/store-bridge.js?v=7"></script>
+<script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+<script src="./js/loop-icons.js?v=3"></script>
+<script src="./js/layout.js?v=1"></script>
+<script src="./js/grid.js?v=7"></script>
+<script src="./js/wiggle-preview.js?v=1"></script>
+<script src="./js/wiggle.js?v=2"></script>
+<script src="./js/spring-pad.js?v=1"></script>
+<script src="./js/spring.js?v=6"></script>
+<script src="./js/markers.js?v=4"></script>
+<script src="./js/rail.js?v=3"></script>
+<script src="./js/tween-curve.js?v=1"></script>
+<script src="./js/tween.js?v=5"></script>
+<script src="./js/fly-preview.js?v=1"></script>
+<script src="./js/fly.js?v=1"></script>
+<script src="./js/zones.js?v=2"></script>
+<script src="./js/zones-panel.js?v=1"></script>
+<script src="./js/guests.js?v=12"></script>
+<script src="./js/kit.js?v=14"></script>
+<script src="./js/anim.js?v=2"></script>
+<script src="./js/stroke.js?v=1"></script>
+<script src="./js/expr.js?v=7"></script>
+<script src="./js/text.js?v=5"></script>
+<script src="./js/main.js?v=205"></script>
+<script src="./js/tip.js?v=3"></script>
+</body>
+</html>

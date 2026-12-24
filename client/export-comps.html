@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Export Comps</title>
+    <link rel="stylesheet" href="./css/styles.css?v=227" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window kit-window">
+    <div class="dup-card kit-card">
+        <p class="kit-note">Saves the selected composition as a separate project. Only that comp and what it uses stay in the file. Collect copies the footage next to it.</p>
+        <div class="kit-row">
+            <input id="expFolder" class="kit-wide" type="text" placeholder="Folder" readonly />
+            <button type="button" class="apply-btn" id="expFolderBtn">Folder</button>
+        </div>
+        <select id="expMode">
+            <option value="active">Active comp</option>
+            <option value="selected">Selected comps</option>
+            <option value="each">Each selected as its own project</option>
+        </select>
+        <input id="expPattern" class="kit-wide" type="text" value="$comp" />
+        <div class="kit-checks">
+            <label class="check"><input id="expLinked" type="checkbox" checked /><span>Linked comps</span></label>
+            <label class="check"><input id="expCollect" type="checkbox" checked /><span>Collect footage</span></label>
+            <label class="check"><input id="expSave" type="checkbox" checked /><span>Save first</span></label>
+        </div>
+        <button type="button" class="apply-btn main-btn is-quiet" id="expApply">Export</button>
+        <div id="expStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/export-comps.js?v=2"></script>
+</body>
+</html>

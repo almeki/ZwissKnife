@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find and Replace Expressions</title>
+    <link rel="stylesheet" href="./css/styles.css?v=247" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window kit-window">
+    <div class="dup-card kit-card">
+        <textarea id="exprFind" class="kit-area" rows="2" placeholder="Find" autocomplete="off" spellcheck="false"></textarea>
+        <textarea id="exprReplace" class="kit-area" rows="2" placeholder="Replace" autocomplete="off" spellcheck="false"></textarea>
+        <button type="button" class="apply-btn" id="exprFindBtn">Find</button>
+        <div class="kit-fields-2">
+            <select id="exprScope">
+                <option value="props">Selected properties</option>
+                <option value="layers" selected>Selected layers</option>
+                <option value="comp">Active composition</option>
+                <option value="comps">Selected compositions</option>
+                <option value="project">Entire project</option>
+            </select>
+            <select id="exprFilter">
+                <option value="all">All expressions</option>
+                <option value="enabled">Enabled</option>
+                <option value="disabled">Disabled</option>
+                <option value="errors">With errors</option>
+            </select>
+        </div>
+        <div class="kit-checks">
+            <label class="check"><input id="exprCase" type="checkbox" /><span>Match case</span></label>
+            <label class="check"><input id="exprWord" type="checkbox" /><span>Not inside words</span></label>
+        </div>
+        <div id="exprHits" class="kit-list"><div class="kit-empty">Find to list expressions</div></div>
+        <div class="kit-actions">
+            <button type="button" class="apply-btn main-btn is-quiet" id="exprReplaceAll">Replace All</button>
+        </div>
+        <div id="exprFindStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/find-replace-expr.js?v=2"></script>
+</body>
+</html>

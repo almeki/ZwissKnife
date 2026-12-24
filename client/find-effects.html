@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Find Effects</title>
+    <link rel="stylesheet" href="./css/styles.css?v=227" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window kit-window">
+    <div class="dup-card kit-card">
+        <div class="kit-row">
+            <input id="findSearch" class="kit-wide" type="text" placeholder="Effect name" autocomplete="off" spellcheck="false" />
+            <button type="button" class="apply-btn" id="findSearchBtn">Find</button>
+        </div>
+        <div class="kit-fields-2">
+            <select id="findScope">
+                <option value="1">Active comp</option>
+                <option value="0">Selected layers</option>
+                <option value="2">Selected comps</option>
+                <option value="3">Whole project</option>
+            </select>
+            <select id="findFilter">
+                <option value="0">All</option>
+                <option value="1">Enabled</option>
+                <option value="2">Disabled</option>
+                <option value="3">Missing</option>
+            </select>
+        </div>
+        <div class="kit-checks">
+            <label class="check"><input id="findCase" type="checkbox" /><span>Match case</span></label>
+            <label class="check"><input id="findWord" type="checkbox" /><span>Whole word</span></label>
+        </div>
+        <div id="findList" class="kit-list"><div class="kit-empty">Search to list effects</div></div>
+        <div class="kit-actions">
+            <button type="button" class="apply-btn" id="findAll">Select all</button>
+            <button type="button" class="apply-btn" id="findNone">Clear</button>
+        </div>
+        <div class="kit-grid">
+            <button type="button" class="apply-btn" id="findEnable">Enable</button>
+            <button type="button" class="apply-btn" id="findDisable">Disable</button>
+            <button type="button" class="apply-btn" id="findDelete">Delete</button>
+            <button type="button" class="apply-btn" id="findReveal">Reveal</button>
+        </div>
+        <div id="findStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/find-effects.js?v=4"></script>
+</body>
+</html>

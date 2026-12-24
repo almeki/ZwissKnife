@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slider</title>
+    <link rel="stylesheet" href="./css/styles.css?v=68" />
+</head>
+<body>
+<div class="app">
+    <section class="block">
+        <div class="block-head">
+            <span>Arc</span>
+            <span id="sub" class="block-info"></span>
+        </div>
+        <div class="stage" id="stage">
+            <svg id="board" viewBox="-100 -40 200 80" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="modes" id="bendSeg">
+            <button type="button" class="mode on" data-bend="hill" data-tip="Middle slide on the top of the circle" aria-label="Hill">
+                <svg class="arc-icon" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 20 A9.5 9.5 0 0 1 25.5 20"/></svg>
+            </button>
+            <button type="button" class="mode" data-bend="valley" data-tip="Middle at the bottom" aria-label="Valley">
+                <svg class="arc-icon valley" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 20 A9.5 9.5 0 0 1 25.5 20"/></svg>
+            </button>
+            <button type="button" class="mode" data-bend="right" data-tip="Middle slide on the right of the circle" aria-label="Right">
+                <svg class="arc-icon right" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 20 A9.5 9.5 0 0 1 25.5 20"/></svg>
+            </button>
+            <button type="button" class="mode" data-bend="left" data-tip="Middle slide on the left of the circle" aria-label="Left">
+                <svg class="arc-icon left" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M6.5 20 A9.5 9.5 0 0 1 25.5 20"/></svg>
+            </button>
+        </div>
+        <div class="fields">
+            <div class="quad">
+                <label>Radius
+                    <input id="radius" inputmode="decimal" spellcheck="false" data-tip="Circle size, px. Shift ±10" />
+                </label>
+                <label>Span
+                    <input id="span" inputmode="decimal" spellcheck="false" data-tip="Degrees, first to last. Shift ±10" />
+                </label>
+                <label>Tilt
+                    <input id="tilt" inputmode="decimal" spellcheck="false" data-tip="100 follows the path. Shift ±10" />
+                </label>
+                <label>Depth
+                    <input id="depth" inputmode="decimal" spellcheck="false" data-tip="Shrink toward the sides. Shift ±10" />
+                </label>
+            </div>
+        </div>
+        <div class="block-head">
+            <button type="button" id="solidToggle" class="run-toggle" aria-pressed="false" aria-label="3D" data-tip="3D slides. Z and Back set depth"><span class="run-knob"></span></button>
+            <span>3D</span>
+        </div>
+        <div class="timing">
+            <label>X
+                <input id="turnX" inputmode="decimal" spellcheck="false" data-tip="Turn on X while flying in. Shift ±10" />
+            </label>
+            <label>Y
+                <input id="turnY" inputmode="decimal" spellcheck="false" data-tip="Turn on Y while flying in. Shift ±10" />
+            </label>
+            <label>Z
+                <input id="z" inputmode="decimal" spellcheck="false" data-tip="Center depth, px. Shift ±10" />
+            </label>
+            <label>Back
+                <input id="back" inputmode="decimal" spellcheck="false" data-tip="How far the others sit back. Shift ±10" />
+            </label>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="block-head">
+            <button type="button" id="fxToggle" class="run-toggle" aria-pressed="false" aria-label="Proximity" data-tip="Grow, Spread, Lift, Saturation, Blur"><span class="run-knob"></span></button>
+            <span>Proximity</span>
+        </div>
+        <div class="fields five">
+            <label>Grow
+                <input id="grow" inputmode="decimal" spellcheck="false" data-tip="Extra size on the center. Shift ±10" />
+            </label>
+            <label>Spread
+                <input id="spread" inputmode="decimal" spellcheck="false" data-tip="Push others aside. Shift ±10" />
+            </label>
+            <label>Lift
+                <input id="lift" inputmode="decimal" spellcheck="false" data-tip="Center off the circle. Shift ±10" />
+            </label>
+            <label>Saturation
+                <input id="sat" inputmode="decimal" spellcheck="false" data-tip="Saturation of the others. Shift ±10" />
+            </label>
+            <label>Blur
+                <input id="blur" inputmode="decimal" spellcheck="false" data-tip="Blur of the others, px. Shift ±10" />
+            </label>
+        </div>
+        <div class="fields">
+            <button type="button" id="linkFx" class="order-btn span-2" data-tip="Copy effect to every slide. Center keeps it"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>Center</button>
+            <button type="button" id="linkSides" class="order-btn span-2" data-tip="Copy effect to every slide but the center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg>Sides</button>
+        </div>
+        <div id="fxChips" class="fx-chips off"><span class="empty">None</span></div>
+        <div class="block-head">
+            <button type="button" id="outlineToggle" class="run-toggle" aria-pressed="false" aria-label="Outline" data-tip="Stroke on the center slide"><span class="run-knob"></span></button>
+            <span>Outline</span>
+        </div>
+        <div class="outline-body" id="outlineBody">
+            <div class="fields five">
+                <label>Width
+                    <input id="outlineW" inputmode="decimal" spellcheck="false" data-tip="Stroke width, px. Shift ±10" />
+                </label>
+                <label>Color
+                    <button type="button" id="outlineColor" class="swatch" data-tip="Stroke color, center only"></button>
+                </label>
+                <label class="glow-pick">Glow
+                    <span class="glow-dot"><button type="button" id="glowToggle" class="radio" aria-pressed="false" aria-label="Glow" data-tip="Glow on the center stroke"></button></span>
+                </label>
+                <label id="glowRadiusLabel">Radius
+                    <input id="glowRadius" inputmode="decimal" spellcheck="false" data-tip="Glow size, px. Shift ±10" />
+                </label>
+                <label id="glowExposureLabel">Exposure
+                    <input id="glowExposure" inputmode="decimal" spellcheck="false" data-tip="Glow brightness. Shift ±10" />
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="timing">
+            <label>Lag
+                <input id="lag" inputmode="decimal" spellcheck="false" data-tip="Frames between trailing slides. Shift ±10" />
+            </label>
+            <label>Hold
+                <input id="hold" inputmode="numeric" spellcheck="false" data-tip="Pause on a slide, frames. Shift ±10" />
+            </label>
+            <label>Move
+                <input id="move" inputmode="numeric" spellcheck="false" data-tip="Move length, frames. Shift ±10" />
+            </label>
+            <label>Fade
+                <input id="fade" inputmode="numeric" spellcheck="false" data-tip="Fade in, frames. Shift ±10" />
+            </label>
+        </div>
+        <div class="block-head">
+            <button type="button" id="playToggle" class="run-toggle" aria-pressed="false" aria-label="Play" data-tip="Center slide plays"><span class="run-knob"></span></button>
+            <span>Play</span>
+        </div>
+        <div class="block-head">
+            <button type="button" id="runToggle" class="run-toggle" aria-pressed="false" aria-label="Rush" data-tip="Arrows key a rush"><span class="run-knob"></span></button>
+            <span>Rush</span>
+        </div>
+        <div class="rush-line">
+            <div class="pick">
+                <button type="button" class="radio on" data-rush="steps" aria-pressed="true" aria-label="Use Steps" data-tip="Use Steps. From and To stay out."></button>
+                <span class="name">Steps</span>
+                <input id="steps" inputmode="numeric" spellcheck="false" data-tip="Slides to move" />
+            </div>
+            <div class="pick wide">
+                <button type="button" class="radio" data-rush="range" aria-pressed="false" aria-label="Use From and To" data-tip="Use From and To"></button>
+                <span class="name">From</span>
+                <input id="from" inputmode="numeric" spellcheck="false" data-tip="Start slide" />
+                <span class="name">To</span>
+                <input id="to" inputmode="numeric" spellcheck="false" data-tip="End slide" />
+            </div>
+        </div>
+        <div class="order">
+            <button type="button" id="swipeBack" class="order-btn" data-tip="One step left after the hold" aria-label="Left">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/></svg>
+            </button>
+            <button type="button" id="swipe" class="order-btn" data-tip="One step right after the hold" aria-label="Right">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"/></svg>
+            </button>
+        </div>
+        <div class="order">
+            <button type="button" id="earlier" class="order-btn" data-tip="Toward the first slide" aria-label="Earlier in the chain"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z"/></svg>Earlier</button>
+            <button type="button" id="later" class="order-btn" data-tip="Toward the last slide" aria-label="Later in the chain"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z"/></svg>Later</button>
+        </div>
+        <div class="actions">
+            <button type="button" id="place" class="apply-btn" data-tip="Put layers on the circle">Create</button>
+            <button type="button" id="add" class="icon-btn plus" data-tip="Add a slide at the end" aria-label="Add slide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z"/></svg></button>
+            <button type="button" id="less" class="icon-btn minus" data-tip="Remove the selected slide" aria-label="Remove slide"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19,13H5V11H19V13Z"/></svg></button>
+            <button type="button" id="keep" class="icon-btn keep" data-tip="Save as the default" aria-label="Save defaults"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z"/></svg></button>
+            <button type="button" id="remove" class="icon-btn" data-tip="Clear the circle" aria-label="Clear circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <footer class="foot">
+        <div id="status" class="status"></div>
+        <span class="ver">1.81</span>
+        <button type="button" id="reload" class="reload-btn" data-tip="Reload panel" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="dot" class="dot" title="Not connected"></span>
+    </footer>
+</div>
+<div id="tip" class="tip" hidden></div>
+<div id="colorPop" class="color-pop" hidden>
+    <div id="colorSv" class="color-sv"><span id="colorDot" class="color-dot"></span></div>
+    <input id="colorHue" class="color-hue" type="range" min="0" max="360" step="1" value="0" aria-label="Hue" />
+    <div class="color-row">
+        <input id="colorHex" class="color-hex" spellcheck="false" maxlength="7" aria-label="Hex color" />
+        <button type="button" id="colorPick" class="eyedrop" aria-label="Pick a color from the screen" data-tip="Pick a color from anywhere on screen."><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.35,11.72L17.22,13.85L15.81,12.43L8.1,20.14L3.5,22L5.36,17.4L13.07,9.69L11.66,8.28L13.79,6.15L19.35,11.72M16.76,3C17.93,1.83 19.83,1.83 21,3C22.17,4.17 22.17,6.07 21,7.24L19.08,9.16L14.84,4.92L16.76,3Z"/></svg></button>
+    </div>
+</div>
+<script src="./js/CSInterface.js?v=2"></script>
+<script src="./js/host-guard.js?v=2" data-probe="sliderPing" data-host="host/index.jsx"></script>
+<script src="./js/arc.js?v=29"></script>
+<script src="./js/main.js?v=79"></script>
+</body>
+</html>

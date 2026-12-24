@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duplicator</title>
+    <link rel="stylesheet" href="./css/styles.css?v=53" />
+</head>
+<body>
+<div class="app">
+    <header id="head" title="Select compositions in Project, or precomp layers in the active viewer.">
+        <div class="root-meta">
+            <div id="rootName" class="root-name">Select a composition</div>
+            <div id="rootSub" class="root-sub"></div>
+            <div id="viewSwitch" class="seg view-switch" hidden>
+                <button type="button" id="viewTimeline">Timeline</button>
+                <button type="button" id="viewProject">Project</button>
+            </div>
+            <button type="button" id="btnOther" class="other" hidden></button>
+        </div>
+        <div class="head-tools">
+            <span id="panelVersion" class="ver"></span>
+            <button type="button" id="btnReload" class="reload" data-tip="Reload the panel" aria-label="Reload">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                    <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                </svg>
+            </button>
+            <span id="statusDot" class="dot" title="Not connected"></span>
+        </div>
+    </header>
+
+    <div class="toolbar">
+        <div class="toolbar-main">
+            <div class="seg pick">
+                <button type="button" id="btnAll" data-tip="Tick every nested comp">All</button>
+                <button type="button" id="btnNested" data-tip="Tick comps directly inside">Nested</button>
+                <button type="button" id="btnNone" data-tip="Clear all ticks">None</button>
+            </div>
+            <button type="button" id="btnExpand" class="icon" data-tip="Expand the whole tree" aria-label="Expand all">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" id="btnCollapse" class="icon" data-tip="Collapse the whole tree" aria-label="Collapse all">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+        <div class="checks">
+            <label class="check" id="chainWrap" data-tip="Copy parents too">
+                <input id="chain" type="checkbox" checked />
+                <span>Parents</span>
+            </label>
+            <label class="check" id="replaceSelWrap" data-tip="Copy and swap the layer">
+                <input id="replaceSel" type="checkbox" checked />
+                <span>Replace layer</span>
+            </label>
+        </div>
+    </div>
+
+    <div id="tree" class="tree"></div>
+
+    <section class="controls">
+        <div class="rename-line">
+            <div class="seg mode-row" id="modeRow">
+                <button type="button" class="mode active" data-mode="suffix" data-tip="Add text to the end of the name">Suffix</button>
+                <button type="button" class="mode" data-mode="prefix" data-tip="Add text to the start of the name">Prefix</button>
+            </div>
+            <div class="rename-fields">
+                <div id="renameSimple" class="rename-simple" data-tip="Empty adds _2. Saved text once">
+                    <input id="renameValue" type="text" value="" spellcheck="false" autocomplete="off" />
+                    <button type="button" id="clearValue" class="field-x" data-tip="Clear this field" aria-label="Clear suffix or prefix">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+                <div class="rename-simple" data-tip="Find text. p009 becomes p010">
+                    <input id="renameFind" type="text" placeholder="Find name" spellcheck="false" autocomplete="off" />
+                    <button type="button" id="clearFind" class="field-x" data-tip="Clear Find name" aria-label="Clear Find name">
+                        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                    </button>
+                </div>
+                <button type="button" id="renameSave" class="save-btn" data-tip="Save both fields" aria-label="Save">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h8l2 2v10H3z M5.5 2v3.5h5V2 M5.5 14v-4h5v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="run-row">
+        <div class="copies" data-tip="How many copies to make">
+            <button type="button" id="copiesMinus" class="step" data-tip="One fewer copy" aria-label="Fewer copies">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            <input id="copies" type="text" inputmode="numeric" maxlength="2" value="1" spellcheck="false" autocomplete="off" />
+            <button type="button" id="copiesPlus" class="step" data-tip="One more copy" aria-label="More copies">
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+        <button type="button" id="btnRun" class="primary" data-tip="Copy the ticked comps" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.2" y="5.2" width="8.6" height="8.6" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.8 2.8V2.6c0-.8-.6-1.4-1.4-1.4H3.6c-.8 0-1.4.6-1.4 1.4v5.8c0 .8.6 1.4 1.4 1.4h.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M9.5 7.6v3.8M7.6 9.5h3.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span id="btnRunLabel">Replace</span>
+        </button>
+    </div>
+
+    <footer class="foot">
+        <div id="status" class="status"></div>
+    </footer>
+    <div id="tip" class="tip"></div>
+</div>
+<script src="./js/CSInterface.js?v=28"></script>
+<script src="./js/host-guard.js?v=2" data-probe="dupPing"></script>
+<script src="./js/main.js?v=64"></script>
+</body>
+</html>

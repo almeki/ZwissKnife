@@ -1,0 +1,330 @@
+#tabTween.tab-pane.is-on {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+#tabTween .block + .block { margin-top: 0; }
+#tabTween { --item: 32px; --bg-3: #202020; --line-2: #404040; --accent-soft: #151f2c; }
+
+#tabTween button { font: inherit; color: inherit; }
+#tabTween button:focus { outline: none; }
+#tabTween .row {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+#tabTween .act {
+    position: relative;
+    flex: none;
+    width: var(--item);
+    height: var(--item);
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--icon);
+    cursor: pointer;
+}
+#tabTween .act svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+    pointer-events: none;
+}
+#tabTween .act svg .mid { fill: currentColor; }
+#tabTween .act svg .ghost { fill: currentColor; opacity: 0.4; }
+#tabTween .act svg .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#tabTween .act.label {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+#tabTween .act.label span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#tabTween .act:hover,
+#tabTween .act.on {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-soft);
+}
+#tabTween .act.busy { cursor: progress; }
+#tabTween .act.busy svg { animation: hop 0.5s steps(2, end) infinite; }
+#tabTween .act:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+#tabTween .act.sm { width: 24px; height: 24px; border-radius: 6px; }
+#tabTween .act.sm svg { width: 13px; height: 13px; }
+@keyframes hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.5px); }
+}
+#tabTween .step {
+    flex: none;
+    height: var(--item);
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+}
+#tabTween .step:hover { border-color: var(--line-2); }
+#tabTween .step button {
+    width: 22px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+}
+#tabTween .step button:hover { color: #fff; }
+#tabTween .step .num {
+    min-width: 22px;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+#tabTween .step.typing .num { color: var(--accent); animation: blink 0.8s steps(2, end) infinite; }
+#tabTween .step.off { opacity: 0.4; pointer-events: none; }
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+#tabTween .tray {
+    flex: none;
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg-3);
+}
+#tabTween .tray.off {
+    opacity: 0.4;
+    pointer-events: none;
+}
+#tabTween .tray.off .chip.on,
+#tabTween .tray.off .apply-btn.done {
+    border-color: var(--line);
+    background: var(--bg);
+    color: var(--muted);
+}
+#tabTween .tray.off .curve .handle { fill: var(--muted); }
+#tabTween .tray.off .curve .stick { stroke: var(--muted); }
+#tabTween .tray-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+}
+#tabTween .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+#tabTween .chip {
+    height: 22px;
+    padding: 0 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 10px;
+    cursor: pointer;
+}
+#tabTween .chip:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabTween .chip.on { border-color: var(--accent); background: var(--accent-soft); color: #fff; }
+#tabTween .tray-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+#tabTween .curve {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-in);
+    cursor: default;
+}
+#tabTween .curve:hover { border-color: var(--line-2); }
+#tabTween .curve svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+#tabTween .curve .diag { stroke: #2a2a2a; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#tabTween .curve .path { fill: none; stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#tabTween .curve .stick { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.8; }
+#tabTween .curve .handle { fill: var(--accent); cursor: grab; }
+#tabTween .curve .handle:hover { fill: #8ec0ff; }
+#tabTween .curve.dragging .handle { cursor: grabbing; }
+#tabTween .apply-btn {
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: #d0d0d0;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+#tabTween .apply-btn:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-soft);
+}
+#tabTween .apply-btn.done {
+    flex: 1;
+    height: 24px;
+    border-color: var(--btn-lite-line);
+    background: var(--btn-lite);
+    color: var(--btn-lite-text);
+    font-weight: 700;
+}
+#tabTween .apply-btn.done:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabTween .seg {
+    flex: none;
+    display: flex;
+    gap: 0;
+    padding: 0;
+    height: 24px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+}
+#tabTween .seg button {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+    border: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: 11px;
+    cursor: pointer;
+}
+#tabTween .seg button + button { border-left: 1px solid var(--line); }
+#tabTween .seg button svg { width: 9px; height: 9px; fill: currentColor; }
+#tabTween .seg button:hover,
+#tabTween .seg button.on {
+    background: var(--accent-soft);
+    color: #fff;
+}
+#tabTween .status {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#tabTween .status.ok { color: #8ec0ff; }
+#tabTween .status.err { color: #ff8a8a; }
+#tabTween .status.live { color: var(--text); }
+#tabTween .reload-btn.icon-only {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg);
+    color: #d0d0d0;
+    cursor: pointer;
+}
+#tabTween .reload-btn.icon-only svg { display: block; width: 11px; height: 11px; }
+#tabTween .reload-btn:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--accent-soft);
+}
+#tabTween .reload-btn:disabled { opacity: 0.45; pointer-events: none; }
+#tabTween .dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ff6b6b;
+    pointer-events: none;
+}
+#tabTween .dot.ok { background: #45c46a; }
+#tabTween .pop {
+    position: fixed;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: auto repeat(8, 22px);
+    align-items: center;
+    gap: 3px;
+    max-width: calc(100vw - 8px);
+    max-height: calc(100vh - 8px);
+    overflow: auto;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg-3);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+#tabTween .pop .lbl {
+    padding-right: 3px;
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+#tabTween .pop .preset {
+    width: 22px;
+    height: 22px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--bg-in);
+    cursor: pointer;
+}
+#tabTween .pop .preset svg { display: block; width: 100%; height: 100%; overflow: visible; }
+#tabTween .pop .preset path { fill: none; stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#tabTween .pop .preset:hover { border-color: var(--accent); background: var(--accent-soft); }
+#tabTween .pop .preset:hover path { stroke: #fff; }
+#tabTween .pop .preset.tall { grid-row: span 3; height: 100%; }
+#tabTween .hidden { display: none !important; }

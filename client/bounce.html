@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bounce</title>
+    <link rel="stylesheet" href="./css/styles.css?v=315" />
+    <link rel="stylesheet" href="./css/kit.css?v=23" />
+</head>
+<body class="dup-window kit-window bounce-window">
+    <div class="dup-card kit-card bounce-card">
+        <div class="bounce-box">
+            <div class="bounce-row">
+                <span>Gravity</span>
+                <input id="bnGravity" type="range" min="0" max="100" step="1" value="50" />
+                <input id="bnGravityNum" type="text" inputmode="numeric" value="50" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="bounce-squash" id="bnSquashBox">
+                <label class="bounce-check">
+                    <input id="bnAddSquash" type="checkbox" checked />
+                    <span>add squash</span>
+                </label>
+                <div class="bounce-row" data-squash>
+                    <span>Amount</span>
+                    <input id="bnAmount" type="range" min="0" max="100" step="1" value="50" />
+                    <input id="bnAmountNum" type="text" inputmode="numeric" value="50" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="bounce-row" data-squash>
+                    <span>Duration</span>
+                    <input id="bnDuration" type="range" min="0" max="100" step="1" value="50" />
+                    <input id="bnDurationNum" type="text" inputmode="numeric" value="50" autocomplete="off" spellcheck="false" />
+                </div>
+                <div class="bounce-row" data-squash>
+                    <span>Chaos</span>
+                    <input id="bnChaos" type="range" min="0" max="100" step="1" value="0" />
+                    <input id="bnChaosNum" type="text" inputmode="numeric" value="0" autocomplete="off" spellcheck="false" />
+                </div>
+            </div>
+            <label class="bounce-check">
+                <input id="bnSubframe" type="checkbox" />
+                <span>subframe accuracy</span>
+            </label>
+            <label class="bounce-check">
+                <input id="bnWorkArea" type="checkbox" />
+                <span>workarea only</span>
+            </label>
+            <label class="bounce-check">
+                <input id="bnApex" type="checkbox" checked />
+                <span>correct apex location</span>
+            </label>
+        </div>
+        <button type="button" class="apply-btn bounce-go" id="bnApply">Bounce</button>
+        <div id="bnStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissAnimBounce"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/bounce.js?v=1"></script>
+</body>
+</html>

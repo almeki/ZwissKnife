@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PlugSound</title>
+    <link rel="stylesheet" href="./css/styles.css?v=49" />
+</head>
+<body>
+<div class="app">
+    <nav class="util-bar" id="utilsBody">
+        <div class="add-vol-field util-step" data-tip="Volume step for the selected layer">
+            <button type="button" data-util="volDown" data-tip="Volume −">−</button>
+            <input id="volStep" type="text" value="1" inputmode="decimal" spellcheck="false" aria-label="Volume step in dB" />
+            <button type="button" data-util="volUp" data-tip="Volume +">+</button>
+            <span class="add-vol-u">dB</span>
+        </div>
+        <span class="util-sep" aria-hidden="true"></span>
+        <button type="button" class="util-ico" data-util="panLR" data-tip="Pan left → right. Shift: lock left">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 4.5v7M13.8 4.5v7"/><path d="M4.6 8h6.2M8.8 5.8 11 8l-2.2 2.2"/><circle cx="4.6" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="panRL" data-tip="Pan right → left. Shift: lock right">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 4.5v7M13.8 4.5v7"/><path d="M11.4 8H5.2M7.2 5.8 5 8l2.2 2.2"/><circle cx="11.4" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="delay" data-tip="Delay / echo. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 3.5v9"/><g opacity=".72"><path d="M6.4 4.7v6.6"/></g><g opacity=".5"><path d="M10.2 5.8v4.4"/></g><g opacity=".32"><path d="M13.8 6.7v2.6"/></g></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="mod" data-tip="Modulator. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.4 8c1.2-4.6 2.4-4.6 3.3 0s2.1 4.6 3.3 0 2.1-4.6 3.3 0 2.1 4.6 3.3 0"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="reverse" data-tip="Reverse audio">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 4.8v2.4"/><path d="M5.6 3.8v4.4"/><path d="M8 2.8v6.4"/><path d="M10.4 4.2v3.6"/><path d="M12.8 3.4v5.2"/><path d="M13 13H3.4M5.4 11 3.2 13l2.2 2"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="a2k" data-tip="Convert Audio to Keyframes: adds an Audio Amplitude null with volume keyframes to link animation to the sound">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3.8v2.4"/><path d="M5.5 2.2v5.6"/><path d="M8 3.3v3.4"/><path d="M10.5 2v6"/><path d="M13 3.6v2.8"/><path d="M3 11.7 4.3 13 3 14.3 1.7 13Z" fill="currentColor"/><path d="M8 11.7 9.3 13 8 14.3 6.7 13Z" fill="currentColor"/><path d="M13 11.7 14.3 13 13 14.3 11.7 13Z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="fadeIn" data-tip="Fade in across the work area. Move the IN marker to change length. Level is the Fade slider on the layer. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 13.6V12"/><path d="M5.3 13.6V9.8"/><path d="M8 13.6V7.4"/><path d="M10.7 13.6V5"/><path d="M13.4 13.6V2.6"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="fadeOut" data-tip="Fade out across the work area. Move the OUT marker to change length. Level is the Fade slider on the layer. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 13.6V2.6"/><path d="M5.3 13.6V5"/><path d="M8 13.6V7.4"/><path d="M10.7 13.6V9.8"/><path d="M13.4 13.6V12"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="fadeIO" data-tip="Fade in and out across the work area. Move IN / OUT markers. Level is the Fade slider on the layer. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 13.6V11.6"/><path d="M5.3 13.6V7.2"/><path d="M8 13.6V2.6"/><path d="M10.7 13.6V7.2"/><path d="M13.4 13.6V11.6"/></svg>
+        </button>
+        <button type="button" class="util-ico" data-util="outro" data-tip="Cut music at the playhead. Last notes become a reverb tail. Riser ends on the cut, whoosh crosses it. Shift: remove">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 13.6V3.2"/><path d="M5 13.6V6"/><path d="M7.8 13.6V9.4"/><path d="M7.8 11.2C10.4 11.2 12.4 12.4 14.4 13.6"/></svg>
+        </button>
+        <div class="util-dip-btn" id="dipWrap">
+            <button type="button" class="util-ico" data-util="dip" data-tip="Dip at the playhead. Each dip adds a Dip slider on the layer. The slider and the Low marker show the same level. The corner number is how many dips are on the layer. Shift: remove all." aria-label="Dip">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.2 13.6V4.4"/><path d="M5.1 13.6V7.2"/><path d="M8 13.6V11.4"/><path d="M10.9 13.6V7.2"/><path d="M13.8 13.6V4.4"/></svg>
+            </button>
+            <span class="util-dip-count" id="dipCount" hidden></span>
+        </div>
+        <button type="button" class="util-ico util-ico-remove" data-util="removeAll" data-tip="Remove all PlugSound utilities from the selected layer">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 4.2h10.4M6.2 4.2V2.6h3.6v1.6M4.2 4.2l.7 9.2h6.2l.7-9.2M6.8 6.6v4.6M9.2 6.6v4.6"/></svg>
+        </button>
+    </nav>
+
+    <div id="pageLibrary" class="page">
+        <header class="search-bar">
+            <div class="search-wrap">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="14" height="14">
+                        <path fill="currentColor" d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                    </svg>
+                </span>
+                <input id="search" type="text" placeholder="Search sounds…" autocomplete="off" spellcheck="false" />
+                <button id="searchClear" class="icon-btn hidden" type="button" data-tip="Clear">×</button>
+            </div>
+            <div class="add-vol" id="addVol">
+                <div class="add-vol-field" id="volSfxField" data-tip="Files shorter than 10 seconds are added at this level">
+                    <span class="add-vol-k">SFX</span>
+                    <button type="button" data-vol="sfx" data-dir="-1" data-tip="Quieter">−</button>
+                    <input id="volSfx" type="text" value="0" inputmode="decimal" spellcheck="false" aria-label="SFX volume in dB" />
+                    <button type="button" data-vol="sfx" data-dir="1" data-tip="Louder">+</button>
+                    <span class="add-vol-u">dB</span>
+                </div>
+                <div class="add-vol-field" id="volMusicField" data-tip="Files of 10 seconds or longer are added at this level">
+                    <span class="add-vol-k">Music</span>
+                    <button type="button" data-vol="music" data-dir="-1" data-tip="Quieter">−</button>
+                    <input id="volMusic" type="text" value="0" inputmode="decimal" spellcheck="false" aria-label="Music volume in dB" />
+                    <button type="button" data-vol="music" data-dir="1" data-tip="Louder">+</button>
+                    <span class="add-vol-u">dB</span>
+                </div>
+            </div>
+            <button id="refreshBtn" class="icon-btn" type="button" data-tip="Rescan folders" aria-label="Rescan folders">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 14.5C19.11 14.5 20.11 14.95 20.83 15.67L22 14.5V18.5H18L19.77 16.73C19.32 16.28 18.69 16 18 16C16.62 16 15.5 17.12 15.5 18.5C15.5 19.88 16.62 21 18 21C18.82 21 19.54 20.61 20 20H21.71C21.12 21.47 19.68 22.5 18 22.5C15.79 22.5 14 20.71 14 18.5C14 16.29 15.79 14.5 18 14.5M10 4L12 6H20C21.1 6 22 6.89 22 8V13C21 12.38 19.79 12 18.5 12C14.91 12 12 14.91 12 18.5C12 19 12.06 19.5 12.17 20H4C2.89 20 2 19.1 2 18L2 6C2 4.89 2.89 4 4 4H10Z"/></svg>
+            </button>
+            <button id="autoTagBtn" class="icon-btn" type="button" data-tip="Add missing tags and save them. Shift: clear tags and tag everything again" aria-label="Tag files">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.41,11.58L12.41,2.58C12.04,2.21 11.53,2 11,2H4A2,2 0 0,0 2,4V11C2,11.53 2.21,12.04 2.59,12.41L3,12.81C3.9,12.27 4.94,12 6,12A6,6 0 0,1 12,18C12,19.06 11.72,20.09 11.18,21L11.58,21.4C11.95,21.78 12.47,22 13,22C13.53,22 14.04,21.79 14.41,21.41L21.41,14.41C21.79,14.04 22,13.53 22,13C22,12.47 21.79,11.96 21.41,11.58M5.5,7A1.5,1.5 0 0,1 4,5.5A1.5,1.5 0 0,1 5.5,4A1.5,1.5 0 0,1 7,5.5A1.5,1.5 0 0,1 5.5,7M10,19H7V22H5V19H2V17H5V14H7V17H10V19Z"/></svg>
+            </button>
+        </header>
+
+        <div class="body">
+            <aside class="folders" id="folders">
+                <div class="folders-head"><span>Folders</span></div>
+                <div id="folderList" class="folder-list"></div>
+                <button id="addFolderBtn" class="add-folder" type="button">+ Add folder</button>
+            </aside>
+            <section class="results">
+                <div class="results-head"><span>Sounds</span><span id="resultsMeta" class="results-meta"></span></div>
+                <div id="list" class="list" tabindex="0"></div>
+            </section>
+        </div>
+
+        <footer class="player" id="player">
+            <div class="player-top">
+                <div class="player-info">
+                    <div id="playerName" class="player-name">Pick a sound</div>
+                    <div id="playerPath" class="player-path">Click to preview · double-click to add as precomp</div>
+                </div>
+                <div class="file-tags collapsed" id="fileTags">
+                    <button id="tagsToggle" class="tags-toggle" type="button" data-tip="Show tags" aria-expanded="false">#</button>
+                    <div id="fileTagChips" class="chip-row"></div>
+                    <input id="tagInput" class="tag-input" type="text" placeholder="+ tag" autocomplete="off" spellcheck="false" disabled />
+                    <div id="selectedTagChips" class="chip-row filter-chip-row"></div>
+                    <button id="assignCurrentBtn" class="chip assign-chip hidden" type="button" data-tip="Assign selected tags to this sound">+ assign</button>
+                </div>
+                <div id="playerTime" class="player-time"></div>
+                <button id="favBtn" class="fav-btn" type="button" data-tip="Favorite" disabled>★</button>
+            </div>
+            <div class="wave-row">
+                <button id="playBtn" class="wave-play" type="button" data-tip="Play / Pause" disabled>
+                    <svg class="ico-play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <path fill="currentColor" d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
+                    </svg>
+                    <svg class="ico-pause" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path fill="currentColor" d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
+                    </svg>
+                </button>
+                <div class="wave-wrap" id="waveWrap">
+                    <canvas id="wave"></canvas>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <footer class="foot">
+        <div id="footMsg" class="foot-msg">Ready</div>
+        <span class="ver" data-tip="PlugSound version">1.0</span>
+        <button id="panelReload" class="reload" type="button" data-tip="Reload the panel and reconnect to After Effects" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" data-tip="Not connected"></span>
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+</div>
+<script src="./js/CSInterface.js"></script>
+<script src="./js/main.js?v=62"></script>
+</body>
+</html>

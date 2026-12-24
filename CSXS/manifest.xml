@@ -1,0 +1,965 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.zwissknife" ExtensionBundleVersion="0.1.0"
+    ExtensionBundleName="ZwissKnife" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ExtensionList>
+        <Extension Id="com.zwissknife.panel" Version="0.1.0" />
+        <Extension Id="com.zwissknife.main" Version="0.1.0" />
+        <Extension Id="com.zwissknife.markers" Version="0.1.0" />
+        <Extension Id="com.zwissknife.grid" Version="0.1.0" />
+        <Extension Id="com.zwissknife.zones" Version="0.1.0" />
+        <Extension Id="com.zwissknife.loop" Version="0.1.0" />
+        <Extension Id="com.zwissknife.wiggle" Version="0.1.0" />
+        <Extension Id="com.zwissknife.spring" Version="0.1.0" />
+        <Extension Id="com.zwissknife.rail" Version="0.1.0" />
+        <Extension Id="com.zwissknife.tween" Version="0.1.0" />
+        <Extension Id="com.zwissknife.fly" Version="0.1.0" />
+        <Extension Id="com.zwissknife.layers" Version="0.1.0" />
+        <Extension Id="com.zwissknife.align" Version="0.1.0" />
+        <Extension Id="com.zwissknife.slider" Version="0.1.0" />
+        <Extension Id="com.zwissknife.carousel" Version="0.1.0" />
+        <Extension Id="com.zwissknife.hevc" Version="0.1.0" />
+        <Extension Id="com.zwissknife.cards" Version="0.1.0" />
+        <Extension Id="com.zwissknife.filter" Version="0.1.0" />
+        <Extension Id="com.zwissknife.captions" Version="0.1.0" />
+        <Extension Id="com.zwissknife.dup" Version="0.1.0" />
+        <Extension Id="com.zwissknife.duplayers" Version="0.1.0" />
+        <Extension Id="com.zwissknife.findeffects" Version="0.1.0" />
+        <Extension Id="com.zwissknife.exportcomps" Version="0.1.0" />
+        <Extension Id="com.zwissknife.screenshot" Version="0.1.0" />
+        <Extension Id="com.zwissknife.expression" Version="0.1.0" />
+        <Extension Id="com.zwissknife.findexpr" Version="0.1.0" />
+        <Extension Id="com.zwissknife.delayer" Version="0.1.0" />
+        <Extension Id="com.zwissknife.bounce" Version="0.1.0" />
+        <Extension Id="com.zwissknife.findtext" Version="0.1.0" />
+        <Extension Id="com.zwissknife.fonts" Version="0.1.0" />
+        <Extension Id="com.zwissknife.splittext" Version="0.1.0" />
+        <Extension Id="com.zwissknife.reveal" Version="0.1.0" />
+        <Extension Id="com.zwissknife.highlight" Version="0.1.0" />
+        <Extension Id="com.zwissknife.objects" Version="0.1.0" />
+        <Extension Id="com.zwissknife.sound" Version="0.1.0" />
+        <Extension Id="com.zwissknife.pictures" Version="0.1.0" />
+    </ExtensionList>
+    <ExecutionEnvironment>
+        <HostList>
+            <Host Name="AEFT" Version="[16.0,99.9]" />
+        </HostList>
+        <LocaleList>
+            <Locale Code="All" />
+        </LocaleList>
+        <RequiredRuntimeList>
+            <RequiredRuntime Name="CSXS" Version="6.0" />
+        </RequiredRuntimeList>
+    </ExecutionEnvironment>
+    <DispatchInfoList>
+        <Extension Id="com.zwissknife.panel">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZwissKnife</Menu>
+                    <Geometry>
+                        <Size>
+                            <Height>590</Height>
+                            <Width>400</Width>
+                        </Size>
+                        <MinSize>
+                            <Height>220</Height>
+                            <Width>280</Width>
+                        </MinSize>
+                        <MaxSize>
+                            <Height>1600</Height>
+                            <Width>900</Width>
+                        </MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.main">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Main</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.markers">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Markers</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.grid">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Grid</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.zones">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Zones</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.loop">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Loop</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.wiggle">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Wiggle</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.spring">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Spring</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.rail">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Rail</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.tween">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Tween</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.fly">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Fly</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.layers">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Layers</Menu>
+                    <Geometry>
+                        <Size><Height>420</Height><Width>400</Width></Size>
+                        <MinSize><Height>180</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+            <Extension Id="com.zwissknife.align">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Align</Menu>
+                    <Geometry>
+                        <Size><Height>48</Height><Width>1120</Width></Size>
+                        <MinSize><Height>32</Height><Width>720</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>2400</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.slider">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Slider</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.carousel">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Carousel</Menu>
+                    <Geometry>
+                        <Size><Height>520</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.hevc">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · HEVC</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.cards">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Cards</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.filter">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Filter</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.captions">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Captions</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.dup">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Duplicator</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.duplayers">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/dup-layers.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>248</Height><Width>292</Width></Size>
+                        <MinSize><Height>248</Height><Width>292</Width></MinSize>
+                        <MaxSize><Height>248</Height><Width>292</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.findeffects">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/find-effects.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>520</Height><Width>400</Width></Size>
+                        <MinSize><Height>360</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>900</Height><Width>700</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.exportcomps">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/export-comps.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>292</Height><Width>320</Width></Size>
+                        <MinSize><Height>292</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>292</Height><Width>320</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.pictures">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/pictures.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>184</Height><Width>420</Width></Size>
+                        <MinSize><Height>184</Height><Width>360</Width></MinSize>
+                        <MaxSize><Height>240</Height><Width>640</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.screenshot">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/save-screenshot.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>312</Height><Width>320</Width></Size>
+                        <MinSize><Height>312</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>312</Height><Width>320</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.expression">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/expression.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>300</Height><Width>320</Width></Size>
+                        <MinSize><Height>300</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>520</Height><Width>480</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.findexpr">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/find-replace-expr.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>580</Height><Width>400</Width></Size>
+                        <MinSize><Height>420</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>900</Height><Width>700</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.delayer">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/delayer.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>360</Height><Width>320</Width></Size>
+                        <MinSize><Height>320</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>520</Height><Width>480</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.bounce">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/bounce.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>430</Height><Width>320</Width></Size>
+                        <MinSize><Height>360</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>560</Height><Width>480</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.findtext">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/find-replace-text.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>580</Height><Width>400</Width></Size>
+                        <MinSize><Height>420</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>900</Height><Width>700</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.fonts">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/replace-fonts.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>430</Height><Width>560</Width></Size>
+                        <MinSize><Height>360</Height><Width>480</Width></MinSize>
+                        <MaxSize><Height>900</Height><Width>860</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.splittext">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/split-text.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>188</Height><Width>460</Width></Size>
+                        <MinSize><Height>176</Height><Width>420</Width></MinSize>
+                        <MaxSize><Height>360</Height><Width>640</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.reveal">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/text-reveal.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>500</Height><Width>300</Width></Size>
+                        <MinSize><Height>420</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>700</Height><Width>420</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.highlight">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/highlight-text.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>214</Height><Width>430</Width></Size>
+                        <MinSize><Height>200</Height><Width>400</Width></MinSize>
+                        <MaxSize><Height>520</Height><Width>720</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.objects">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/create-object.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>420</Height><Width>340</Width></Size>
+                        <MinSize><Height>380</Height><Width>320</Width></MinSize>
+                        <MaxSize><Height>560</Height><Width>460</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.sound">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · PlugSound</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+    </DispatchInfoList>
+</ExtensionManifest>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Save Screenshot</title>
+    <link rel="stylesheet" href="./css/styles.css?v=227" />
+    <link rel="stylesheet" href="./css/kit.css?v=22" />
+</head>
+<body class="dup-window kit-window">
+    <div class="dup-card kit-card">
+        <div class="kit-row">
+            <input id="shotFolder" class="kit-wide" type="text" placeholder="Folder" readonly />
+            <button type="button" class="apply-btn" id="shotFolderBtn">Folder</button>
+        </div>
+        <div class="kit-fields-2">
+            <select id="shotFormat">
+                <option value="png">PNG</option>
+                <option value="jpg">JPG</option>
+            </select>
+            <select id="shotRes">
+                <option value="0">Full</option>
+                <option value="1">Half</option>
+                <option value="2">Third</option>
+            </select>
+        </div>
+        <select id="shotScope">
+            <option value="current">Current frame</option>
+            <option value="marked">Marked frames</option>
+            <option value="selectedCurrent">Selected comps, current</option>
+            <option value="selectedMarked">Selected comps, marked</option>
+        </select>
+        <div class="kit-row">
+            <input id="shotPattern" class="kit-wide" type="text" value="$comp_$frame" />
+            <label class="check"><input id="shotInc" type="checkbox" checked /><span>Increment</span></label>
+        </div>
+        <div class="kit-actions">
+            <button type="button" class="apply-btn main-btn is-quiet" id="shotApply" data-tip="Cmd/Ctrl+click reuses the last settings">Save</button>
+            <button type="button" class="apply-btn" id="shotReveal" disabled>Reveal</button>
+        </div>
+        <div id="shotStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissGetCompInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/save-screenshot.js?v=6"></script>
+</body>
+</html>

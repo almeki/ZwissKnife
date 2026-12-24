@@ -1,0 +1,22 @@
+Install ZwissKnife
+==================
+
+1. macOS
+   Open Terminal, type:  bash
+   then a space, drag install.sh into the window, and press Return.
+2. Windows
+   Unzip the whole archive, open the ZwissKnife folder, and double-click install.bat.
+   If Windows shows "Windows protected your PC",
+   click More info, then Run anyway.
+3. Fully quit After Effects and open it again.
+4. Window → Extensions → ZwissKnife
+
+The installer turns on loading of unsigned CEP panels and copies the panel into Adobe's extensions folder:
+  Mac:     ~/Library/Application Support/Adobe/CEP/extensions/com.zwissknife
+  Windows: %APPDATA%\Adobe\CEP\extensions\com.zwissknife
+You can delete the downloaded folder afterwards. To update, run install again from the new version.
+
+For development on Mac: bash install.sh --link — a link to this folder is used instead of a copy,
+so edits show up after you restart the panel.
+
+Remove: uninstall.sh (Mac) or uninstall.bat (Windows).

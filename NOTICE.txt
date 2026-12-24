@@ -1,0 +1,8 @@
+ZwissKnife third-party notices
+==============================
+
+This panel includes icon paths from:
+
+- Material Design Icons (Pictogrammers)
+  Apache License 2.0
+  https://pictogrammers.com/library/mdi/
