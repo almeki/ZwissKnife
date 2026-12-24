@@ -98,6 +98,11 @@ The script installer enables CEP `PlayerDebugMode` (CSXS 6–17) and copies Zwis
 
 To update, install the new `.zxp` or run the installer script from the new version. To remove a script-installed copy, run `uninstall.sh` (macOS) or `uninstall.bat` (Windows). Developers on macOS can run `bash install.sh --link` to symlink the folder instead of copying it. Manual script details are in [INSTALL.txt](INSTALL.txt).
 
+### Platform notes
+
+- **Screen eyedropper (Main & Slider):** macOS only — uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
+- **HEVC panel:** macOS only.
+
 ## Panels
 
 ### Core panels (tabs 1–11)
