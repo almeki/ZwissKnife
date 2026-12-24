@@ -47,8 +47,8 @@ Real renders straight from After Effects, built with ZwissKnife's own tools.
       <sub><b>Rail + Spring</b> — path motion with spring follow-through</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/demos/easy-bounce.gif" alt="Easy Bounce demo" width="180"><br>
-      <sub><b>Easy Bounce</b> — physics bounce with squash &amp; stretch</sub>
+      <img src="docs/demos/easy-bounce.gif" alt="Easy demo" width="180"><br>
+      <sub><b>Easy</b> — select your keyframes, click Easy — it really is that easy</sub>
     </td>
     <td align="center" width="25%">
       <img src="docs/demos/counter.gif" alt="Counter demo" width="180"><br>
