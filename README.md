@@ -1,4 +1,12 @@
-# ZwissKnife
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/zwissknife-logo.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/zwissknife-logo-badge.svg">
+    <img src="docs/zwissknife-logo-badge.svg" alt="ZwissKnife" width="160">
+  </picture>
+</p>
+
+<h1 align="center">ZwissKnife</h1>
 
 **All-in-one Adobe After Effects CEP toolkit — 20 integrated motion-design panels and 15 Layers child windows in a single workspace. Free & open-source for the Zcash community and motion designers.**
 
