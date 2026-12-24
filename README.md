@@ -89,6 +89,23 @@ Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures 
 
 The [Full User Manual (PDF)](docs/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each **GitHub Release**.
 
+## Support
+
+ZwissKnife is free and open-source. If it saves you time on your projects, you can optionally support development with a shielded Zcash tip:
+
+<details>
+<summary>Zcash (ZEC) Shielded Address &amp; QR</summary>
+<br>
+<p align="left">
+  <img src="docs/zcash-qr.svg" alt="Zcash Shielded Address QR" width="148">
+</p>
+
+```text
+u1857lm8xl6llf6l46n4l7gevrc9yavsqzeauexjaekqfehdvuvtltcwpxrf6eqrjgas572xs4gkalg84xn6r5crc6gmr8tvel4vlncvhw
+```
+
+</details>
+
 ## License
 
 ZwissKnife is released under the [MIT License](LICENSE).
