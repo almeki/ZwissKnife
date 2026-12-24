@@ -67,7 +67,7 @@
 
 ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
 
-📖 **[Full User Manual (PDF, 16 pages)](docs/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
+📖 **[Full User Manual (PDF, 16 pages)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
 
 ## Installation
 
@@ -141,7 +141,7 @@ Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures 
 
 ## Documentation
 
-The [Full User Manual (PDF)](docs/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each [GitHub Release](https://github.com/almeki/ZwissKnife/releases/latest).
+The [Full User Manual (PDF)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each [GitHub Release](https://github.com/almeki/ZwissKnife/releases/latest).
 
 ## Support
 
