@@ -15,7 +15,7 @@
   &nbsp;
   <img src="docs/screenshots/layers.png" alt="Layers panel" height="400">
   &nbsp;
-  <img src="docs/screenshots/carousel.png" alt="Carousel panel" height="400">
+  <img src="docs/screenshots/sound.png" alt="Sound panel" height="400">
 </p>
 
 ## See it in action
