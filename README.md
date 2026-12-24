@@ -22,38 +22,44 @@
 
 <table align="center">
   <tr>
-    <td align="center" width="25%">
-      <img src="docs/demos/grid.gif" alt="Grid demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/grid.gif" alt="Grid demo" width="245"><br>
       <sub><b>Grid</b> — multi-cell layouts with live gap &amp; roundness</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/carousel.gif" alt="Carousel demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/carousel.gif" alt="Carousel demo" width="245"><br>
       <sub><b>Carousel</b> — 3D circular orbit of cards</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/slider.gif" alt="Slider demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/slider.gif" alt="Slider demo" width="245"><br>
       <sub><b>Slider</b> — arc slider with proximity scaling</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/slider-closeup.gif" alt="Slider glow demo" width="180"><br>
-      <sub><b>Slider (Glow)</b> — card focus &amp; outline glow</sub>
     </td>
   </tr>
   <tr>
-    <td align="center" width="25%">
-      <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/slider-closeup.gif" alt="Slider glow demo" width="245"><br>
+      <sub><b>Slider (Glow)</b> — card focus &amp; outline glow</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="245"><br>
       <sub><b>Rail + Spring</b> — path motion with spring follow-through</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/easy-bounce.gif" alt="Easy demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/easy-bounce.gif" alt="Easy demo" width="245"><br>
       <sub><b>Easy</b> — select your keyframes, click Easy — it really is that easy</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/counter.gif" alt="Counter demo" width="180"><br>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/demos/cards-bounce.gif" alt="Cards and Easy demo" width="245"><br>
+      <sub><b>Cards + Easy</b> — Solitaire-style cascade from bounced keyframes</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/counter.gif" alt="Counter demo" width="245"><br>
       <sub><b>Counter</b> — steady spacing across different fonts</sub>
     </td>
-    <td align="center" width="25%">
-      <img src="docs/demos/captions.gif" alt="Captions demo" width="180"><br>
+    <td align="center" width="33%">
+      <img src="docs/demos/captions.gif" alt="Captions demo" width="245"><br>
       <sub><b>Captions</b> — auto-generated from audio or video</sub>
     </td>
   </tr>
