@@ -182,14 +182,14 @@ function railCreatePath() {
     app.beginUndoGroup("Rail Path");
     var name = "CNTRL";
     try {
-        var pathProp = _rlCreateDefaultPath(comp);
-        var pathLayer = _rlOwnerLayer(pathProp);
+        /* Keep the layer itself: the Path reference can go stale once Stroke is added next to it. */
+        var pathLayer = _rlCreateDefaultPath(comp);
         if (!pathLayer) return "err|Could not create a path.";
         _rlNameController(pathLayer);
         _rlEnsureParentEffects(pathLayer);
         _rlKeepControllerOnTop(pathLayer);
         _rlSelectLayers(comp, [pathLayer]);
-        try { pathProp.selected = true; } catch (eSel) {}
+        try { _rlDefaultPathProp(pathLayer).selected = true; } catch (eSel) {}
         try { name = pathLayer.name; } catch (eName) {}
     } catch (e) {
         return "err|" + _rlErrorText(e);
@@ -448,7 +448,15 @@ function _rlCreateDefaultPath(comp) {
     stroke.property("ADBE Vector Stroke Width").setValue(1);
     stroke.property("ADBE Vector Stroke Color").setValue([0.749, 1, 0]);
     try { stroke.property("ADBE Vector Stroke Line Cap").setValue(1); } catch (eCap) {}
-    return pathProp;
+    return layer;
+}
+
+/* Fresh reference to the Path of the layer made by _rlCreateDefaultPath (looked up after all edits). */
+function _rlDefaultPathProp(layer) {
+    try {
+        return layer.property("ADBE Root Vectors Group").property("Rail").property("ADBE Vectors Group").property("Path").property("ADBE Vector Shape");
+    } catch (e) {}
+    return null;
 }
 
 function _rlTraceChain(prop) {

@@ -1806,9 +1806,9 @@ function _windowAnchorExpr(layerName, matte) {
 function _gapPathExpr(layerName, axis, index, cols, rows) {
     var head = _gapHead(layerName);
     if (axis === "v") {
-        return head + "var dx=inside?0:" + _seam(index, cols) + "*g;var grow=inside?0:(" + rows + "-1)*g/2;var p=value;var v=p.points();var cut=0;if(inside){var len=Math.abs(v[1][1]-v[0][1]);cut=Math.min(g/2,Math.max(0,len/2-0.5));}createPath([[v[0][0]+dx,v[0][1]-grow+cut],[v[1][0]+dx,v[1][1]+grow-cut]],p.inTangents(),p.outTangents(),false)";
+        return head + "var dx=inside?0:" + _seam(index, cols) + "*g;var grow=inside?0:(" + rows + "-1)*g/2;var p=thisProperty;var v=p.points();var cut=0;if(inside){var len=Math.abs(v[1][1]-v[0][1]);cut=Math.min(g/2,Math.max(0,len/2-0.5));}createPath([[v[0][0]+dx,v[0][1]-grow+cut],[v[1][0]+dx,v[1][1]+grow-cut]],p.inTangents(),p.outTangents(),false)";
     }
-    return head + "var dy=inside?0:" + _seam(index, rows) + "*g;var grow=inside?0:(" + cols + "-1)*g/2;var p=value;var v=p.points();var cut=0;if(inside){var len=Math.abs(v[1][0]-v[0][0]);cut=Math.min(g/2,Math.max(0,len/2-0.5));}createPath([[v[0][0]-grow+cut,v[0][1]+dy],[v[1][0]+grow-cut,v[1][1]+dy]],p.inTangents(),p.outTangents(),false)";
+    return head + "var dy=inside?0:" + _seam(index, rows) + "*g;var grow=inside?0:(" + cols + "-1)*g/2;var p=thisProperty;var v=p.points();var cut=0;if(inside){var len=Math.abs(v[1][0]-v[0][0]);cut=Math.min(g/2,Math.max(0,len/2-0.5));}createPath([[v[0][0]-grow+cut,v[0][1]+dy],[v[1][0]+grow-cut,v[1][1]+dy]],p.inTangents(),p.outTangents(),false)";
 }
 
 function _spread(index, count) {
