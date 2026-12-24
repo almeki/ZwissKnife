@@ -56,7 +56,7 @@ Real renders straight from After Effects, built with ZwissKnife's own tools.
     </td>
     <td align="center" width="25%">
       <img src="docs/demos/captions.gif" alt="Captions demo" width="180"><br>
-      <sub><b>Captions</b> — auto-generated from audio or video, with word-by-word highlight</sub>
+      <sub><b>Captions</b> — auto-generated from audio or video</sub>
     </td>
   </tr>
 </table>
