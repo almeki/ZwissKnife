@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/zwissknife-logo.svg">
-    <source media="(prefers-color-scheme: light)" srcset="docs/zwissknife-logo-badge.svg">
-    <img src="docs/zwissknife-logo-badge.svg" alt="ZwissKnife" width="160">
-  </picture>
+  <img src="docs/zwissknife-logo-badge.svg" alt="ZwissKnife" width="160">
 </p>
 
 <h1 align="center">ZwissKnife</h1>
