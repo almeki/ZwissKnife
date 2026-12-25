@@ -8,7 +8,7 @@
 
 <h1 align="center">ZwissKnife</h1>
 
-**All-in-one Adobe After Effects CEP toolkit — 20 integrated motion-design panels and 15 Layers child windows in a single workspace. Free & open-source for the Zcash community and motion designers.**
+**All-in-one Adobe After Effects CEP toolkit: 20 integrated motion-design panels and 15 Layers child windows in a single workspace. Free & open-source for the Zcash community and motion designers.**
 
 <p align="center">
   <img src="docs/screenshots/main.png" alt="Main panel" height="400">
@@ -24,77 +24,77 @@
   <tr>
     <td align="center" width="33%">
       <img src="docs/demos/grid.gif" alt="Grid demo" width="245"><br>
-      <sub><b>Grid</b> — multi-cell layouts with live gap &amp; roundness</sub>
+      <sub><b>Grid</b>: multi-cell layouts with live gap &amp; roundness</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/carousel.gif" alt="Carousel demo" width="245"><br>
-      <sub><b>Carousel</b> — 3D circular orbit of cards</sub>
+      <sub><b>Carousel</b>: 3D circular orbit of cards</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/slider.gif" alt="Slider demo" width="245"><br>
-      <sub><b>Slider</b> — arc slider with proximity scaling</sub>
+      <sub><b>Slider</b>: arc slider with proximity scaling</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <img src="docs/demos/slider-closeup.gif" alt="Slider glow demo" width="245"><br>
-      <sub><b>Slider (Glow)</b> — card focus &amp; outline glow</sub>
+      <sub><b>Slider (Glow)</b>: card focus &amp; outline glow</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/rail-spring.gif" alt="Rail and Spring demo" width="245"><br>
-      <sub><b>Rail + Spring</b> — path motion with spring follow-through</sub>
+      <sub><b>Rail + Spring</b>: path motion with spring follow-through</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/easy-bounce.gif" alt="Easy demo" width="245"><br>
-      <sub><b>Easy</b> — select your keyframes, click Easy — it really is that easy</sub>
+      <sub><b>Easy</b>: select your keyframes, click Easy. It really is that easy</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <img src="docs/demos/cards-bounce.gif" alt="Cards and Easy demo" width="245"><br>
-      <sub><b>Cards + Easy</b> — Solitaire-style cascade from bounced keyframes</sub>
+      <sub><b>Cards + Easy</b>: Solitaire-style cascade from bounced keyframes</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/counter.gif" alt="Counter demo" width="245"><br>
-      <sub><b>Counter</b> — steady spacing across different fonts</sub>
+      <sub><b>Counter</b>: steady spacing across different fonts</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/captions.gif" alt="Captions demo" width="245"><br>
-      <sub><b>Captions</b> — auto-generated from audio or video</sub>
+      <sub><b>Captions</b>: auto-generated from audio or video</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%">
       <img src="docs/demos/fly.gif" alt="Fly demo" width="245"><br>
-      <sub><b>Fly</b> — swarm of copies flying along varied curved paths</sub>
+      <sub><b>Fly</b>: swarm of copies flying along varied curved paths</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/tween.gif" alt="Tween demo" width="245"><br>
-      <sub><b>Tween</b> — in-between &amp; extrapolated copies from two layers</sub>
+      <sub><b>Tween</b>: in-between &amp; extrapolated copies from two layers</sub>
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/stroke.gif" alt="Stroke demo" width="245"><br>
-      <sub><b>Stroke</b> — multi-layer concentric strokes stacked outward</sub>
+      <sub><b>Stroke</b>: multi-layer concentric strokes stacked outward</sub>
     </td>
   </tr>
 </table>
 
 ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
 
-📖 **[Full User Manual (PDF, 16 pages)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf)** — every panel and child window explained with screenshots.
+**[Full User Manual (PDF, 16 pages)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf)**: every panel and child window explained with screenshots.
 
 ## Installation
 
 **Requirements:** Adobe After Effects CC 2019 (16.0) or newer on macOS or Windows. In After Effects, enable **Settings / Preferences → Scripting & Expressions → Allow Scripts to Write Files and Access Network** (needed for Captions, Save Screenshot, and file utilities).
 
-### Option 1 — Signed `.zxp` package (recommended)
+### Option 1: Signed `.zxp` package (recommended)
 
 1. Download **`ZwissKnife-v1.0.0.zxp`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest).
 2. Install it with [Anastasiy's Extension Manager](https://install.anastasiy.com/) or [ZXP/UXP Installer](https://aescripts.com/learn/post/zxp-installer/) (drag and drop the `.zxp` file).
 3. Fully quit After Effects and open it again.
 4. Open **Window → Extensions → ZwissKnife**.
 
-### Option 2 — Manual ZIP installer (`install.sh` / `install.bat`)
+### Option 2: Manual ZIP installer (`install.sh` / `install.bat`)
 
 Download **`ZwissKnife-v1.0.0.zip`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest) and extract the archive first.
 
@@ -103,7 +103,7 @@ Download **`ZwissKnife-v1.0.0.zip`** from [GitHub Releases](https://github.com/a
 
 Then fully quit After Effects, reopen it, and go to **Window → Extensions → ZwissKnife**.
 
-The script installer enables CEP `PlayerDebugMode` (CSXS 6–17) and copies ZwissKnife to:
+The script installer enables CEP `PlayerDebugMode` (CSXS 6-17) and copies ZwissKnife to:
 
 | System | Install location |
 | --- | --- |
@@ -114,12 +114,12 @@ To update, install the new `.zxp` or run the installer script from the new versi
 
 ### Platform notes
 
-- **Screen eyedropper (Main & Slider):** macOS only — uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
+- **Screen eyedropper (Main & Slider):** macOS only: uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
 - **HEVC panel:** macOS only.
 
 ## Panels
 
-### Core panels (tabs 1–11)
+### Core panels (tabs 1-11)
 
 | # | Panel | What it does |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ To update, install the new `.zxp` or run the installer script from the new versi
 | 10 | **Tween** | Extrapolate and in-between copies with a custom ease curve |
 | 11 | **Fly** | Echo-based multi-copy flight along a Start→End path |
 
-### Guest panels (tabs 12–20)
+### Guest panels (tabs 12-20)
 
 | # | Panel | What it does |
 | --- | --- | --- |
