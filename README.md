@@ -63,6 +63,20 @@
       <sub><b>Captions</b> — auto-generated from audio or video</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/demos/fly.gif" alt="Fly demo" width="245"><br>
+      <sub><b>Fly</b> — swarm of copies flying along varied curved paths</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/tween.gif" alt="Tween demo" width="245"><br>
+      <sub><b>Tween</b> — in-between &amp; extrapolated copies from two layers</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/demos/stroke.gif" alt="Stroke demo" width="245"><br>
+      <sub><b>Stroke</b> — multi-layer concentric strokes stacked outward</sub>
+    </td>
+  </tr>
 </table>
 
 ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
