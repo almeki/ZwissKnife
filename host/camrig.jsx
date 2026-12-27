@@ -83,30 +83,80 @@ function _crFit(layer, comp) {
     try { layer.outPoint = comp.duration; } catch (eO) {}
 }
 
+function _crFindFx(layer) {
+    var parade = null;
+    var i, fx;
+    try { parade = layer.property("ADBE Effect Parade"); } catch (eP) { return null; }
+    if (!parade) return null;
+    for (i = 1; i <= parade.numProperties; i++) {
+        fx = null;
+        try { fx = parade.property(i); } catch (eF) { fx = null; }
+        if (fx && String(fx.matchName || "") === "Pseudo/ZKCamRig") return fx;
+    }
+    return null;
+}
+
+function _crSelectOnly(layer) {
+    var comp = null;
+    var i;
+    try { comp = layer.containingComp; } catch (eC) { comp = null; }
+    if (!comp) return;
+    for (i = 1; i <= comp.numLayers; i++) {
+        try { comp.layer(i).selected = false; } catch (eOff) {}
+    }
+    try { layer.selected = true; } catch (eOn) {}
+}
+
+function _crAddEffect(layer) {
+    var fx = _crFindFx(layer);
+    var file;
+    if (fx) return fx;
+    try { fx = layer.property("ADBE Effect Parade").addProperty("Pseudo/ZKCamRig"); } catch (eAdd) { fx = null; }
+    if (fx) return fx;
+    file = new File(_crHostDir() + "/camrig.ffx");
+    if (!file.exists) throw new Error("Camera rig effect is missing");
+    _crSelectOnly(layer);
+    layer.applyPreset(file);
+    fx = _crFindFx(layer);
+    if (!fx) throw new Error("Camera rig effect is missing");
+    return fx;
+}
+
+function _crDrop(layers) {
+    var i;
+    for (i = layers.length - 1; i >= 0; i--) {
+        try { if (layers[i]) layers[i].remove(); } catch (eRm) {}
+    }
+}
+
 function _crBuild() {
-    var comp = _zkComp();
+    var comp = _mtComp();
     var data = _crReadData();
     var suffix = _crSuffix(comp);
     var settings, axisX, axisY, axisZ, cam, fx, match, xf;
     var cx = comp.width / 2;
     var cy = comp.height / 2;
 
+    var made = [];
+    var zoom = 1500;
+    try {
     cam = comp.layers.addCamera("Camera- Rigged Camera" + suffix, [cx, cy]);
-    try { cam.autoOrient = AutoOrientType.NO_AUTO_ORIENT; } catch (eAO) {
-        try { cam.autoOrient = 4212; } catch (eAO2) {}
-    }
+    made.push(cam);
+    try { zoom = cam.property("ADBE Camera Options Group").property("ADBE Camera Zoom").value; } catch (eZ) {}
+    try { cam.property("ADBE Transform Group").property("ADBE Position").setValue([cx, cy, -zoom]); } catch (eCamPos) {}
     try { cam.label = 1; } catch (eLab) {}
     try { cam.shy = true; } catch (eShy) {}
 
     axisZ = _crShape(comp, "Camera - Z" + suffix);
+    made.push(axisZ);
     axisY = _crShape(comp, "Camera - Y" + suffix);
+    made.push(axisY);
     axisX = _crShape(comp, "Camera - X" + suffix);
+    made.push(axisX);
     settings = _crShape(comp, "Camera - Settings" + suffix);
+    made.push(settings);
 
-    try {
-        fx = settings.property("ADBE Effect Parade").addProperty("Pseudo/660486");
-    } catch (eFx) { fx = null; }
-    if (!fx) throw new Error("Camera rig effect is missing");
+    fx = _crAddEffect(settings);
     try { fx.name = "Camera | Settings"; } catch (eName) {}
     for (match in data.effect) {
         if (!data.effect.hasOwnProperty(match)) continue;
@@ -127,6 +177,14 @@ function _crBuild() {
     try { axisZ.parent = axisY; } catch (ePZ) {}
     try { axisY.parent = axisX; } catch (ePY) {}
     try { axisX.parent = settings; } catch (ePX) {}
+    if (!cam.parent || cam.parent.index !== axisZ.index || !axisZ.parent || axisZ.parent.index !== axisY.index || !axisY.parent || axisY.parent.index !== axisX.index || !axisX.parent || axisX.parent.index !== settings.index) {
+        throw new Error("Camera rig parenting failed");
+    }
+    try { cam.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0, 0, 0]); } catch (ePoi) {}
+    try { cam.property("ADBE Transform Group").property("ADBE Position").setValue([0, 0, -zoom]); } catch (eLoc) {}
+    try { cam.autoOrient = AutoOrientType.NO_AUTO_ORIENT; } catch (eAO) {
+        try { cam.autoOrient = 4212; } catch (eAO2) {}
+    }
 
     function zeroXf(layer) {
         var g = layer.property("ADBE Transform Group");
@@ -169,6 +227,10 @@ function _crBuild() {
     } catch (eSel) {}
 
     return "CamRig";
+    } catch (eBuild) {
+        _crDrop(made);
+        throw eBuild;
+    }
 }
 
 if (typeof $ !== "undefined" && $.global) {

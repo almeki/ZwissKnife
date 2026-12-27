@@ -61,7 +61,7 @@ if [ "$MODE" = "copy" ]; then
     echo "Copying panel files..."
     mkdir -p "$DEST"
     if ! rsync -a \
-        --exclude "_research" --exclude "tests" --exclude ".git" --exclude ".DS_Store" \
+        --exclude "_research" --exclude "_re" --exclude "tests" --exclude ".git" --exclude ".DS_Store" \
         --exclude "install.sh" --exclude "uninstall.sh" \
         --exclude "install.bat" --exclude "uninstall.bat" \
         --exclude "INSTALL.txt" --exclude ".debug" \
@@ -92,6 +92,20 @@ fi
 if [ -n "$BACKUP" ]; then
     echo "Removing the backup..."
     rm -rf "$BACKUP"
+fi
+
+PLUGIN_SRC="$SRC/native/ZKExtrude.plugin"
+if [ ! -d "$PLUGIN_SRC" ]; then
+    PLUGIN_SRC="$SRC/../Extrude/ZKExtrude.plugin"
+fi
+PLUGIN_DIR="$HOME/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore"
+echo "Removing old Extrude effect copies..."
+rm -rf "$PLUGIN_DIR/ZwissKnifeExtrude.plugin" "$PLUGIN_DIR/ExtrudeMatch.plugin" "$PLUGIN_DIR/ZKExtrude.plugin"
+if [ -d "$PLUGIN_SRC" ]; then
+    echo "Installing ZK Extrude effect..."
+    mkdir -p "$PLUGIN_DIR"
+    cp -R "$PLUGIN_SRC" "$PLUGIN_DIR/ZKExtrude.plugin"
+    xattr -dr com.apple.quarantine "$PLUGIN_DIR/ZKExtrude.plugin" 2>/dev/null || true
 fi
 
 echo

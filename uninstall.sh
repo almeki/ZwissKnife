@@ -17,6 +17,14 @@ else
     echo "Nothing to remove."
 fi
 
+PLUGIN_DIR="$HOME/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore"
+for PLUGIN in "$PLUGIN_DIR/ZKExtrude.plugin" "$PLUGIN_DIR/ZwissKnifeExtrude.plugin" "$PLUGIN_DIR/ExtrudeMatch.plugin"; do
+    if [ -d "$PLUGIN" ]; then
+        rm -rf "$PLUGIN"
+        echo "Removed $(basename "$PLUGIN")."
+    fi
+done
+
 echo
 echo "(PlayerDebugMode was left enabled.)"
 echo

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <title>Emoji</title>
+    <link rel="stylesheet" href="./css/panel.css?v=29" />
+</head>
+<body>
+<div class="app">
+    <div class="searchrow">
+        <input id="q" type="search" placeholder="Search: smile, улыбка, 😀" autocomplete="off" spellcheck="false" />
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="tones">
+        <div id="tones" class="tone-dots"></div>
+        <span class="sets">
+            <span id="packSets"></span>
+            <button id="packAdd" class="set" type="button" title="Add a folder of PNG icons">+</button>
+        </span>
+        <span class="zoom">
+            <button id="zoomOut" class="zoom-btn" type="button" title="Smaller icons" aria-label="Smaller"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+            <button id="zoomIn" class="zoom-btn" type="button" title="Larger icons" aria-label="Larger"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+        </span>
+    </div>
+    <div id="recentBox" class="recent-box" hidden>
+        <span class="recent-name" aria-label="Recent">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M8 4.6V8l2.5 1.6"/></svg>
+        </span>
+        <div id="recentRow" class="recent-row"></div>
+        <button id="recentClear" class="recent-clear" type="button" title="Clear history" aria-label="Clear history"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.25 4.25l7.5 7.5M11.75 4.25l-7.5 7.5"/></svg></button>
+    </div>
+    <div class="grid" id="grid">
+        <div id="empty" class="empty" hidden></div>
+        <div id="spacer" class="spacer">
+            <div id="cells" class="cells"></div>
+        </div>
+    </div>
+    <div class="bar">
+        <label class="size-name" for="scale">Size</label>
+        <button id="scaleDown" class="zoom-btn" type="button" title="Half the size" aria-label="Half the size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg></button>
+        <span class="num-wrap">
+            <input id="scale" class="num" type="text" inputmode="numeric" value="64" size="2" spellcheck="false" autocomplete="off" />
+            <span class="unit">px</span>
+        </span>
+        <span id="sizeNote" class="size-note" hidden>original</span>
+        <button id="scaleUp" class="zoom-btn" type="button" title="Double the size" aria-label="Double the size"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg></button>
+        <span class="hold" id="durRow">
+            <button id="fullBtn" class="switch on" type="button" title="To the end of the composition" aria-label="To end" aria-pressed="true"></button>
+            <span class="size-name">To end</span>
+            <span class="num-wrap">
+                <input id="dur" class="num" type="text" inputmode="decimal" value="1" size="1" spellcheck="false" autocomplete="off" disabled />
+                <span class="unit">s</span>
+            </span>
+        </span>
+    </div>
+    <footer class="foot">
+        <span id="status" class="status">Click an emoji to place it in the center of the comp</span>
+        <button id="panelReload" class="reload-btn" type="button" title="Reload the panel and reconnect to After Effects" aria-label="Reload">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path fill="currentColor" fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
+                <path fill="currentColor" d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+            </svg>
+        </button>
+        <span id="statusDot" class="dot" title="Not connected to After Effects"></span>
+    </footer>
+    <div id="tip" class="tip" hidden></div>
+</div>
+<script src="./data/catalog.js?v=1"></script>
+<script src="./data/noto.js?v=1"></script>
+<script src="./data/lex.js?v=1"></script>
+<script src="./js/CSInterface.js?v=2"></script>
+<script src="./js/panel.js?v=37"></script>
+</body>
+</html>

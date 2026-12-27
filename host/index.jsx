@@ -3538,6 +3538,7 @@ function _skFindExactComment(comp, tag) {
         if (!layer) continue;
         try { note = String(layer.comment || ""); } catch (eC) { note = ""; }
         if (note === want) return layer;
+        
     }
     return null;
 }
@@ -3587,6 +3588,10 @@ function _skIsMotionCtrl(layer, kind) {
     if (!layer) return false;
     try { note = String(layer.comment || ""); } catch (e) { return false; }
     if (note === prefix || note.indexOf(prefix + ":") === 0) return true;
+    if (prefix.indexOf("zwissknife-") === 0) {
+        var oldPrefix = "zk-" + prefix.substring(11);
+        if (note === oldPrefix || note.indexOf(oldPrefix + ":") === 0) return true;
+    }
     return false;
 }
 
@@ -6524,6 +6529,8 @@ function swissCollectFiles() {
         "text.jsx",
         "objects.jsx",
         "stroke.jsx",
+        "extrude.jsx",
+        "card.jsx",
         "loop.jsx",
         "grid.jsx",
         "wiggle-host.jsx",

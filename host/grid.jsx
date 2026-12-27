@@ -126,11 +126,12 @@ function gridStatic(spec) {
 }
 
 var VIEW_TAG = "zwissknife-views";
+var VIEW_TAG_OLD = "zk-views";
 
 function _viewsTagged(layer) {
     var note = "";
     try { note = String(layer.comment); } catch (e) { return false; }
-    return note === VIEW_TAG;
+    return note === VIEW_TAG || note === VIEW_TAG_OLD;
 }
 var VIEW_COUNTS = [
     "350K", "450K", "178,9K", "98,9K", "1M", "392K",

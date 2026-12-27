@@ -1542,3 +1542,148 @@ body.kit-window {
 .bounce-window .dup-status:empty {
     display: none;
 }
+
+.card-window {
+    padding: 10px;
+}
+
+.card-window .card-card {
+    gap: 10px;
+}
+
+.card-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #3c3c3c;
+    border-radius: 8px;
+    background: #1c1c1c;
+}
+
+.card-name {
+    color: #e4e4e4;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr) 44px;
+    gap: 8px;
+    align-items: center;
+    color: #e4e4e4;
+    font-size: 12px;
+}
+
+.card-window input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.card-window input[type="range"]:focus { outline: none; }
+
+.card-window input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: linear-gradient(to right, #c8c8c8 var(--p, 9%), #4a4a4a var(--p, 9%));
+    border-radius: 2px;
+}
+
+.card-window input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: #f0f0f0;
+    cursor: pointer;
+}
+
+.card-window .card-row input[type="text"] {
+    width: 44px;
+    height: 26px;
+    padding: 0 4px;
+    border: 1px solid #3a3a3a;
+    border-radius: 5px;
+    background: #101010;
+    color: #f0f0f0;
+    text-align: center;
+    font-size: 12px;
+    outline: none;
+}
+
+.card-back {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    color: #e4e4e4;
+    font-size: 12px;
+}
+
+.card-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e4e4e4;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.card-window .card-check input[type="checkbox"] {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #8d8d8d;
+    border-radius: 3px;
+    background: #2b2b2b;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.card-window .card-check input[type="checkbox"]:checked {
+    border-color: #d0d0d0;
+    background: #d0d0d0;
+}
+
+.card-window .card-check input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 4px;
+    height: 7px;
+    border: solid #1d1d1d;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.card-window .card-go {
+    height: 32px;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card-window .dup-status {
+    min-height: 0;
+    margin-top: 0;
+}
+
+.card-window .dup-status:empty {
+    display: none;
+}

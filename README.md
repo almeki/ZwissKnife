@@ -8,10 +8,10 @@
 
 <h1 align="center">ZwissKnife</h1>
 
-**All-in-one Adobe After Effects CEP toolkit: 20 integrated motion-design panels and 15 Layers child windows in a single workspace. Free & open-source for the Zcash community and motion designers.**
+**All-in-one Adobe After Effects CEP toolkit: 21 integrated motion-design panels and 16 Layers child windows in a single workspace. Free and open-source for the Zcash community and motion designers.**
 
 <p align="center">
-  <img src="docs/screenshots/main.png" alt="Main panel" height="400">
+  <img src="docs/screenshots/emoji.png" alt="Emoji panel" height="400">
   &nbsp;
   <img src="docs/screenshots/layers.png" alt="Layers panel" height="400">
   &nbsp;
@@ -19,6 +19,19 @@
 </p>
 
 ## See it in action
+
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/demos/extrude.gif" alt="ZK Extrude demo" width="360"><br>
+      <sub><b>ZK Extrude</b>: native 3D extrusion effect with automatic parametric-to-Bezier shape conversion</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/demos/volume.gif" alt="Volume Card demo" width="360"><br>
+      <sub><b>Volume (Card)</b>: 3D thickness and back-face setup for flat layers</sub>
+    </td>
+  </tr>
+</table>
 
 <table align="center">
   <tr>
@@ -46,7 +59,7 @@
     </td>
     <td align="center" width="33%">
       <img src="docs/demos/easy-bounce.gif" alt="Easy demo" width="245"><br>
-      <sub><b>Easy</b>: select your keyframes, click Easy. It really is that easy</sub>
+      <sub><b>Easy</b>: select your keyframes, click Easy, done</sub>
     </td>
   </tr>
   <tr>
@@ -79,29 +92,31 @@
   </tr>
 </table>
 
-ZwissKnife brings 20 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window → Extensions → ZK · …**, so you can keep only the tools you use every day next to your timeline.
+ZwissKnife brings 21 After Effects tools together in one dockable CEP panel for macOS and Windows. Any tab can also be detached and opened as its own panel from **Window -> Extensions -> ZK · ...**, so you can keep only the tools you use every day next to your timeline.
 
-**[Full User Manual (PDF, 16 pages)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf)**: every panel and child window explained with screenshots.
+**[Full User Manual (PDF, 20 pages)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf)**: every panel and child window explained with screenshots.
 
 ## Installation
 
-**Requirements:** Adobe After Effects CC 2019 (16.0) or newer on macOS or Windows. In After Effects, enable **Settings / Preferences → Scripting & Expressions → Allow Scripts to Write Files and Access Network** (needed for Captions, Save Screenshot, and file utilities).
+**Requirements:** Adobe After Effects CC 2019 (16.0) or newer on macOS or Windows. In After Effects, enable **Settings / Preferences -> Scripting & Expressions -> Allow Scripts to Write Files and Access Network** (needed for Captions, Save Screenshot, Emoji pack download, and file utilities).
 
 ### Option 1: Signed `.zxp` package (recommended)
 
-1. Download **`ZwissKnife-v1.0.0.zxp`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest).
+1. Download **`ZwissKnife-v1.1.0.zxp`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest).
 2. Install it with [Anastasiy's Extension Manager](https://install.anastasiy.com/) or [ZXP/UXP Installer](https://aescripts.com/learn/post/zxp-installer/) (drag and drop the `.zxp` file).
 3. Fully quit After Effects and open it again.
-4. Open **Window → Extensions → ZwissKnife**.
+4. Open **Window -> Extensions -> ZwissKnife**.
+
+*(Note: on macOS, if you also want the native `ZK Extrude` C++ plug-in installed automatically, use Option 2 with `install.sh`, or copy `native/ZKExtrude.plugin` from `ZwissKnife-v1.1.0.zip` into `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/`.)*
 
 ### Option 2: Manual ZIP installer (`install.sh` / `install.bat`)
 
-Download **`ZwissKnife-v1.0.0.zip`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest) and extract the archive first.
+Download **`ZwissKnife-v1.1.0.zip`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest) and extract the archive first.
 
-- **macOS:** Open **Terminal**, type `bash ` (with a trailing space), drag `install.sh` into the Terminal window, and press **Return**.
-- **Windows:** Extract the whole ZIP archive first (do not run from inside the ZIP), open the `ZwissKnife` folder, and double-click `install.bat`. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info → Run anyway**.
+- **macOS:** Open **Terminal**, type `bash ` (with a trailing space), drag `install.sh` into the Terminal window, and press **Return**. This installs both the CEP panel and the native `ZKExtrude.plugin` effect.
+- **Windows:** Extract the whole ZIP archive first (do not run from inside the ZIP), open the `ZwissKnife` folder, and double-click `install.bat`. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info -> Run anyway**.
 
-Then fully quit After Effects, reopen it, and go to **Window → Extensions → ZwissKnife**.
+Then fully quit After Effects, reopen it, and go to **Window -> Extensions -> ZwissKnife**.
 
 The script installer enables CEP `PlayerDebugMode` (CSXS 6-17) and copies ZwissKnife to:
 
@@ -112,9 +127,14 @@ The script installer enables CEP `PlayerDebugMode` (CSXS 6-17) and copies ZwissK
 
 To update, install the new `.zxp` or run the installer script from the new version. To remove a script-installed copy, run `uninstall.sh` (macOS) or `uninstall.bat` (Windows). Developers on macOS can run `bash install.sh --link` to symlink the folder instead of copying it. Manual script details are in [INSTALL.txt](INSTALL.txt).
 
+### Emoji Asset Pack (Noto + Twemoji)
+
+The **Emoji** panel supports Google Noto Emoji, Twemoji, and your own custom PNG folders. To keep the main installer lightweight, the built-in Noto + Twemoji PNG set (`ZwissKnife-Emoji-Assets-v1.1.0.zip`, ~94 MB) is hosted as a separate GitHub Release asset. Open the **Emoji** tab and click **Download Emoji Pack** once to install it automatically; after that it runs 100% offline. Custom PNG packs work right away without downloading.
+
 ### Platform notes
 
-- **Screen eyedropper (Main & Slider):** macOS only: uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
+- **ZK Extrude native plug-in:** macOS only (installed automatically by `install.sh`).
+- **Screen eyedropper (Main & Slider):** macOS only; uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
 - **HEVC panel:** macOS only.
 
 ## Panels
@@ -124,7 +144,7 @@ To update, install the new `.zxp` or run the installer script from the new versi
 | # | Panel | What it does |
 | --- | --- | --- |
 | 1 | **Main** | Comp sizing, background color, template renamer, project organizer |
-| 2 | **Layers** | 5×5 anchor grid, timing, easing, shapes, PathPro, CamRig, interpolation, loops, animation, text, expressions |
+| 2 | **Layers** | 5x5 anchor grid (highlights current anchor point), layer & keyframe arrangement (Num/Step), easing, shapes, Path+, CamRig, ZK Extrude, Volume (Card), interpolation, loops, animation, text, expressions, and full Rearrange/Edit mode (drag, hide/show buttons, tinting, spacers, extra rows/columns, Reset) |
 | 3 | **Markers** | Shift, stagger, randomize and slot named markers |
 | 4 | **Grid** | Multi-cell video and image layouts (Grid, Pair, Stack) |
 | 5 | **Zones** | Social-media safe-zone overlays (TikTok, Reels, Shorts, Ads) |
@@ -133,9 +153,9 @@ To update, install the new `.zxp` or run the installer script from the new versi
 | 8 | **Spring** | Spring-physics follow-through with XY pad and baking |
 | 9 | **Rail** | Attach and distribute layers along a path |
 | 10 | **Tween** | Extrapolate and in-between copies with a custom ease curve |
-| 11 | **Fly** | Echo-based multi-copy flight along a Start→End path |
+| 11 | **Fly** | Echo-based multi-copy flight along a Start->End path |
 
-### Guest panels (tabs 12-20)
+### Guest panels (tabs 12-21)
 
 | # | Panel | What it does |
 | --- | --- | --- |
@@ -145,17 +165,18 @@ To update, install the new `.zxp` or run the installer script from the new versi
 | 15 | **HEVC** | Transparent HEVC (Alpha HEVC) video compression (macOS) |
 | 16 | **Cards** | Staggered card deck cascade generator |
 | 17 | **Filter** | Regex and attribute layer filter with batch actions |
-| 18 | **Captions** | Speech-to-text captions (bring your own OpenAI, Groq, Deepgram, ElevenLabs, or custom API key), 8 animations and SRT export |
-| 19 | **Duplicator** | True recursive composition and precomp duplicator |
-| 20 | **Sound** | Audio utilities, music cut and sound library (PlugSound) |
+| 18 | **Emoji** | Google Noto Emoji & Twemoji picker (one-time offline pack download) plus custom PNG folder packs |
+| 19 | **Captions** | Speech-to-text captions (bring your own OpenAI, Groq, Deepgram, ElevenLabs, or custom API key), 8 animations and SRT export |
+| 20 | **Duplicator** | One-click recursive composition/precomp duplicator that immediately swaps selected layers on the timeline |
+| 21 | **Sound** | Audio utilities, music cut and sound library (PlugSound) |
 
-### Layers child windows (15)
+### Layers child windows (16)
 
-Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures Group · Delayer · Bounce · Find & Replace Text · Replace Fonts · Split Text · Text Reveal · Highlight Text · Find & Replace Expressions · Add Expression · Create New Object
+Duplicate Layers · Find Effects · Export Comps · Save Screenshot · Pictures Group · Delayer · Bounce · Card (Volume) · Find & Replace Text · Replace Fonts · Split Text · Text Reveal · Highlight Text · Find & Replace Expressions · Add Expression · Create New Object
 
 ## Documentation
 
-The [Full User Manual (PDF)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 15 Layers child windows. It is also attached to each [GitHub Release](https://github.com/almeki/ZwissKnife/releases/latest).
+The [Full User Manual (PDF)](https://github.com/almeki/ZwissKnife/releases/latest/download/ZwissKnife_User_Manual_EN.pdf) covers installation, every panel with screenshots, and all 16 Layers child windows. It is also attached to each [GitHub Release](https://github.com/almeki/ZwissKnife/releases/latest).
 
 ## Support
 
@@ -178,4 +199,4 @@ u1857lm8xl6llf6l46n4l7gevrc9yavsqzeauexjaekqfehdvuvtltcwpxrf6eqrjgas572xs4gkalg8
 
 ZwissKnife is released under the [MIT License](LICENSE).
 
-Third-party assets are credited in [NOTICE.txt](NOTICE.txt): the panel includes icon paths from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Pictogrammers), licensed under the Apache License 2.0.
+Third-party assets are credited in [NOTICE.txt](NOTICE.txt): the panel includes icon paths from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0), [Tabler Icons](https://tabler.io/icons) (MIT), and [Lucide Icons](https://lucide.dev/) (ISC); the optional Emoji pack uses [Google Noto Emoji](https://github.com/googlefonts/noto-emoji) (Apache 2.0) and [Twemoji](https://github.com/jdecked/twemoji) (CC-BY 4.0).

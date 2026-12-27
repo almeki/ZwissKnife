@@ -6,7 +6,7 @@ if (typeof _skApplyCompact !== "function") {
     try { $.evalFile(new File(new File($.fileName).parent.fsName + "/compact.jsx")); } catch (eCompact) {}
 }
 
-function _zkEnc(s) {
+function _mtEnc(s) {
     s = String(s);
     var out = '"';
     var i, c, code;
@@ -24,30 +24,30 @@ function _zkEnc(s) {
     return out + '"';
 }
 
-function _zkMsg(e) {
+function _mtMsg(e) {
     if (!e) return "Failed";
     try { if (e.message) return String(e.message); } catch (e1) {}
     return String(e);
 }
 
-function _zkFail(msg) {
-    return '{"ok":false,"error":' + _zkEnc(msg) + '}';
+function _mtFail(msg) {
+    return '{"ok":false,"error":' + _mtEnc(msg) + '}';
 }
 
-function _zkOk(msg) {
-    return '{"ok":true,"message":' + _zkEnc(msg) + '}';
+function _mtOk(msg) {
+    return '{"ok":true,"message":' + _mtEnc(msg) + '}';
 }
 
-function _zkRun(title, fn) {
+function _mtRun(title, fn) {
     var grouped = false;
     var result;
     try {
-        if (!app.project) return _zkFail("Open a project");
+        if (!app.project) return _mtFail("Open a project");
         app.beginUndoGroup("ZwissKnife — " + title);
         grouped = true;
-        result = _zkOk(fn());
+        result = _mtOk(fn());
     } catch (e) {
-        result = _zkFail(_zkMsg(e));
+        result = _mtFail(_mtMsg(e));
     }
     if (grouped) {
         try { app.endUndoGroup(); } catch (eEnd) {}
@@ -55,14 +55,14 @@ function _zkRun(title, fn) {
     return result;
 }
 
-function _zkComp() {
+function _mtComp() {
     var item = null;
     try { item = app.project.activeItem; } catch (e) {}
     if (!(item instanceof CompItem)) throw new Error("Open a composition");
     return item;
 }
 
-function _zkSelected(comp) {
+function _mtSelected(comp) {
     var out = [];
     var sel, i;
     try { sel = comp.selectedLayers; } catch (e) { sel = []; }
@@ -71,36 +71,36 @@ function _zkSelected(comp) {
     return out;
 }
 
-function _zkLayers() {
-    var comp = _zkComp();
-    var layers = _zkSelected(comp);
+function _mtLayers() {
+    var comp = _mtComp();
+    var layers = _mtSelected(comp);
     if (!layers.length) throw new Error("Select layers in the timeline");
     return layers;
 }
 
-function _zkMatch(prop, name) {
+function _mtMatch(prop, name) {
     try { return prop && prop.matchName === name; } catch (e) { return false; }
 }
 
-function _zkKind(prop) {
+function _mtKind(prop) {
     try { return prop.propertyType; } catch (e) { return null; }
 }
 
-function _zkQuote(s) {
+function _mtQuote(s) {
     return '"' + String(s).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
 }
 
-function _zkNow(prop, t) {
+function _mtNow(prop, t) {
     try { return prop.valueAtTime(t, false); } catch (e) {}
     try { return prop.value; } catch (e2) {}
     return null;
 }
 
-function _zkExprOn(prop) {
+function _mtExprOn(prop) {
     try { return !!(prop && prop.expression && prop.expressionEnabled); } catch (e) { return false; }
 }
 
-function _zkHasTime(list, t) {
+function _mtHasTime(list, t) {
     var i;
     for (i = 0; i < list.length; i++) {
         if (Math.abs(list[i] - t) < 0.0005) return true;
@@ -108,18 +108,18 @@ function _zkHasTime(list, t) {
     return false;
 }
 
-function _zkPushKeys(list, prop) {
+function _mtPushKeys(list, prop) {
     var n, k;
     if (!prop) return;
     try { n = prop.numKeys; } catch (e) { return; }
     for (k = 1; k <= n; k++) {
         try {
-            if (!_zkHasTime(list, prop.keyTime(k))) list.push(prop.keyTime(k));
+            if (!_mtHasTime(list, prop.keyTime(k))) list.push(prop.keyTime(k));
         } catch (e2) {}
     }
 }
 
-function _zkSep(prop, index) {
+function _mtSep(prop, index) {
     var name = index === 0 ? "ADBE Position_0" : (index === 1 ? "ADBE Position_1" : "ADBE Position_2");
     var p = null;
     if (!prop) return null;
@@ -129,7 +129,7 @@ function _zkSep(prop, index) {
     return null;
 }
 
-function _zkUnlocked(layer, fn) {
+function _mtUnlocked(layer, fn) {
     var locked = false;
     try { locked = !!layer.locked; } catch (e) {}
     if (locked) {
@@ -148,7 +148,7 @@ function _zkUnlocked(layer, fn) {
     }
 }
 
-function _zkWithDelta(v, dx, dy) {
+function _mtWithDelta(v, dx, dy) {
     var out = [];
     var i;
     if (!v || typeof v.length !== "number") return [dx, dy];
@@ -159,10 +159,10 @@ function _zkWithDelta(v, dx, dy) {
     return out;
 }
 
-function _zkShiftScalar(prop, d) {
+function _mtShiftScalar(prop, d) {
     var n, k;
     if (!prop || Math.abs(d) < 1e-6) return;
-    if (_zkExprOn(prop)) throw new Error("Turn off the expression first");
+    if (_mtExprOn(prop)) throw new Error("Turn off the expression first");
     try { n = prop.numKeys; } catch (e) { return; }
     if (n > 0) {
         for (k = 1; k <= n; k++) {
@@ -173,15 +173,15 @@ function _zkShiftScalar(prop, d) {
     }
 }
 
-function _zkShiftVec(prop, dx, dy) {
+function _mtShiftVec(prop, dx, dy) {
     var sep = false;
     var n, k, v;
     if (!prop || (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6)) return;
-    if (_zkExprOn(prop)) throw new Error("Turn off the expression first");
+    if (_mtExprOn(prop)) throw new Error("Turn off the expression first");
     try { sep = !!prop.dimensionsSeparated; } catch (e) { sep = false; }
     if (sep) {
-        _zkShiftScalar(_zkSep(prop, 0), dx);
-        _zkShiftScalar(_zkSep(prop, 1), dy);
+        _mtShiftScalar(_mtSep(prop, 0), dx);
+        _mtShiftScalar(_mtSep(prop, 1), dy);
         return;
     }
     try { n = prop.numKeys; } catch (e2) { return; }
@@ -189,15 +189,15 @@ function _zkShiftVec(prop, dx, dy) {
         for (k = 1; k <= n; k++) {
             try {
                 v = prop.keyValue(k);
-                prop.setValueAtKey(k, _zkWithDelta(v, dx, dy));
+                prop.setValueAtKey(k, _mtWithDelta(v, dx, dy));
             } catch (e3) {}
         }
     } else {
-        try { prop.setValue(_zkWithDelta(prop.value, dx, dy)); } catch (e4) {}
+        try { prop.setValue(_mtWithDelta(prop.value, dx, dy)); } catch (e4) {}
     }
 }
 
-function _zkAtTime(comp, t, fn) {
+function _mtAtTime(comp, t, fn) {
     var prev = null;
     var moved = false;
     var out;
@@ -224,10 +224,10 @@ function _zkAtTime(comp, t, fn) {
     return out;
 }
 
-function _zkMapPoint(layer, which, pt, t) {
+function _mtMapPoint(layer, which, pt, t) {
     var xy = [pt[0], pt[1]];
     var xyz = [pt[0], pt[1], pt.length > 2 ? pt[2] : 0];
-    return _zkAtTime(layer.containingComp, t, function () {
+    return _mtAtTime(layer.containingComp, t, function () {
         if (which === "to") {
             if (layer.sourcePointToComp) {
                 try { return layer.sourcePointToComp(xy); } catch (e2) {}
@@ -251,15 +251,15 @@ function _zkMapPoint(layer, which, pt, t) {
     });
 }
 
-function _zkToComp(layer, pt, t) {
-    return _zkMapPoint(layer, "to", pt, t);
+function _mtToComp(layer, pt, t) {
+    return _mtMapPoint(layer, "to", pt, t);
 }
 
-function _zkFromComp(parent, pt, t) {
-    return _zkMapPoint(parent, "from", pt, t);
+function _mtFromComp(parent, pt, t) {
+    return _mtMapPoint(parent, "from", pt, t);
 }
 
-function _zkNearest(times, values, t) {
+function _mtNearest(times, values, t) {
     var i, best, bestD, d;
     best = 0;
     bestD = 1e9;
@@ -273,52 +273,52 @@ function _zkNearest(times, values, t) {
     return values[best];
 }
 
-function _zkPosTimes(layer) {
+function _mtPosTimes(layer) {
     var times = [];
     var pos = layer.position;
     var sep = false;
     try { sep = !!pos.dimensionsSeparated; } catch (e) {}
     if (sep) {
-        _zkPushKeys(times, _zkSep(pos, 0));
-        _zkPushKeys(times, _zkSep(pos, 1));
+        _mtPushKeys(times, _mtSep(pos, 0));
+        _mtPushKeys(times, _mtSep(pos, 1));
     } else {
-        _zkPushKeys(times, pos);
+        _mtPushKeys(times, pos);
     }
     return times;
 }
 
-function _zkSampleDelta(layer, parent, t, times, befores) {
-    var before = _zkNearest(times, befores, t);
-    var after = _zkToComp(layer, [0, 0], t);
+function _mtSampleDelta(layer, parent, t, times, befores) {
+    var before = _mtNearest(times, befores, t);
+    var after = _mtToComp(layer, [0, 0], t);
     var pb, pa;
     if (parent) {
-        pb = _zkFromComp(parent, before, t);
-        pa = _zkFromComp(parent, after, t);
+        pb = _mtFromComp(parent, before, t);
+        pa = _mtFromComp(parent, after, t);
         return [pb[0] - pa[0], pb[1] - pa[1]];
     }
     return [before[0] - after[0], before[1] - after[1]];
 }
 
-function _zkShiftPosSamples(layer, times, befores) {
+function _mtShiftPosSamples(layer, times, befores) {
     var parent = null;
     var pos, sep, n, k, kt, d, axis, follower;
     try { parent = layer.parent; } catch (e) {}
     pos = layer.position;
-    if (_zkExprOn(pos)) throw new Error("Turn off the position expression");
+    if (_mtExprOn(pos)) throw new Error("Turn off the position expression");
     try { sep = !!pos.dimensionsSeparated; } catch (e2) { sep = false; }
     if (sep) {
         for (axis = 0; axis < 2; axis++) {
-            follower = _zkSep(pos, axis);
-            if (!follower || _zkExprOn(follower)) continue;
+            follower = _mtSep(pos, axis);
+            if (!follower || _mtExprOn(follower)) continue;
             try { n = follower.numKeys; } catch (e3) { n = 0; }
             if (n > 0) {
                 for (k = 1; k <= n; k++) {
                     kt = follower.keyTime(k);
-                    d = _zkSampleDelta(layer, parent, kt, times, befores);
+                    d = _mtSampleDelta(layer, parent, kt, times, befores);
                     follower.setValueAtKey(k, follower.keyValue(k) + (axis === 0 ? d[0] : d[1]));
                 }
             } else {
-                d = _zkSampleDelta(layer, parent, layer.containingComp.time, times, befores);
+                d = _mtSampleDelta(layer, parent, layer.containingComp.time, times, befores);
                 follower.setValue(follower.value + (axis === 0 ? d[0] : d[1]));
             }
         }
@@ -328,20 +328,20 @@ function _zkShiftPosSamples(layer, times, befores) {
     if (n > 0) {
         for (k = 1; k <= n; k++) {
             kt = pos.keyTime(k);
-            d = _zkSampleDelta(layer, parent, kt, times, befores);
-            pos.setValueAtKey(k, _zkWithDelta(pos.keyValue(k), d[0], d[1]));
+            d = _mtSampleDelta(layer, parent, kt, times, befores);
+            pos.setValueAtKey(k, _mtWithDelta(pos.keyValue(k), d[0], d[1]));
         }
     } else {
-        d = _zkSampleDelta(layer, parent, layer.containingComp.time, times, befores);
-        pos.setValue(_zkWithDelta(pos.value, d[0], d[1]));
+        d = _mtSampleDelta(layer, parent, layer.containingComp.time, times, befores);
+        pos.setValue(_mtWithDelta(pos.value, d[0], d[1]));
     }
 }
 
-function _zkEmptyBox() {
+function _mtEmptyBox() {
     return { minx: 1e9, miny: 1e9, maxx: -1e9, maxy: -1e9, ok: false };
 }
 
-function _zkAddPoint(box, x, y) {
+function _mtAddPoint(box, x, y) {
     if (x < box.minx) box.minx = x;
     if (y < box.miny) box.miny = y;
     if (x > box.maxx) box.maxx = x;
@@ -349,13 +349,13 @@ function _zkAddPoint(box, x, y) {
     box.ok = true;
 }
 
-function _zkUnionBox(a, b) {
+function _mtUnionBox(a, b) {
     if (!b || !b.ok) return;
-    _zkAddPoint(a, b.minx, b.miny);
-    _zkAddPoint(a, b.maxx, b.maxy);
+    _mtAddPoint(a, b.minx, b.miny);
+    _mtAddPoint(a, b.maxx, b.maxy);
 }
 
-function _zkMapLocal(x, y, anc, pos, scale, rot) {
+function _mtMapLocal(x, y, anc, pos, scale, rot) {
     var sx = (scale && scale.length ? scale[0] : 100) / 100;
     var sy = (scale && scale.length > 1 ? scale[1] : sx * 100) / 100;
     var dx = (x - (anc ? anc[0] : 0)) * sx;
@@ -369,31 +369,31 @@ function _zkMapLocal(x, y, anc, pos, scale, rot) {
     ];
 }
 
-function _zkTransformBox(box, group, t) {
+function _mtTransformBox(box, group, t) {
     var tr = group.property("ADBE Vector Transform Group");
-    var anc = _zkNow(tr.property("ADBE Vector Anchor"), t);
-    var pos = _zkNow(tr.property("ADBE Vector Position"), t);
-    var scale = _zkNow(tr.property("ADBE Vector Scale"), t);
-    var rot = _zkNow(tr.property("ADBE Vector Rotation"), t);
+    var anc = _mtNow(tr.property("ADBE Vector Anchor"), t);
+    var pos = _mtNow(tr.property("ADBE Vector Position"), t);
+    var scale = _mtNow(tr.property("ADBE Vector Scale"), t);
+    var rot = _mtNow(tr.property("ADBE Vector Rotation"), t);
     var corners = [
         [box.minx, box.miny],
         [box.maxx, box.miny],
         [box.minx, box.maxy],
         [box.maxx, box.maxy]
     ];
-    var out = _zkEmptyBox();
+    var out = _mtEmptyBox();
     var i, p;
     for (i = 0; i < 4; i++) {
-        p = _zkMapLocal(corners[i][0], corners[i][1], anc, pos, scale, rot);
-        _zkAddPoint(out, p[0], p[1]);
+        p = _mtMapLocal(corners[i][0], corners[i][1], anc, pos, scale, rot);
+        _mtAddPoint(out, p[0], p[1]);
     }
     return out;
 }
 
-function _zkPathBounds(group, t) {
+function _mtPathBounds(group, t) {
     var pathProp = group.property("ADBE Vector Shape");
-    var shape = pathProp ? _zkNow(pathProp, t) : null;
-    var box = _zkEmptyBox();
+    var shape = pathProp ? _mtNow(pathProp, t) : null;
+    var box = _mtEmptyBox();
     var v, tin, tout, i, p;
     if (!shape || !shape.vertices) return box;
     v = shape.vertices;
@@ -401,60 +401,60 @@ function _zkPathBounds(group, t) {
     tout = shape.outTangents;
     for (i = 0; i < v.length; i++) {
         p = v[i];
-        _zkAddPoint(box, p[0], p[1]);
-        if (tin && tin[i]) _zkAddPoint(box, p[0] + tin[i][0], p[1] + tin[i][1]);
-        if (tout && tout[i]) _zkAddPoint(box, p[0] + tout[i][0], p[1] + tout[i][1]);
+        _mtAddPoint(box, p[0], p[1]);
+        if (tin && tin[i]) _mtAddPoint(box, p[0] + tin[i][0], p[1] + tin[i][1]);
+        if (tout && tout[i]) _mtAddPoint(box, p[0] + tout[i][0], p[1] + tout[i][1]);
     }
     return box;
 }
 
-function _zkSizePosBounds(sizeProp, posProp, t) {
-    var size = sizeProp ? _zkNow(sizeProp, t) : null;
-    var pos = posProp ? _zkNow(posProp, t) : [0, 0];
-    var box = _zkEmptyBox();
+function _mtSizePosBounds(sizeProp, posProp, t) {
+    var size = sizeProp ? _mtNow(sizeProp, t) : null;
+    var pos = posProp ? _mtNow(posProp, t) : [0, 0];
+    var box = _mtEmptyBox();
     if (!size || !size.length) return box;
-    _zkAddPoint(box, pos[0] - size[0] / 2, pos[1] - size[1] / 2);
-    _zkAddPoint(box, pos[0] + size[0] / 2, pos[1] + size[1] / 2);
+    _mtAddPoint(box, pos[0] - size[0] / 2, pos[1] - size[1] / 2);
+    _mtAddPoint(box, pos[0] + size[0] / 2, pos[1] + size[1] / 2);
     return box;
 }
 
-function _zkContentsBounds(contents, t) {
-    var box = _zkEmptyBox();
+function _mtContentsBounds(contents, t) {
+    var box = _mtEmptyBox();
     var i, child, inner, b;
     if (!contents) return box;
     for (i = 1; i <= contents.numProperties; i++) {
         child = contents.property(i);
-        if (_zkMatch(child, "ADBE Vector Group")) {
+        if (_mtMatch(child, "ADBE Vector Group")) {
             inner = child.property("ADBE Vectors Group");
-            b = _zkContentsBounds(inner, t);
-            if (b.ok) _zkUnionBox(box, _zkTransformBox(b, child, t));
-        } else if (_zkMatch(child, "ADBE Vector Shape - Group")) {
-            _zkUnionBox(box, _zkPathBounds(child, t));
-        } else if (_zkMatch(child, "ADBE Vector Shape - Rect")) {
-            _zkUnionBox(box, _zkSizePosBounds(child.property("ADBE Vector Rect Size"), child.property("ADBE Vector Rect Position"), t));
-        } else if (_zkMatch(child, "ADBE Vector Shape - Ellipse")) {
-            _zkUnionBox(box, _zkSizePosBounds(child.property("ADBE Vector Ellipse Size"), child.property("ADBE Vector Ellipse Position"), t));
-        } else if (_zkMatch(child, "ADBE Vector Shape - Star")) {
-            b = _zkEmptyBox();
-            var radius = _zkNow(child.property("ADBE Vector Star Outer Radius"), t);
-            var pos = _zkNow(child.property("ADBE Vector Star Position"), t) || [0, 0];
+            b = _mtContentsBounds(inner, t);
+            if (b.ok) _mtUnionBox(box, _mtTransformBox(b, child, t));
+        } else if (_mtMatch(child, "ADBE Vector Shape - Group")) {
+            _mtUnionBox(box, _mtPathBounds(child, t));
+        } else if (_mtMatch(child, "ADBE Vector Shape - Rect")) {
+            _mtUnionBox(box, _mtSizePosBounds(child.property("ADBE Vector Rect Size"), child.property("ADBE Vector Rect Position"), t));
+        } else if (_mtMatch(child, "ADBE Vector Shape - Ellipse")) {
+            _mtUnionBox(box, _mtSizePosBounds(child.property("ADBE Vector Ellipse Size"), child.property("ADBE Vector Ellipse Position"), t));
+        } else if (_mtMatch(child, "ADBE Vector Shape - Star")) {
+            b = _mtEmptyBox();
+            var radius = _mtNow(child.property("ADBE Vector Star Outer Radius"), t);
+            var pos = _mtNow(child.property("ADBE Vector Star Position"), t) || [0, 0];
             if (typeof radius === "number") {
-                _zkAddPoint(b, pos[0] - radius, pos[1] - radius);
-                _zkAddPoint(b, pos[0] + radius, pos[1] + radius);
-                _zkUnionBox(box, b);
+                _mtAddPoint(b, pos[0] - radius, pos[1] - radius);
+                _mtAddPoint(b, pos[0] + radius, pos[1] + radius);
+                _mtUnionBox(box, b);
             }
         }
     }
     return box;
 }
 
-function _zkGroupLocalBounds(group, t) {
-    return _zkContentsBounds(group.property("ADBE Vectors Group"), t);
+function _mtGroupLocalBounds(group, t) {
+    return _mtContentsBounds(group.property("ADBE Vectors Group"), t);
 }
 
-function _zkGroupDelta(tr, t, dx, dy) {
-    var scale = _zkNow(tr.property("ADBE Vector Scale"), t);
-    var rot = _zkNow(tr.property("ADBE Vector Rotation"), t) || 0;
+function _mtGroupDelta(tr, t, dx, dy) {
+    var scale = _mtNow(tr.property("ADBE Vector Scale"), t);
+    var rot = _mtNow(tr.property("ADBE Vector Rotation"), t) || 0;
     var sx = (scale && scale.length ? scale[0] : 100) / 100;
     var sy = (scale && scale.length > 1 ? scale[1] : 100) / 100;
     var rad = rot * Math.PI / 180;
@@ -465,119 +465,119 @@ function _zkGroupDelta(tr, t, dx, dy) {
     return [lx * c - ly * s, lx * s + ly * c];
 }
 
-function _zkApplyKeyedDelta(prop, times, deltas) {
+function _mtApplyKeyedDelta(prop, times, deltas) {
     var n, k, kt, d;
-    if (_zkExprOn(prop)) throw new Error("Turn off the expression first");
+    if (_mtExprOn(prop)) throw new Error("Turn off the expression first");
     try { n = prop.numKeys; } catch (e) { n = 0; }
     if (n > 0) {
         for (k = 1; k <= n; k++) {
             kt = prop.keyTime(k);
-            d = _zkNearest(times, deltas, kt);
-            prop.setValueAtKey(k, _zkWithDelta(prop.keyValue(k), d[0], d[1]));
+            d = _mtNearest(times, deltas, kt);
+            prop.setValueAtKey(k, _mtWithDelta(prop.keyValue(k), d[0], d[1]));
         }
     } else {
         d = deltas[0];
-        prop.setValue(_zkWithDelta(prop.value, d[0], d[1]));
+        prop.setValue(_mtWithDelta(prop.value, d[0], d[1]));
     }
 }
 
-function _zkLayerAnchor(layer, fx, fy) {
+function _mtLayerAnchor(layer, fx, fy) {
     var t = layer.containingComp.time;
     var rect, cur, dx, dy, times, befores, i;
     try { rect = layer.sourceRectAtTime(t, false); } catch (eR) {
         throw new Error("No bounds");
     }
     if (!rect || (Math.abs(rect.width) < 0.01 && Math.abs(rect.height) < 0.01)) throw new Error("No bounds");
-    cur = _zkNow(layer.anchorPoint, t);
+    cur = _mtNow(layer.anchorPoint, t);
     dx = rect.left + rect.width * fx - cur[0];
     dy = rect.top + rect.height * fy - cur[1];
     if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) return;
-    if (_zkExprOn(layer.anchorPoint)) throw new Error("Turn off the anchor expression");
-    times = _zkPosTimes(layer);
+    if (_mtExprOn(layer.anchorPoint)) throw new Error("Turn off the anchor expression");
+    times = _mtPosTimes(layer);
     if (!times.length) times.push(t);
     befores = [];
-    for (i = 0; i < times.length; i++) befores.push(_zkToComp(layer, [0, 0], times[i]));
-    _zkShiftVec(layer.anchorPoint, dx, dy);
-    _zkShiftPosSamples(layer, times, befores);
+    for (i = 0; i < times.length; i++) befores.push(_mtToComp(layer, [0, 0], times[i]));
+    _mtShiftVec(layer.anchorPoint, dx, dy);
+    _mtShiftPosSamples(layer, times, befores);
 }
 
-function _zkGroupAnchor(group, fx, fy, t) {
-    var b = _zkGroupLocalBounds(group, t);
+function _mtGroupAnchor(group, fx, fy, t) {
+    var b = _mtGroupLocalBounds(group, t);
     var tr, anc, pos, cur, dx, dy, times, deltas, i;
     if (!b || !b.ok) throw new Error("No shape bounds");
     tr = group.property("ADBE Vector Transform Group");
     anc = tr.property("ADBE Vector Anchor");
     pos = tr.property("ADBE Vector Position");
-    cur = _zkNow(anc, t);
+    cur = _mtNow(anc, t);
     dx = b.minx + (b.maxx - b.minx) * fx - cur[0];
     dy = b.miny + (b.maxy - b.miny) * fy - cur[1];
     if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) return;
     times = [];
-    _zkPushKeys(times, pos);
+    _mtPushKeys(times, pos);
     if (!times.length) times.push(t);
     deltas = [];
-    for (i = 0; i < times.length; i++) deltas.push(_zkGroupDelta(tr, times[i], dx, dy));
-    _zkShiftVec(anc, dx, dy);
-    _zkApplyKeyedDelta(pos, times, deltas);
+    for (i = 0; i < times.length; i++) deltas.push(_mtGroupDelta(tr, times[i], dx, dy));
+    _mtShiftVec(anc, dx, dy);
+    _mtApplyKeyedDelta(pos, times, deltas);
 }
 
-function _zkOwningGroup(prop) {
+function _mtOwningGroup(prop) {
     var p = prop;
     while (p) {
-        if (_zkMatch(p, "ADBE Vector Group")) return p;
+        if (_mtMatch(p, "ADBE Vector Group")) return p;
         try { p = p.parentProperty; } catch (e) { break; }
     }
     return null;
 }
 
-function _zkIndexKey(prop) {
-    try { return _zkIndexPath(prop).join("/"); } catch (e) { return ""; }
+function _mtIndexKey(prop) {
+    try { return _mtIndexPath(prop).join("/"); } catch (e) { return ""; }
 }
 
-function _zkSameProp(a, b) {
+function _mtSameProp(a, b) {
     var ka, kb;
     if (!a || !b) return false;
-    ka = _zkIndexKey(a);
-    kb = _zkIndexKey(b);
+    ka = _mtIndexKey(a);
+    kb = _mtIndexKey(b);
     return !!ka && ka === kb;
 }
 
-function _zkPushSame(list, prop) {
+function _mtPushSame(list, prop) {
     var i;
     for (i = 0; i < list.length; i++) {
-        if (_zkSameProp(list[i], prop)) return;
+        if (_mtSameProp(list[i], prop)) return;
     }
     list.push(prop);
 }
 
-function _zkAnchorTargets(layer) {
+function _mtAnchorTargets(layer) {
     var groups = [];
     var props, i, g;
     try { props = layer.selectedProperties; } catch (e) { props = []; }
     if (!props) return groups;
     for (i = 0; i < props.length; i++) {
-        g = _zkOwningGroup(props[i]);
-        if (g) _zkPushSame(groups, g);
+        g = _mtOwningGroup(props[i]);
+        if (g) _mtPushSame(groups, g);
     }
     return groups;
 }
 
-function _zkAnchor(fx, fy) {
-    var layers = _zkLayers();
+function _mtAnchor(fx, fy) {
+    var layers = _mtLayers();
     var done = 0;
     var skipped = 0;
     var i, j, groups, layer;
     for (i = 0; i < layers.length; i++) {
         layer = layers[i];
         try {
-            _zkUnlocked(layer, function () {
-                groups = _zkAnchorTargets(layer);
+            _mtUnlocked(layer, function () {
+                groups = _mtAnchorTargets(layer);
                 if (groups.length) {
                     for (j = 0; j < groups.length; j++) {
-                        _zkGroupAnchor(groups[j], fx, fy, layer.containingComp.time);
+                        _mtGroupAnchor(groups[j], fx, fy, layer.containingComp.time);
                     }
                 } else {
-                    _zkLayerAnchor(layer, fx, fy);
+                    _mtLayerAnchor(layer, fx, fy);
                 }
             });
             done++;
@@ -590,18 +590,18 @@ function _zkAnchor(fx, fy) {
     return "Anchor on " + done + (done === 1 ? " layer" : " layers");
 }
 
-function _zkCollect(group, match, list) {
+function _mtCollect(group, match, list) {
     var i, child;
     if (!group) return;
     try { if (!group.numProperties) return; } catch (e) { return; }
     for (i = 1; i <= group.numProperties; i++) {
         child = group.property(i);
-        if (_zkMatch(child, match)) list.push(child);
-        _zkCollect(child, match, list);
+        if (_mtMatch(child, match)) list.push(child);
+        _mtCollect(child, match, list);
     }
 }
 
-function _zkClearProps(layer) {
+function _mtClearProps(layer) {
     var props = [];
     var sel, i;
     try { sel = layer.selectedProperties; } catch (e) { return; }
@@ -612,7 +612,7 @@ function _zkClearProps(layer) {
     }
 }
 
-function _zkSelectList(list) {
+function _mtSelectList(list) {
     var i;
     for (i = 0; i < list.length; i++) {
         try { list[i].selected = true; } catch (e) {}
@@ -620,7 +620,7 @@ function _zkSelectList(list) {
     return list.length;
 }
 
-function _zkReveal(list) {
+function _mtReveal(list) {
     var saved = [];
     var i, prop, expr, enabled, suppress;
     suppress = false;
@@ -642,7 +642,7 @@ function _zkReveal(list) {
                 saved[i].prop.expressionEnabled = true;
             } catch (eSet) {}
         }
-        try { app.executeCommand(_zkRevealId()); } catch (eCmd) {}
+        try { app.executeCommand(_mtRevealId()); } catch (eCmd) {}
     } catch (eAll) {}
     for (i = 0; i < saved.length; i++) {
         try {
@@ -659,7 +659,7 @@ function _zkReveal(list) {
     }
 }
 
-function _zkIsDash(prop) {
+function _mtIsDash(prop) {
     var name = "";
     try { name = prop.matchName; } catch (e) { return false; }
     if (name === "ADBE Vector Stroke Offset") return true;
@@ -668,46 +668,46 @@ function _zkIsDash(prop) {
     return false;
 }
 
-function _zkDashHidden(prop) {
+function _mtDashHidden(prop) {
     try { return !prop.canSetExpression; } catch (e) { return true; }
 }
 
-function _zkShowDashes(root) {
+function _mtShowDashes(root) {
     var found = [];
     var count, i, stroke, dashes, dashName, gapName, offName, fresh;
     if (!root) return;
     dashName = "ADBE Vector Stroke Dash 1";
     gapName = "ADBE Vector Stroke Gap 1";
     offName = "ADBE Vector Stroke Offset";
-    _zkCollect(root, "ADBE Vector Graphic - Stroke", found);
+    _mtCollect(root, "ADBE Vector Graphic - Stroke", found);
     count = found.length;
     for (i = 0; i < count; i++) {
         found = [];
-        _zkCollect(root, "ADBE Vector Graphic - Stroke", found);
+        _mtCollect(root, "ADBE Vector Graphic - Stroke", found);
         stroke = found[i];
         if (!stroke) continue;
-        if (_zkShapeOff(stroke)) continue;
+        if (_mtShapeOff(stroke)) continue;
         try { dashes = stroke.property("ADBE Vector Stroke Dashes"); } catch (eD) { dashes = null; }
         if (!dashes) continue;
-        fresh = _zkDashHidden(dashes.property(dashName));
+        fresh = _mtDashHidden(dashes.property(dashName));
         if (fresh) {
             try { dashes.addProperty(dashName); } catch (eAdd) {}
         }
         dashes = stroke.property("ADBE Vector Stroke Dashes");
-        if (_zkDashHidden(dashes.property(gapName))) {
+        if (_mtDashHidden(dashes.property(gapName))) {
             try { dashes.addProperty(gapName); } catch (eGap) {}
             if (fresh) {
                 try { stroke.property("ADBE Vector Stroke Dashes").property(gapName).setValue(0); } catch (eZero) {}
             }
         }
         dashes = stroke.property("ADBE Vector Stroke Dashes");
-        if (_zkDashHidden(dashes.property(offName))) {
+        if (_mtDashHidden(dashes.property(offName))) {
             try { dashes.addProperty(offName); } catch (eOff) {}
         }
     }
 }
 
-function _zkCollectDash(group, list) {
+function _mtCollectDash(group, list) {
     var i, child, name;
     if (!group) return;
     try { if (!group.numProperties) return; } catch (e) { return; }
@@ -717,12 +717,12 @@ function _zkCollectDash(group, list) {
         if (name === "ADBE Vector Group") {
             try { if (child.enabled === false) continue; } catch (eDis) {}
         }
-        if (_zkIsDash(child) && !_zkDashHidden(child) && !_zkShapeOff(child)) list.push(child);
-        _zkCollectDash(child, list);
+        if (_mtIsDash(child) && !_mtDashHidden(child) && !_mtShapeOff(child)) list.push(child);
+        _mtCollectDash(child, list);
     }
 }
 
-function _zkParentMatch(prop, match) {
+function _mtParentMatch(prop, match) {
     var cur = prop;
     var parent, name, guard;
     guard = 0;
@@ -737,7 +737,7 @@ function _zkParentMatch(prop, match) {
     return null;
 }
 
-function _zkAncestorOff(prop, names) {
+function _mtAncestorOff(prop, names) {
     var cur = prop;
     var guard = 0;
     var name, i;
@@ -755,11 +755,11 @@ function _zkAncestorOff(prop, names) {
     return false;
 }
 
-function _zkShapeOff(prop) {
-    return _zkAncestorOff(prop, ["ADBE Vector Group"]);
+function _mtShapeOff(prop) {
+    return _mtAncestorOff(prop, ["ADBE Vector Group"]);
 }
 
-function _zkIsParamPath(name) {
+function _mtIsParamPath(name) {
     return name === "ADBE Vector Rect Size"
         || name === "ADBE Vector Rect Position"
         || name === "ADBE Vector Rect Roundness"
@@ -774,7 +774,7 @@ function _zkIsParamPath(name) {
         || name === "ADBE Vector Star Outer Roundess";
 }
 
-function _zkCollectParamPaths(group, list) {
+function _mtCollectParamPaths(group, list) {
     var i, child, name;
     if (!group) return;
     try { if (!group.numProperties) return; } catch (e) { return; }
@@ -784,38 +784,38 @@ function _zkCollectParamPaths(group, list) {
         if (name === "ADBE Vector Group" || name === "ADBE Vector Shape - Rect" || name === "ADBE Vector Shape - Ellipse" || name === "ADBE Vector Shape - Star") {
             try { if (child.enabled === false) continue; } catch (eDis) {}
         }
-        if (_zkIsParamPath(name)) {
+        if (_mtIsParamPath(name)) {
             try { if (child.canSetExpression) list.push(child); } catch (eCan) {}
         }
-        _zkCollectParamPaths(child, list);
+        _mtCollectParamPaths(child, list);
     }
 }
 
-function _zkVisiblePaths(list) {
+function _mtVisiblePaths(list) {
     var keep = [];
     var i, name, hidden;
     for (i = 0; i < list.length; i++) {
         try { name = list[i].matchName; } catch (e) { name = ""; }
         hidden = false;
         if (name === "ADBE Vector Shape") {
-            hidden = _zkAncestorOff(list[i], ["ADBE Vector Group", "ADBE Vector Shape - Group"]);
-        } else if (_zkIsParamPath(name)) {
-            hidden = _zkAncestorOff(list[i], ["ADBE Vector Group", "ADBE Vector Shape - Rect", "ADBE Vector Shape - Ellipse", "ADBE Vector Shape - Star"]);
+            hidden = _mtAncestorOff(list[i], ["ADBE Vector Group", "ADBE Vector Shape - Group"]);
+        } else if (_mtIsParamPath(name)) {
+            hidden = _mtAncestorOff(list[i], ["ADBE Vector Group", "ADBE Vector Shape - Rect", "ADBE Vector Shape - Ellipse", "ADBE Vector Shape - Star"]);
         }
         if (!hidden) keep.push(list[i]);
     }
     return keep;
 }
 
-function _zkParamGroup(prop) {
-    var group = _zkParentMatch(prop, "ADBE Vector Shape - Rect");
+function _mtParamGroup(prop) {
+    var group = _mtParentMatch(prop, "ADBE Vector Shape - Rect");
     if (group) return group;
-    group = _zkParentMatch(prop, "ADBE Vector Shape - Ellipse");
+    group = _mtParentMatch(prop, "ADBE Vector Shape - Ellipse");
     if (group) return group;
-    return _zkParentMatch(prop, "ADBE Vector Shape - Star");
+    return _mtParentMatch(prop, "ADBE Vector Shape - Star");
 }
 
-function _zkActivatePathGroups(list) {
+function _mtActivatePathGroups(list) {
     var i, j, prop, name, group, outer, block;
     for (i = 0; i < list.length; i++) {
         prop = list[i];
@@ -824,8 +824,8 @@ function _zkActivatePathGroups(list) {
         if (name === "ADBE Vector Shape") {
             // The Path row selects every vertex as one box. The path operator
             // (Path 1) leaves each vertex as its own pin.
-            group = _zkParentMatch(prop, "ADBE Vector Shape - Group");
-            outer = _zkParentMatch(prop, "ADBE Vector Group");
+            group = _mtParentMatch(prop, "ADBE Vector Shape - Group");
+            outer = _mtParentMatch(prop, "ADBE Vector Group");
             try { prop.selected = false; } catch (eOff) {}
             if (outer && outer !== group) {
                 try { outer.selected = false; } catch (eOuter) {}
@@ -833,12 +833,12 @@ function _zkActivatePathGroups(list) {
             if (group) {
                 try { group.selected = true; } catch (eOn) {}
             }
-        } else if (_zkIsParamPath(name)) {
+        } else if (_mtIsParamPath(name)) {
             // Size, Position and Roundness stay open in the list. The shape
             // operator is what puts the handles on the figure, without the
             // parent group's transform box.
-            group = _zkParamGroup(prop);
-            outer = _zkParentMatch(prop, "ADBE Vector Group");
+            group = _mtParamGroup(prop);
+            outer = _mtParentMatch(prop, "ADBE Vector Group");
             try { prop.selected = false; } catch (eOff) {}
             if (outer && outer !== group) {
                 try { outer.selected = false; } catch (eOuter) {}
@@ -850,7 +850,7 @@ function _zkActivatePathGroups(list) {
     }
 }
 
-function _zkRevealId() {
+function _mtRevealId() {
     var id = 0;
     try { id = app.findMenuCommandId("Reveal Expression Errors"); } catch (eId) {}
     if (!id) {
@@ -860,7 +860,7 @@ function _zkRevealId() {
     return id;
 }
 
-function _zkShowMaskCorners(list) {
+function _mtShowMaskCorners(list) {
     // A selected Mask Path fills the corners. Deselect everything, then
     // select only Feather: the corners stay hollow and the rows stay closed.
     var pending = [];
@@ -870,7 +870,7 @@ function _zkShowMaskCorners(list) {
         name = "";
         try { name = prop.matchName; } catch (e) { continue; }
         if (name !== "ADBE Mask Shape") continue;
-        layer = _zkLayerOf(prop);
+        layer = _mtLayerOf(prop);
         atom = null;
         try { atom = prop.parentProperty; } catch (eParent) {}
         if (!layer || !atom) continue;
@@ -889,51 +889,51 @@ function _zkShowMaskCorners(list) {
     }
 }
 
-function _zkPathLabel(bag) {
+function _mtPathLabel(bag) {
     var masks = 0;
     var paths = 0;
     var i, name;
     for (i = 0; i < bag.length; i++) {
         try { name = bag[i].matchName; } catch (eName) { name = ""; }
         if (name === "ADBE Mask Shape") masks++;
-        else if (name === "ADBE Vector Shape" || _zkIsParamPath(name)) paths++;
+        else if (name === "ADBE Vector Shape" || _mtIsParamPath(name)) paths++;
     }
     if (masks && !paths) return masks === 1 ? "mask" : "masks";
     if (masks) return "paths and masks";
     return "path groups";
 }
 
-function _zkRevealOpen(list) {
+function _mtRevealOpen(list) {
     // No error: the command closes an open list and leaves a closed one closed.
     // Revealing after that always opens the properties just chosen, so another
     // click on the same mode stays open, and a switch opens the new mode.
-    try { app.executeCommand(_zkRevealId()); } catch (eOff) {}
-    _zkReveal(list);
+    try { app.executeCommand(_mtRevealId()); } catch (eOff) {}
+    _mtReveal(list);
 }
 
-function _zkSelect(kind, alt, shift) {
-    var layers = _zkLayers();
+function _mtSelect(kind, alt, shift) {
+    var layers = _mtLayers();
     var bag = [];
     var i, layer, n, label;
     for (i = 0; i < layers.length; i++) {
         layer = layers[i];
-        _zkClearProps(layer);
+        _mtClearProps(layer);
         if (kind === "path") {
-            _zkCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Shape", bag);
-            _zkCollect(layer.property("ADBE Mask Parade"), "ADBE Mask Shape", bag);
-            _zkCollectParamPaths(layer.property("ADBE Root Vectors Group"), bag);
+            _mtCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Shape", bag);
+            _mtCollect(layer.property("ADBE Mask Parade"), "ADBE Mask Shape", bag);
+            _mtCollectParamPaths(layer.property("ADBE Root Vectors Group"), bag);
         } else if (kind === "fill") {
-            _zkCollectFills(layer.property("ADBE Root Vectors Group"), bag);
+            _mtCollectFills(layer.property("ADBE Root Vectors Group"), bag);
         } else {
-            _zkShowDashes(layer.property("ADBE Root Vectors Group"));
-            _zkCollectStrokes(layer.property("ADBE Root Vectors Group"), bag);
-            _zkCollectDash(layer.property("ADBE Root Vectors Group"), bag);
+            _mtShowDashes(layer.property("ADBE Root Vectors Group"));
+            _mtCollectStrokes(layer.property("ADBE Root Vectors Group"), bag);
+            _mtCollectDash(layer.property("ADBE Root Vectors Group"), bag);
         }
     }
-    if (kind === "path") bag = _zkVisiblePaths(bag);
+    if (kind === "path") bag = _mtVisiblePaths(bag);
     if (!bag.length) throw new Error("Nothing to select");
-    if (kind === "path" && _zkBagHasCurve(bag)) {
-        var curves = _zkCurveProps(bag);
+    if (kind === "path" && _mtBagHasCurve(bag)) {
+        var curves = _mtCurveProps(bag);
         var shapes = [];
         var ci, cn;
         for (ci = 0; ci < curves.length; ci++) {
@@ -941,37 +941,37 @@ function _zkSelect(kind, alt, shift) {
             try { cn = curves[ci].matchName; } catch (eCn) { cn = ""; }
             if (cn === "ADBE Vector Shape") shapes.push(curves[ci]);
         }
-        _zkShowMaskCorners(bag);
+        _mtShowMaskCorners(bag);
         if (shapes.length) {
-            _zkSelectList(shapes);
-            _zkRevealOpen(shapes);
-            _zkSelectList(shapes);
+            _mtSelectList(shapes);
+            _mtRevealOpen(shapes);
+            _mtSelectList(shapes);
         }
-        _zkActivatePathGroups(bag);
-        label = _zkPathLabel(bag);
+        _mtActivatePathGroups(bag);
+        label = _mtPathLabel(bag);
     } else {
-        n = _zkSelectList(bag);
-        _zkRevealOpen(bag);
-        _zkSelectList(bag);
+        n = _mtSelectList(bag);
+        _mtRevealOpen(bag);
+        _mtSelectList(bag);
         if (kind === "path") {
-            _zkActivatePathGroups(bag);
-            label = _zkPathLabel(bag);
+            _mtActivatePathGroups(bag);
+            label = _mtPathLabel(bag);
         } else if (kind === "fill") {
-            _zkActivateFills(bag);
-            label = _zkFillLabel(bag);
-        } else label = _zkStrokeLabel(bag);
+            _mtActivateFills(bag);
+            label = _mtFillLabel(bag);
+        } else label = _mtStrokeLabel(bag);
     }
     return "Selected " + bag.length + " " + label;
 }
 
-function _zkFillGroupOn(prop) {
-    var group = _zkParentMatch(prop, "ADBE Vector Graphic - Fill");
-    if (!group) group = _zkParentMatch(prop, "ADBE Vector Graphic - G-Fill");
+function _mtFillGroupOn(prop) {
+    var group = _mtParentMatch(prop, "ADBE Vector Graphic - Fill");
+    if (!group) group = _mtParentMatch(prop, "ADBE Vector Graphic - G-Fill");
     if (!group) return true;
     try { return group.enabled !== false; } catch (e) { return true; }
 }
 
-function _zkCollectFills(group, list) {
+function _mtCollectFills(group, list) {
     var i, child, name;
     if (!group) return;
     try { if (!group.numProperties) return; } catch (e) { return; }
@@ -981,37 +981,37 @@ function _zkCollectFills(group, list) {
         if (name === "ADBE Vector Group") {
             try { if (child.enabled === false) continue; } catch (eDis) {}
         }
-        if (_zkShapeOff(child)) {
-            _zkCollectFills(child, list);
+        if (_mtShapeOff(child)) {
+            _mtCollectFills(child, list);
             continue;
         }
         if (name === "ADBE Vector Fill Color" || name === "ADBE Vector Stroke Color") {
             list.push(child);
         } else if (name === "ADBE Vector Fill Opacity") {
-            if (_zkFillGroupOn(child)) list.push(child);
+            if (_mtFillGroupOn(child)) list.push(child);
         } else if (name === "ADBE Vector Stroke Opacity") {
-            if (_zkStrokeGroupOn(child)) list.push(child);
+            if (_mtStrokeGroupOn(child)) list.push(child);
         } else if (name === "ADBE Vector Grad Start Pt" || name === "ADBE Vector Grad End Pt") {
-            if (_zkGradOn(child, "ADBE Vector Graphic - G-Fill")) list.push(child);
+            if (_mtGradOn(child, "ADBE Vector Graphic - G-Fill")) list.push(child);
         }
-        _zkCollectFills(child, list);
+        _mtCollectFills(child, list);
     }
 }
 
-function _zkStrokeGroupOn(prop) {
-    var group = _zkParentMatch(prop, "ADBE Vector Graphic - Stroke");
-    if (!group) group = _zkParentMatch(prop, "ADBE Vector Graphic - G-Stroke");
+function _mtStrokeGroupOn(prop) {
+    var group = _mtParentMatch(prop, "ADBE Vector Graphic - Stroke");
+    if (!group) group = _mtParentMatch(prop, "ADBE Vector Graphic - G-Stroke");
     if (!group) return true;
     try { return group.enabled !== false; } catch (e) { return true; }
 }
 
-function _zkGradOn(prop, match) {
-    var group = _zkParentMatch(prop, match);
+function _mtGradOn(prop, match) {
+    var group = _mtParentMatch(prop, match);
     if (!group) return false;
     try { return group.enabled !== false; } catch (e) { return false; }
 }
 
-function _zkCollectStrokes(group, list) {
+function _mtCollectStrokes(group, list) {
     var i, child, name;
     if (!group) return;
     try { if (!group.numProperties) return; } catch (e) { return; }
@@ -1021,30 +1021,30 @@ function _zkCollectStrokes(group, list) {
         if (name === "ADBE Vector Group") {
             try { if (child.enabled === false) continue; } catch (eDis) {}
         }
-        if (_zkShapeOff(child)) {
-            _zkCollectStrokes(child, list);
+        if (_mtShapeOff(child)) {
+            _mtCollectStrokes(child, list);
             continue;
         }
         if (name === "ADBE Vector Stroke Color" || name === "ADBE Vector Stroke Width") {
             list.push(child);
         } else if (name === "ADBE Vector Stroke Opacity") {
-            if (_zkStrokeGroupOn(child)) list.push(child);
+            if (_mtStrokeGroupOn(child)) list.push(child);
         }
-        _zkCollectStrokes(child, list);
+        _mtCollectStrokes(child, list);
     }
 }
 
-function _zkStrokeLabel(bag) {
+function _mtStrokeLabel(bag) {
     return "stroke color, width, opacity and dashes";
 }
 
-function _zkActivateFills(list) {
+function _mtActivateFills(list) {
     var grads = [];
     var i, name, group, outer, seen, j;
     for (i = 0; i < list.length; i++) {
         try { name = list[i].matchName; } catch (e) { name = ""; }
         if (name !== "ADBE Vector Grad Start Pt" && name !== "ADBE Vector Grad End Pt") continue;
-        group = _zkParentMatch(list[i], "ADBE Vector Graphic - G-Fill");
+        group = _mtParentMatch(list[i], "ADBE Vector Graphic - G-Fill");
         if (!group) continue;
         seen = false;
         for (j = 0; j < grads.length; j++) {
@@ -1057,7 +1057,7 @@ function _zkActivateFills(list) {
         try { list[i].selected = false; } catch (eOff) {}
     }
     for (i = 0; i < grads.length; i++) {
-        outer = _zkParentMatch(grads[i], "ADBE Vector Group");
+        outer = _mtParentMatch(grads[i], "ADBE Vector Group");
         if (outer) {
             try { outer.selected = false; } catch (eOuter) {}
         }
@@ -1065,7 +1065,7 @@ function _zkActivateFills(list) {
     }
 }
 
-function _zkFillLabel(bag) {
+function _mtFillLabel(bag) {
     var i, name, grad;
     grad = false;
     for (i = 0; i < bag.length; i++) {
@@ -1076,7 +1076,7 @@ function _zkFillLabel(bag) {
     return "fill and stroke color and opacity";
 }
 
-function _zkCurveProps(bag) {
+function _mtCurveProps(bag) {
     var list = [];
     var i, name;
     for (i = 0; i < bag.length; i++) {
@@ -1086,7 +1086,7 @@ function _zkCurveProps(bag) {
     return list;
 }
 
-function _zkBagHasCurve(bag) {
+function _mtBagHasCurve(bag) {
     var i, name;
     for (i = 0; i < bag.length; i++) {
         try { name = bag[i].matchName; } catch (e) { continue; }
@@ -1095,13 +1095,13 @@ function _zkBagHasCurve(bag) {
     return false;
 }
 
-function _zkStroke(layer) {
+function _mtStroke(layer) {
     var list = [];
-    _zkCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Graphic - Stroke", list);
+    _mtCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Graphic - Stroke", list);
     return list;
 }
 
-function _zkSetEnum(prop, next) {
+function _mtSetEnum(prop, next) {
     var k;
     if (!prop) return false;
     try {
@@ -1116,12 +1116,12 @@ function _zkSetEnum(prop, next) {
     }
 }
 
-function _zkToggleStroke() {
-    var layers = _zkLayers();
+function _mtToggleStroke() {
+    var layers = _mtLayers();
     var strokes = [];
     var found, i, j, cap, next, n, labels;
     for (i = 0; i < layers.length; i++) {
-        found = _zkStroke(layers[i]);
+        found = _mtStroke(layers[i]);
         for (j = 0; j < found.length; j++) strokes.push(found[j]);
     }
     if (!strokes.length) throw new Error("No shape strokes on the selection");
@@ -1133,15 +1133,15 @@ function _zkToggleStroke() {
     if (next < 1 || next > 3) next = 1;
     n = 0;
     for (i = 0; i < strokes.length; i++) {
-        if (_zkSetEnum(strokes[i].property("ADBE Vector Stroke Line Cap"), next)) n++;
-        _zkSetEnum(strokes[i].property("ADBE Vector Stroke Line Join"), next);
+        if (_mtSetEnum(strokes[i].property("ADBE Vector Stroke Line Cap"), next)) n++;
+        _mtSetEnum(strokes[i].property("ADBE Vector Stroke Line Join"), next);
     }
     if (!n) throw new Error("Could not change the stroke");
     labels = ["butt, miter", "round, round", "projecting, bevel"];
     return "Stroke: " + labels[next - 1];
 }
 
-function _zkLayerOf(prop) {
+function _mtLayerOf(prop) {
     var cur = prop;
     var parent;
     while (cur) {
@@ -1152,28 +1152,28 @@ function _zkLayerOf(prop) {
     return null;
 }
 
-function _zkPathFollow(prop) {
+function _mtPathFollow(prop) {
     var depth = 0;
     var layer = null;
-    var mask = _zkMatch(prop, "ADBE Mask Shape");
+    var mask = _mtMatch(prop, "ADBE Mask Shape");
     var chain = [];
     var groups = [];
     var prefix = "";
     var i, node, part, isGroup;
     try { depth = prop.propertyDepth; } catch (eD) { depth = 0; }
     try { if (depth > 0) layer = prop.propertyGroup(depth); } catch (eL) { layer = null; }
-    if (!layer) layer = _zkLayerOf(prop);
+    if (!layer) layer = _mtLayerOf(prop);
     for (i = depth - 1; i >= 1; i--) {
         try { node = prop.propertyGroup(i); } catch (eN) { node = null; }
         if (!node) continue;
-        isGroup = _zkMatch(node, "ADBE Vector Group");
-        if (!mask && (isGroup || _zkMatch(node, "ADBE Vector Shape - Group"))) {
-            part = ".content(" + _zkQuote(node.name) + ")";
+        isGroup = _mtMatch(node, "ADBE Vector Group");
+        if (!mask && (isGroup || _mtMatch(node, "ADBE Vector Shape - Group"))) {
+            part = ".content(" + _mtQuote(node.name) + ")";
             prefix += part;
             chain.push(part);
             if (isGroup) groups.push(prefix);
         }
-        if (mask && _zkMatch(node, "ADBE Mask Atom")) chain.push(".mask(" + _zkQuote(node.name) + ")");
+        if (mask && _mtMatch(node, "ADBE Mask Atom")) chain.push(".mask(" + _mtQuote(node.name) + ")");
     }
     return {
         layer: layer,
@@ -1183,7 +1183,7 @@ function _zkPathFollow(prop) {
     };
 }
 
-function _zkPropKey(prop) {
+function _mtPropKey(prop) {
     var parts = [];
     var cur = prop;
     var n = 0;
@@ -1195,12 +1195,12 @@ function _zkPropKey(prop) {
     return parts.join("/");
 }
 
-function _zkUniqueProps(list) {
+function _mtUniqueProps(list) {
     var out = [];
     var seen = {};
     var i, key;
     for (i = 0; i < list.length; i++) {
-        key = _zkPropKey(list[i]);
+        key = _mtPropKey(list[i]);
         if (seen[key]) continue;
         seen[key] = 1;
         out.push(list[i]);
@@ -1208,7 +1208,7 @@ function _zkUniqueProps(list) {
     return out;
 }
 
-function _zkPickPath(layers) {
+function _mtPickPath(layers) {
     var found = [];
     var owners = [];
     var seen = {};
@@ -1217,7 +1217,7 @@ function _zkPickPath(layers) {
     var looseOwners = [];
     var i, j, props, p, key;
     function keep(list, own, prop, layer) {
-        key = _zkPropKey(prop);
+        key = _mtPropKey(prop);
         if (seen[key]) return;
         seen[key] = 1;
         list.push(prop);
@@ -1228,15 +1228,15 @@ function _zkPickPath(layers) {
         if (!props) continue;
         for (j = 0; j < props.length; j++) {
             p = props[j];
-            if (_zkMatch(p, "ADBE Vector Shape") || _zkMatch(p, "ADBE Mask Shape")) keep(found, owners, p, layers[i]);
+            if (_mtMatch(p, "ADBE Vector Shape") || _mtMatch(p, "ADBE Mask Shape")) keep(found, owners, p, layers[i]);
         }
     }
     if (found.length === 1) return { prop: found[0], layer: owners[0] };
     if (found.length > 1) throw new Error("Select one path");
     for (i = 0; i < layers.length; i++) {
         paths = [];
-        _zkCollect(layers[i].property("ADBE Root Vectors Group"), "ADBE Vector Shape", paths);
-        _zkCollect(layers[i].property("ADBE Mask Parade"), "ADBE Mask Shape", paths);
+        _mtCollect(layers[i].property("ADBE Root Vectors Group"), "ADBE Vector Shape", paths);
+        _mtCollect(layers[i].property("ADBE Mask Parade"), "ADBE Mask Shape", paths);
         for (j = 0; j < paths.length; j++) keep(loose, looseOwners, paths[j], layers[i]);
     }
     if (loose.length === 1) return { prop: loose[0], layer: looseOwners[0] };
@@ -1244,7 +1244,7 @@ function _zkPickPath(layers) {
     throw new Error("Select one path");
 }
 
-function _zkFindLayer(comp, name) {
+function _mtFindLayer(comp, name) {
     var i;
     for (i = 1; i <= comp.numLayers; i++) {
         if (comp.layer(i).name === name) return comp.layer(i);
@@ -1252,10 +1252,10 @@ function _zkFindLayer(comp, name) {
     return null;
 }
 
-function _zkUniqueName(comp, base) {
+function _mtUniqueName(comp, base) {
     var name = base;
     var n = 2;
-    while (_zkFindLayer(comp, name)) {
+    while (_mtFindLayer(comp, name)) {
         name = base + " " + n;
         n++;
         if (n > 400) break;
@@ -1263,7 +1263,7 @@ function _zkUniqueName(comp, base) {
     return name;
 }
 
-function _zkXfFn() {
+function _mtXfFn() {
     return "function skApply(pt, ap, pos, sc, rot) {\n" +
         "var a, c, s;\n" +
         "pt = [pt[0] - ap[0], pt[1] - ap[1]];\n" +
@@ -1274,7 +1274,7 @@ function _zkXfFn() {
         "}\n";
 }
 
-function _zkPathSlider(nl, percent) {
+function _mtPathSlider(nl, percent) {
     var fx = _skFindMatch(nl, "Pseudo/ZKPathPct");
     if (fx) return fx;
     fx = _skApplyCompact(nl, "path-pct.ffx", "Pseudo/ZKPathPct", "Path");
@@ -1282,19 +1282,19 @@ function _zkPathSlider(nl, percent) {
     return fx;
 }
 
-function _zkLinkNull(nl, follow, pathLayer, percent) {
+function _mtLinkNull(nl, follow, pathLayer, percent) {
     var fx, body, tan, i, g, tail, sep, parented;
-    fx = _zkPathSlider(nl, percent);
+    fx = _mtPathSlider(nl, percent);
     parented = false;
     try {
         if (pathLayer.threeDLayer) nl.threeDLayer = true;
         if (!nl.parent) nl.parent = pathLayer;
         parented = !!(nl.parent && nl.parent.index === pathLayer.index);
     } catch (ePar) {}
-    body = _zkXfFn() +
+    body = _mtXfFn() +
         "var pct = " + _skFxOrExpr("", "Path", "Path %") + " / 100;\n" +
         "pct = Math.max(0, Math.min(1, pct));\n" +
-        "var lyr = " + (parented ? "thisLayer.parent" : ("thisComp.layer(" + _zkQuote(pathLayer.name) + ")")) + ";\n" +
+        "var lyr = " + (parented ? "thisLayer.parent" : ("thisComp.layer(" + _mtQuote(pathLayer.name) + ")")) + ";\n" +
         "var pt = lyr" + follow.suffix + ".pointOnPath(pct);\n";
     tan = "var tan = lyr" + follow.suffix + ".tangentOnPath(pct);\n";
     for (i = follow.groups.length - 1; i >= 0; i--) {
@@ -1313,17 +1313,17 @@ function _zkLinkNull(nl, follow, pathLayer, percent) {
         nl.position.expression = body + tail + ";";
     }
     try {
-        nl.rotation.expression = _zkXfFn() +
+        nl.rotation.expression = _mtXfFn() +
             "var pct = " + _skFxOrExpr("", "Path", "Path %") + " / 100;\n" +
             "pct = Math.max(0, Math.min(1, pct));\n" +
-            "var lyr = " + (parented ? "thisLayer.parent" : ("thisComp.layer(" + _zkQuote(pathLayer.name) + ")")) + ";\n" +
+            "var lyr = " + (parented ? "thisLayer.parent" : ("thisComp.layer(" + _mtQuote(pathLayer.name) + ")")) + ";\n" +
             tan +
             (parented ? "" : "tan = lyr.toCompVec(tan);\n") +
             "radiansToDegrees(Math.atan2(tan[1], tan[0]));";
     } catch (eR) {}
 }
 
-function _zkAskCount(label, fallback) {
+function _mtAskCount(label, fallback) {
     var raw, n;
     raw = prompt(label, fallback);
     if (raw === null) return 0;
@@ -1335,12 +1335,12 @@ function _zkAskCount(label, fallback) {
     return n;
 }
 
-function _zkSlider(alt) {
-    var layers = _zkLayers();
-    var picked = _zkPickPath(layers);
+function _mtSlider(alt) {
+    var layers = _mtLayers();
+    var picked = _mtPickPath(layers);
     var pathProp, pathLayer, follow, nulls, i, nl, count, percent, comp;
     pathProp = picked.prop;
-    follow = _zkPathFollow(pathProp);
+    follow = _mtPathFollow(pathProp);
     pathLayer = picked.layer || follow.layer;
     if (!pathLayer) throw new Error("Could not read that path (no layer)");
     if (follow.depth < 1) throw new Error("Could not read that path (depth " + follow.depth + ")");
@@ -1356,12 +1356,12 @@ function _zkSlider(alt) {
     if (!nulls.length) {
         count = 1;
         if (alt) {
-            count = _zkAskCount("How many nulls?", "5");
+            count = _mtAskCount("How many nulls?", "5");
             if (!count) return "Cancelled";
         }
         for (i = 0; i < count; i++) {
             nl = comp.layers.addNull();
-            nl.name = _zkUniqueName(comp, count === 1 ? "On Path" : "On Path");
+            nl.name = _mtUniqueName(comp, count === 1 ? "On Path" : "On Path");
             nl.label = 14;
             nl.anchorPoint.setValue([0, 0]);
             try { nl.moveBefore(pathLayer); } catch (eM) {}
@@ -1370,7 +1370,7 @@ function _zkSlider(alt) {
     }
     for (i = 0; i < nulls.length; i++) {
         percent = nulls.length === 1 ? 0 : (i * 100 / (nulls.length - 1));
-        _zkLinkNull(nulls[i], follow, pathLayer, percent);
+        _mtLinkNull(nulls[i], follow, pathLayer, percent);
         try { nulls[i].selected = false; } catch (eS) {}
     }
     for (i = 0; i < nulls.length; i++) {
@@ -1379,42 +1379,43 @@ function _zkSlider(alt) {
     return nulls.length === 1 ? "Null on the path. Slider Path % is 0–100" : (nulls.length + " nulls on the path");
 }
 
-var _ZK_PATHPRO_TAG = "/* PathPro */";
-var _ZK_PATHPRO_MATCH = "Pseudo/ZKPathProC";
-var _ZK_PATHPRO_FILE = "path-pro.ffx";
-var _ZK_PATHPRO_OLD_MATCH = "Pseudo/ZKPathPro";
-var _ZK_PATHPRO_OLD_MATCH_K = "Pseudo/ZKPathProK";
-var _ZK_PATHPRO_MENU = "Path";
-var _ZK_PATHPRO_PCT = "PathPro %";
-var _ZK_PATHPRO_ORIENT = "PathPro Orient";
-var _ZK_PATHPRO_REV = "PathPro Reverse";
-var _ZK_PATHPRO_CYCLE = "PathPro Cycle";
-var _ZK_PATHPRO_OFF = "PathPro Offset";
-var _ZK_PATHPRO_KEYS_F = 40;
+var _MT_PATHPRO_TAG = "/* Path+ */";
+var _MT_PATHPRO_OLD_TAG = "/* PathPro */";
+var _MT_PATHPRO_FX = "Path+";
+var _MT_PATHPRO_OLD_FX = "PathPro";
+var _MT_PATHPRO_MATCH = "Pseudo/ZKPathProC";
+var _MT_PATHPRO_FILE = "path-pro.ffx";
+var _MT_PATHPRO_OLD_MATCH = "Pseudo/ZKPathPro";
+var _MT_PATHPRO_OLD_MATCH_K = "Pseudo/ZKPathProK";
+var _MT_PATHPRO_MENU = "Path";
+var _MT_PATHPRO_PCT = "PathPro %";
+var _MT_PATHPRO_ORIENT = "PathPro Orient";
+var _MT_PATHPRO_REV = "PathPro Reverse";
+var _MT_PATHPRO_CYCLE = "PathPro Cycle";
+var _MT_PATHPRO_OFF = "PathPro Offset";
+var _MT_PATHPRO_KEYS_F = 40;
 
-function _zkPathProIsMatch(match) {
-    return match === _ZK_PATHPRO_MATCH || match === _ZK_PATHPRO_OLD_MATCH || match === _ZK_PATHPRO_OLD_MATCH_K;
+function _mtPathProIsMatch(match) {
+    return match === _MT_PATHPRO_MATCH || match === _MT_PATHPRO_OLD_MATCH || match === _MT_PATHPRO_OLD_MATCH_K;
 }
 
-function _zkPathProOurs(expr) {
-    return String(expr || "").indexOf(_ZK_PATHPRO_TAG) >= 0;
+function _mtPathProOurs(expr) {
+    var s = String(expr || "");
+    return s.indexOf(_MT_PATHPRO_TAG) >= 0 || s.indexOf(_MT_PATHPRO_OLD_TAG) >= 0;
 }
 
-function _zkPathProCtrl(field, oldName, oldProp) {
+function _mtPathProCtrl(field, oldName, oldProp) {
     oldName = oldName || field;
     oldProp = oldProp || "Slider";
-    if (typeof _skFxOrExpr === "function") {
-        return _skFxOrExpr("", "PathPro", field, oldName, oldProp);
-    }
-    return "(function(){try{return effect(\"PathPro\")(\"" + field + "\")}catch(e){return effect(\"" + oldName + "\")(\"" + oldProp + "\")}})()";
+    return "(function(){try{return effect(\"" + _MT_PATHPRO_FX + "\")(\"" + field + "\")}catch(e1){try{return effect(\"" + _MT_PATHPRO_OLD_FX + "\")(\"" + field + "\")}catch(e2){return effect(\"" + oldName + "\")(\"" + oldProp + "\")}}})()";
 }
 
-function _zkPathProLyr(same, name) {
+function _mtPathProLyr(same, name) {
     if (same) return "thisLayer";
-    return "(function(){try{return thisComp.layer(" + _zkQuote(name) + ")}catch(e){return null}})()";
+    return "(function(){try{return thisComp.layer(" + _mtQuote(name) + ")}catch(e){return null}})()";
 }
 
-function _zkPathProNeedXf(entries) {
+function _mtPathProNeedXf(entries) {
     var i;
     for (i = 0; i < entries.length; i++) {
         if (entries[i].follow && entries[i].follow.groups && entries[i].follow.groups.length) return true;
@@ -1422,7 +1423,7 @@ function _zkPathProNeedXf(entries) {
     return false;
 }
 
-function _zkPathProPtLines(follow) {
+function _mtPathProPtLines(follow) {
     var body, i, g;
     body = "try {\n";
     body += "if (lyr) {\n";
@@ -1436,7 +1437,7 @@ function _zkPathProPtLines(follow) {
     return body;
 }
 
-function _zkPathProTanLines(follow) {
+function _mtPathProTanLines(follow) {
     var body, i, g;
     body = "try {\n";
     body += "if (lyr) {\n";
@@ -1450,52 +1451,52 @@ function _zkPathProTanLines(follow) {
     return body;
 }
 
-function _zkPathProSwitch(entries, write) {
+function _mtPathProSwitch(entries, write) {
     var i, body;
     if (!entries.length) return "";
     if (entries.length === 1) {
-        return "lyr = " + _zkPathProLyr(entries[0].same, entries[0].name) + ";\n" + write(entries[0]);
+        return "lyr = " + _mtPathProLyr(entries[0].same, entries[0].name) + ";\n" + write(entries[0]);
     }
     body = "";
     for (i = 0; i < entries.length; i++) {
         body += (i ? "else if" : "if") + " (idx == " + (i + 1) + ") {\n";
-        body += "lyr = " + _zkPathProLyr(entries[i].same, entries[i].name) + ";\n";
+        body += "lyr = " + _mtPathProLyr(entries[i].same, entries[i].name) + ";\n";
         body += write(entries[i]);
         body += "}\n";
     }
     body += "else {\n";
-    body += "lyr = " + _zkPathProLyr(entries[0].same, entries[0].name) + ";\n";
+    body += "lyr = " + _mtPathProLyr(entries[0].same, entries[0].name) + ";\n";
     body += write(entries[0]);
     body += "}\n";
     return body;
 }
 
-function _zkPathProMenuExpr() {
-    return "(function(){try{return effect(\"Path\")(\"Menu\")}catch(e){return effect(\"PathPro\")(\"Path\")}})()";
+function _mtPathProMenuExpr() {
+    return "(function(){try{return effect(\"Path\")(\"Menu\")}catch(e){try{return effect(\"Path+\")(\"Path\")}catch(e2){return effect(\"PathPro\")(\"Path\")}}})()";
 }
 
-function _zkPathProPctExpr() {
+function _mtPathProPctExpr() {
     return [
-        "var idx = Math.round(" + _zkPathProMenuExpr() + ");",
+        "var idx = Math.round(" + _mtPathProMenuExpr() + ");",
         "if (idx < 1) idx = 1;",
-        "var s = " + _zkPathProCtrl("Path %", _ZK_PATHPRO_PCT, "Slider") + ";",
+        "var s = " + _mtPathProCtrl("Path %", _MT_PATHPRO_PCT, "Slider") + ";",
         "var t = s;",
-        "var cyc = " + _zkPathProCtrl("Cycle", _ZK_PATHPRO_CYCLE, "Checkbox") + ";",
+        "var cyc = " + _mtPathProCtrl("Cycle", _MT_PATHPRO_CYCLE, "Checkbox") + ";",
         "if (cyc == 1) { try { t = s.loopOut(\"cycle\"); } catch (eCyc) {} }",
-        "t = t + " + _zkPathProCtrl("Offset", _ZK_PATHPRO_OFF, "Slider") + ";",
+        "t = t + " + _mtPathProCtrl("Offset", _MT_PATHPRO_OFF, "Slider") + ";",
         "if (cyc == 1 && (t > 100 || t < 0)) t = t - 100 * Math.floor(t / 100);",
-        "if (" + _zkPathProCtrl("Reverse", _ZK_PATHPRO_REV, "Checkbox") + " == 1) t = 100 - t;",
+        "if (" + _mtPathProCtrl("Reverse", _MT_PATHPRO_REV, "Checkbox") + " == 1) t = 100 - t;",
         "var pct = t / 100;"
     ].join("\n");
 }
 
-function _zkPathProPosExpr(entries) {
+function _mtPathProPosExpr(entries) {
     var body;
-    if (!entries || !entries.length) return _ZK_PATHPRO_TAG + "\nvalue";
-    body = _ZK_PATHPRO_TAG + "\n" + (_zkPathProNeedXf(entries) ? _zkXfFn() : "") +
-        _zkPathProPctExpr() + "\n" +
+    if (!entries || !entries.length) return _MT_PATHPRO_TAG + "\nvalue";
+    body = _MT_PATHPRO_TAG + "\n" + (_mtPathProNeedXf(entries) ? _mtXfFn() : "") +
+        _mtPathProPctExpr() + "\n" +
         "var lyr, pt;\n" +
-        _zkPathProSwitch(entries, function (entry) { return _zkPathProPtLines(entry.follow); }) +
+        _mtPathProSwitch(entries, function (entry) { return _mtPathProPtLines(entry.follow); }) +
         "if (!lyr) {\n" +
         "value;\n" +
         "} else {\n" +
@@ -1506,17 +1507,17 @@ function _zkPathProPosExpr(entries) {
     return body;
 }
 
-function _zkPathProRotExpr(entries) {
-    if (!entries || !entries.length) return _ZK_PATHPRO_TAG + "\nvalue";
-    return _ZK_PATHPRO_TAG + "\n" +
+function _mtPathProRotExpr(entries) {
+    if (!entries || !entries.length) return _MT_PATHPRO_TAG + "\nvalue";
+    return _MT_PATHPRO_TAG + "\n" +
         "function lookAtMe(fromPt, toPt) {\n" +
         "var lkAt = lookAt(fromPt, toPt);\n" +
         "if (toPt[1] > fromPt[1]) return 180 - lkAt[1];\n" +
         "return lkAt[1];\n" +
         "}\n" +
-        "var orientOn = " + _zkPathProCtrl("Orient", _ZK_PATHPRO_ORIENT, "Checkbox") + ";\n" +
-        "var s = " + _zkPathProCtrl("Path %", _ZK_PATHPRO_PCT, "Slider") + ";\n" +
-        "var cyc = " + _zkPathProCtrl("Cycle", _ZK_PATHPRO_CYCLE, "Checkbox") + ";\n" +
+        "var orientOn = " + _mtPathProCtrl("Orient", _MT_PATHPRO_ORIENT, "Checkbox") + ";\n" +
+        "var s = " + _mtPathProCtrl("Path %", _MT_PATHPRO_PCT, "Slider") + ";\n" +
+        "var cyc = " + _mtPathProCtrl("Cycle", _MT_PATHPRO_CYCLE, "Checkbox") + ";\n" +
         "var n = s.numKeys;\n" +
         "var r = 0;\n" +
         "var vel, t0, t1, dt;\n" +
@@ -1543,20 +1544,20 @@ function _zkPathProRotExpr(entries) {
         "}";
 }
 
-function _zkPathProIsMenuName(name) {
+function _mtPathProIsMenuName(name) {
     name = String(name || "");
-    if (name === _ZK_PATHPRO_MENU) return true;
-    if (name.indexOf(_ZK_PATHPRO_MENU + " ") === 0) return true;
+    if (name === _MT_PATHPRO_MENU) return true;
+    if (name.indexOf(_MT_PATHPRO_MENU + " ") === 0) return true;
     if (name === "Dropdown Menu Control") return true;
     return false;
 }
 
-function _zkPathProIsMenuFx(fx) {
+function _mtPathProIsMenuFx(fx) {
     if (!fx) return false;
-    try { return _zkPathProIsMenuName(fx.name); } catch (eN) { return false; }
+    try { return _mtPathProIsMenuName(fx.name); } catch (eN) { return false; }
 }
 
-function _zkPathProFindMenu(layer) {
+function _mtPathProFindMenu(layer) {
     var parade = null;
     var i, fx, found, n;
     found = null;
@@ -1568,16 +1569,16 @@ function _zkPathProFindMenu(layer) {
     try { n = parade.numProperties; } catch (eN) { n = 0; }
     for (i = 1; i <= n; i++) {
         try { fx = parade.property(i); } catch (eFx) { fx = null; }
-        if (!_zkPathProIsMenuFx(fx)) continue;
+        if (!_mtPathProIsMenuFx(fx)) continue;
         try {
-            if (String(fx.name || "") === _ZK_PATHPRO_MENU) return fx;
+            if (String(fx.name || "") === _MT_PATHPRO_MENU) return fx;
         } catch (eNm) {}
         if (!found) found = fx;
     }
     return found;
 }
 
-function _zkPathProMenuItem(text) {
+function _mtPathProMenuItem(text) {
     var s = String(text || "Path");
     s = s.replace(/\|/g, "/").replace(/[\r\n\t]/g, " ").replace(/ +/g, " ");
     s = s.replace(/^[\s.]+|[\s.]+$/g, "");
@@ -1586,25 +1587,25 @@ function _zkPathProMenuItem(text) {
     return s;
 }
 
-function _zkPathProEnsureMenu(layer, labels, index) {
-    var fx = _zkPathProFindMenu(layer);
+function _mtPathProEnsureMenu(layer, labels, index) {
+    var fx = _mtPathProFindMenu(layer);
     var pro = null;
     var items = labels && labels.length ? labels : ["Path"];
     var i;
-    for (i = 0; i < items.length; i++) items[i] = _zkPathProMenuItem(items[i]);
+    for (i = 0; i < items.length; i++) items[i] = _mtPathProMenuItem(items[i]);
     if (fx) {
         try { fx.remove(); } catch (eRm) {}
         fx = null;
     }
-    fx = _zkDropdown(layer, _ZK_PATHPRO_MENU, items, index);
+    fx = _mtDropdown(layer, _MT_PATHPRO_MENU, items, index);
     try {
-        pro = _zkFindMatch(layer, _ZK_PATHPRO_MATCH);
+        pro = _mtFindMatch(layer, _MT_PATHPRO_MATCH);
         if (pro) fx.moveTo(pro.propertyIndex);
     } catch (eMove) {}
     return fx;
 }
 
-function _zkPathProCanKey(p) {
+function _mtPathProCanKey(p) {
     var vt;
     if (!p) return false;
     try {
@@ -1618,26 +1619,26 @@ function _zkPathProCanKey(p) {
     return true;
 }
 
-function _zkPathProPctProp(fx) {
+function _mtPathProPctProp(fx) {
     var p = null;
     var i, child, name, match;
     if (!fx) return null;
     if (typeof _skCompactSlot === "function") {
-        try { p = _skCompactSlot(fx, _ZK_PATHPRO_MATCH, "0001"); } catch (eS) { p = null; }
+        try { p = _skCompactSlot(fx, _MT_PATHPRO_MATCH, "0001"); } catch (eS) { p = null; }
     }
-    if (_zkPathProCanKey(p)) return p;
+    if (_mtPathProCanKey(p)) return p;
     try { p = fx.property("Path %"); } catch (eN) { p = null; }
-    if (_zkPathProCanKey(p)) return p;
+    if (_mtPathProCanKey(p)) return p;
     try {
         for (i = 1; i <= fx.numProperties; i++) {
             child = fx.property(i);
             try { name = String(child.name || ""); } catch (eNm) { name = ""; }
             try { match = String(child.matchName || ""); } catch (eM) { match = ""; }
-            if (_zkPathProCanKey(child) && (name === "Path %" || match === _ZK_PATHPRO_MATCH + "-0001" || i === 1)) return child;
+            if (_mtPathProCanKey(child) && (name === "Path %" || match === _MT_PATHPRO_MATCH + "-0001" || i === 1)) return child;
             try {
                 if (child.numProperties) {
                     p = child.property(1);
-                    if (_zkPathProCanKey(p) && (name === "Path %" || i === 1)) return p;
+                    if (_mtPathProCanKey(p) && (name === "Path %" || i === 1)) return p;
                 }
             } catch (eCh) {}
         }
@@ -1645,11 +1646,11 @@ function _zkPathProPctProp(fx) {
     return null;
 }
 
-function _zkPathProKeys(layer, fx) {
+function _mtPathProKeys(layer, fx) {
     var p = null;
     var t0, t1, ease, dur, comp, n, k1, k2;
-    if (!fx && layer) fx = _zkFindMatch(layer, _ZK_PATHPRO_MATCH);
-    p = _zkPathProPctProp(fx);
+    if (!fx && layer) fx = _mtFindMatch(layer, _MT_PATHPRO_MATCH);
+    p = _mtPathProPctProp(fx);
     if (!p) return;
     try { n = p.numKeys; } catch (eK) { n = 0; }
     if (n >= 2) return;
@@ -1660,7 +1661,7 @@ function _zkPathProKeys(layer, fx) {
     try { dur = comp ? comp.frameDuration : 0; } catch (eD) { dur = 0; }
     if (!(dur > 0)) dur = 1 / 24;
     try { t0 = layer.inPoint; } catch (eT) { t0 = 0; }
-    t1 = t0 + (_ZK_PATHPRO_KEYS_F * dur);
+    t1 = t0 + (_MT_PATHPRO_KEYS_F * dur);
     try { p.setValueAtTime(t0, 0); } catch (e0) {}
     try { p.setValueAtTime(t1, 100); } catch (e1) {}
     try { n = p.numKeys; } catch (eN2) { n = 0; }
@@ -1681,14 +1682,14 @@ function _zkPathProKeys(layer, fx) {
     } catch (eE) {}
 }
 
-function _zkPathProLabel(layer, prop) {
+function _mtPathProLabel(layer, prop) {
     var parent = null;
     var name, idx, pathName;
     idx = 0;
     try { idx = Math.round(layer.index); } catch (eI) { idx = 0; }
     try { name = String(layer.name || "Layer"); } catch (e) { name = "Layer"; }
     try { parent = prop.propertyGroup(1); } catch (e2) { parent = null; }
-    if (_zkMatch(prop, "ADBE Mask Shape")) {
+    if (_mtMatch(prop, "ADBE Mask Shape")) {
         pathName = parent ? String(parent.name || "Mask") : "Mask";
     } else {
         pathName = parent ? String(parent.name || "Path") : "Path";
@@ -1697,7 +1698,7 @@ function _zkPathProLabel(layer, prop) {
     return name + " / " + pathName;
 }
 
-function _zkPathProScan(comp) {
+function _mtPathProScan(comp) {
     var out = [];
     var seen = {};
     var i, layer, bag, j, prop, follow, label, n;
@@ -1705,14 +1706,14 @@ function _zkPathProScan(comp) {
     for (i = 1; i <= comp.numLayers; i++) {
         layer = comp.layer(i);
         bag = [];
-        try { _zkCollect(layer.property("ADBE Mask Parade"), "ADBE Mask Shape", bag); } catch (eM) {}
-        try { _zkCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Shape", bag); } catch (eS) {}
-        bag = _zkUniqueProps(bag);
+        try { _mtCollect(layer.property("ADBE Mask Parade"), "ADBE Mask Shape", bag); } catch (eM) {}
+        try { _mtCollect(layer.property("ADBE Root Vectors Group"), "ADBE Vector Shape", bag); } catch (eS) {}
+        bag = _mtUniqueProps(bag);
         for (j = 0; j < bag.length; j++) {
             prop = bag[j];
-            follow = _zkPathFollow(prop);
+            follow = _mtPathFollow(prop);
             if (!follow || follow.depth < 1) continue;
-            label = _zkPathProLabel(layer, prop);
+            label = _mtPathProLabel(layer, prop);
             if (seen[label]) {
                 n = seen[label] + 1;
                 seen[label] = n;
@@ -1723,14 +1724,14 @@ function _zkPathProScan(comp) {
                 prop: prop,
                 follow: follow,
                 label: label,
-                key: _zkPropKey(prop)
+                key: _mtPropKey(prop)
             });
         }
     }
     return out;
 }
 
-function _zkPathProSelected(layers) {
+function _mtPathProSelected(layers) {
     var found = [];
     var owners = [];
     var seen = {};
@@ -1740,8 +1741,8 @@ function _zkPathProSelected(layers) {
         if (!props) continue;
         for (j = 0; j < props.length; j++) {
             p = props[j];
-            if (!_zkMatch(p, "ADBE Vector Shape") && !_zkMatch(p, "ADBE Mask Shape")) continue;
-            key = _zkPropKey(p);
+            if (!_mtMatch(p, "ADBE Vector Shape") && !_mtMatch(p, "ADBE Mask Shape")) continue;
+            key = _mtPropKey(p);
             if (seen[key]) continue;
             seen[key] = 1;
             found.push(p);
@@ -1752,16 +1753,16 @@ function _zkPathProSelected(layers) {
     return null;
 }
 
-function _zkPathProIndex(scan, picked, layer) {
+function _mtPathProIndex(scan, picked, layer) {
     var i, key, cur, fx, menu;
     if (picked && picked.prop) {
-        key = _zkPropKey(picked.prop);
+        key = _mtPropKey(picked.prop);
         for (i = 0; i < scan.length; i++) {
             if (scan[i].key === key) return i + 1;
         }
     }
     if (layer) {
-        fx = _zkPathProFindMenu(layer);
+        fx = _mtPathProFindMenu(layer);
         cur = 0;
         try { menu = fx ? fx.property(1) : null; } catch (eM) { menu = null; }
         try { if (menu) cur = Math.round(menu.value); } catch (e) { cur = 0; }
@@ -1770,7 +1771,7 @@ function _zkPathProIndex(scan, picked, layer) {
     return 1;
 }
 
-function _zkPathProEntries(scan, follower) {
+function _mtPathProEntries(scan, follower) {
     var out = [];
     var i, item, same, name;
     for (i = 0; i < scan.length; i++) {
@@ -1784,54 +1785,54 @@ function _zkPathProEntries(scan, follower) {
     return out;
 }
 
-function _zkPathProEnsureFx(layer, labels, index) {
+function _mtPathProEnsureFx(layer, labels, index) {
     var fx, old;
-    old = _zkFindMatch(layer, _ZK_PATHPRO_OLD_MATCH);
+    old = _mtFindMatch(layer, _MT_PATHPRO_OLD_MATCH);
     if (old) {
         try { old.remove(); } catch (eOld) {}
     }
-    old = _zkFindMatch(layer, _ZK_PATHPRO_OLD_MATCH_K);
+    old = _mtFindMatch(layer, _MT_PATHPRO_OLD_MATCH_K);
     if (old) {
         try { old.remove(); } catch (eOldK) {}
     }
-    fx = _zkFindMatch(layer, _ZK_PATHPRO_MATCH);
+    fx = _mtFindMatch(layer, _MT_PATHPRO_MATCH);
     if (!fx) {
         if (typeof _skApplyCompact === "function") {
-            fx = _skApplyCompact(layer, _ZK_PATHPRO_FILE, _ZK_PATHPRO_MATCH, "PathPro");
+            fx = _skApplyCompact(layer, _MT_PATHPRO_FILE, _MT_PATHPRO_MATCH, _MT_PATHPRO_FX);
         } else {
-            throw new Error("Could not add PathPro");
+            throw new Error("Could not add Path+");
         }
-        try { _skSetCompact(fx, _ZK_PATHPRO_MATCH, "0002", 1); } catch (eOr) {}
+        try { _skSetCompact(fx, _MT_PATHPRO_MATCH, "0002", 1); } catch (eOr) {}
     }
-    try { fx.name = "PathPro"; } catch (eN) {}
-    _zkPathProEnsureMenu(layer, labels, index);
-    try { fx = _zkFindMatch(layer, _ZK_PATHPRO_MATCH) || fx; } catch (eFx) {}
-    _zkPathProKeys(layer, fx);
+    try { fx.name = _MT_PATHPRO_FX; } catch (eN) {}
+    _mtPathProEnsureMenu(layer, labels, index);
+    try { fx = _mtFindMatch(layer, _MT_PATHPRO_MATCH) || fx; } catch (eFx) {}
+    _mtPathProKeys(layer, fx);
     return fx;
 }
 
-function _zkPathProPosProp(layer) {
+function _mtPathProPosProp(layer) {
     var group = null;
     try { group = layer.property("ADBE Transform Group"); } catch (e) { group = null; }
     if (!group) return null;
     try { return group.property("ADBE Position"); } catch (ePos) { return null; }
 }
 
-function _zkPathProRotProp(layer) {
+function _mtPathProRotProp(layer) {
     var group = null;
     try { group = layer.property("ADBE Transform Group"); } catch (e) { group = null; }
     if (!group) return null;
     try { return group.property("ADBE Rotate Z"); } catch (eRot) { return null; }
 }
 
-function _zkPathProWritePos(prop, expr) {
+function _mtPathProWritePos(prop, expr) {
     var sep = false;
     var x, y;
     if (!prop) return;
     try { sep = !!prop.dimensionsSeparated; } catch (eSep) { sep = false; }
     if (sep) {
-        x = _zkSep(prop, 0);
-        y = _zkSep(prop, 1);
+        x = _mtSep(prop, 0);
+        y = _mtSep(prop, 1);
         if (x) {
             x.expression = expr + "[0];";
             try { x.expressionEnabled = true; } catch (eX) {}
@@ -1846,31 +1847,31 @@ function _zkPathProWritePos(prop, expr) {
     try { prop.expressionEnabled = true; } catch (eOn) {}
 }
 
-function _zkPathProClearProp(prop) {
+function _mtPathProClearProp(prop) {
     var sep = false;
     var x, y, expr;
     if (!prop) return false;
     try { sep = !!prop.dimensionsSeparated; } catch (eSep) { sep = false; }
     if (sep) {
-        x = _zkSep(prop, 0);
-        y = _zkSep(prop, 1);
+        x = _mtSep(prop, 0);
+        y = _mtSep(prop, 1);
         expr = "";
         try { if (x) expr = String(x.expression || ""); } catch (eX) {}
-        if (!_zkPathProOurs(expr)) {
+        if (!_mtPathProOurs(expr)) {
             try { if (y) expr = String(y.expression || ""); } catch (eY) {}
         }
-        if (!_zkPathProOurs(expr)) return false;
+        if (!_mtPathProOurs(expr)) return false;
         try { if (x) { x.expression = ""; x.expressionEnabled = false; } } catch (eXc) {}
         try { if (y) { y.expression = ""; y.expressionEnabled = false; } } catch (eYc) {}
         return true;
     }
     try { expr = String(prop.expression || ""); } catch (eE) { expr = ""; }
-    if (!_zkPathProOurs(expr)) return false;
+    if (!_mtPathProOurs(expr)) return false;
     try { prop.expression = ""; prop.expressionEnabled = false; } catch (eC) {}
     return true;
 }
 
-function _zkPathProDropNamed(layer, name) {
+function _mtPathProDropNamed(layer, name) {
     var fx, n;
     n = 0;
     while (n < 20) {
@@ -1882,16 +1883,17 @@ function _zkPathProDropNamed(layer, name) {
     }
 }
 
-function _zkPathProDropFx(layer) {
+function _mtPathProDropFx(layer) {
     var names = {};
     var parade = null;
     var i, fx, name, match, n;
-    names[_ZK_PATHPRO_PCT] = 1;
-    names[_ZK_PATHPRO_ORIENT] = 1;
-    names[_ZK_PATHPRO_REV] = 1;
-    names[_ZK_PATHPRO_CYCLE] = 1;
-    names[_ZK_PATHPRO_OFF] = 1;
-    names.PathPro = 1;
+    names[_MT_PATHPRO_PCT] = 1;
+    names[_MT_PATHPRO_ORIENT] = 1;
+    names[_MT_PATHPRO_REV] = 1;
+    names[_MT_PATHPRO_CYCLE] = 1;
+    names[_MT_PATHPRO_OFF] = 1;
+    names[_MT_PATHPRO_FX] = 1;
+    names[_MT_PATHPRO_OLD_FX] = 1;
     try { parade = layer.Effects; } catch (eFxg) { parade = null; }
     if (!parade) {
         try { parade = layer.property("ADBE Effect Parade"); } catch (e) { parade = null; }
@@ -1902,81 +1904,82 @@ function _zkPathProDropFx(layer) {
             try { fx = parade.property(i); } catch (eFx) { fx = null; }
             try { name = fx ? String(fx.name || "") : ""; } catch (eNm) { name = ""; }
             try { match = fx ? String(fx.matchName || "") : ""; } catch (eM) { match = ""; }
-            if (!_zkPathProIsMatch(match) && !_zkPathProIsMenuFx(fx) && !names[name]) continue;
+            if (!_mtPathProIsMatch(match) && !_mtPathProIsMenuFx(fx) && !names[name]) continue;
             try { fx.remove(); } catch (eRm) {}
         }
     }
-    _zkPathProDropNamed(layer, _ZK_PATHPRO_MENU);
-    _zkPathProDropNamed(layer, "Dropdown Menu Control");
-    _zkPathProDropNamed(layer, "PathPro");
-    for (i = 2; i <= 12; i++) _zkPathProDropNamed(layer, _ZK_PATHPRO_MENU + " " + i);
+    _mtPathProDropNamed(layer, _MT_PATHPRO_MENU);
+    _mtPathProDropNamed(layer, "Dropdown Menu Control");
+    _mtPathProDropNamed(layer, _MT_PATHPRO_FX);
+    _mtPathProDropNamed(layer, _MT_PATHPRO_OLD_FX);
+    for (i = 2; i <= 12; i++) _mtPathProDropNamed(layer, _MT_PATHPRO_MENU + " " + i);
 }
 
-function _zkPathProHasFx(layer) {
+function _mtPathProHasFx(layer) {
     var fx;
-    if (_zkFindMatch(layer, _ZK_PATHPRO_MATCH) || _zkFindMatch(layer, _ZK_PATHPRO_OLD_MATCH) || _zkFindMatch(layer, _ZK_PATHPRO_OLD_MATCH_K)) return true;
-    if (_zkPathProFindMenu(layer)) return true;
-    if (_zkFindEffect(layer, "PathPro")) return true;
-    if (_zkFindEffect(layer, _ZK_PATHPRO_MENU) || _zkFindEffect(layer, "Dropdown Menu Control")) return true;
-    try { fx = layer.effect(_ZK_PATHPRO_MENU); if (fx) return true; } catch (eP) {}
-    if (_zkFindEffect(layer, _ZK_PATHPRO_PCT) || _zkFindEffect(layer, _ZK_PATHPRO_ORIENT) || _zkFindEffect(layer, _ZK_PATHPRO_REV) || _zkFindEffect(layer, _ZK_PATHPRO_CYCLE) || _zkFindEffect(layer, _ZK_PATHPRO_OFF)) return true;
+    if (_mtFindMatch(layer, _MT_PATHPRO_MATCH) || _mtFindMatch(layer, _MT_PATHPRO_OLD_MATCH) || _mtFindMatch(layer, _MT_PATHPRO_OLD_MATCH_K)) return true;
+    if (_mtPathProFindMenu(layer)) return true;
+    if (_mtFindEffect(layer, _MT_PATHPRO_FX) || _mtFindEffect(layer, _MT_PATHPRO_OLD_FX)) return true;
+    if (_mtFindEffect(layer, _MT_PATHPRO_MENU) || _mtFindEffect(layer, "Dropdown Menu Control")) return true;
+    try { fx = layer.effect(_MT_PATHPRO_MENU); if (fx) return true; } catch (eP) {}
+    if (_mtFindEffect(layer, _MT_PATHPRO_PCT) || _mtFindEffect(layer, _MT_PATHPRO_ORIENT) || _mtFindEffect(layer, _MT_PATHPRO_REV) || _mtFindEffect(layer, _MT_PATHPRO_CYCLE) || _mtFindEffect(layer, _MT_PATHPRO_OFF)) return true;
     return false;
 }
 
-function _zkPathProUnlinkLayer(layer) {
+function _mtPathProUnlinkLayer(layer) {
     var pos, rot, cut, had;
-    had = _zkPathProHasFx(layer);
-    pos = _zkPathProPosProp(layer);
-    rot = _zkPathProRotProp(layer);
-    cut = _zkPathProClearProp(pos);
-    if (_zkPathProClearProp(rot)) cut = true;
-    _zkPathProDropFx(layer);
+    had = _mtPathProHasFx(layer);
+    pos = _mtPathProPosProp(layer);
+    rot = _mtPathProRotProp(layer);
+    cut = _mtPathProClearProp(pos);
+    if (_mtPathProClearProp(rot)) cut = true;
+    _mtPathProDropFx(layer);
     return cut || had;
 }
 
-function _zkPathProDropLegacy(layer) {
+function _mtPathProDropLegacy(layer) {
     var names = {};
     var parade = null;
     var i, fx, name, match;
-    names[_ZK_PATHPRO_PCT] = 1;
-    names[_ZK_PATHPRO_ORIENT] = 1;
-    names[_ZK_PATHPRO_REV] = 1;
-    names[_ZK_PATHPRO_CYCLE] = 1;
-    names[_ZK_PATHPRO_OFF] = 1;
+    names[_MT_PATHPRO_PCT] = 1;
+    names[_MT_PATHPRO_ORIENT] = 1;
+    names[_MT_PATHPRO_REV] = 1;
+    names[_MT_PATHPRO_CYCLE] = 1;
+    names[_MT_PATHPRO_OFF] = 1;
     try { parade = layer.property("ADBE Effect Parade"); } catch (e) { parade = null; }
     if (!parade) return;
     for (i = parade.numProperties; i >= 1; i--) {
         try { fx = parade.property(i); } catch (eFx) { fx = null; }
         try { name = fx ? String(fx.name || "") : ""; } catch (eN) { name = ""; }
         try { match = fx ? String(fx.matchName || "") : ""; } catch (eM) { match = ""; }
-        if (_zkPathProIsMatch(match)) continue;
+        if (_mtPathProIsMatch(match)) continue;
         if (!names[name]) continue;
         try { fx.remove(); } catch (eRm) {}
     }
 }
 
-function _zkPathProLinkLayer(layer, scan, labels, index) {
+function _mtPathProLinkLayer(layer, scan, labels, index) {
     var pos, rot, entries, expr;
-    pos = _zkPathProPosProp(layer);
+    pos = _mtPathProPosProp(layer);
     if (!pos) return false;
     try { layer.autoOrient = AutoOrientType.NO_AUTO_ORIENT; } catch (eA) {}
-    _zkPathProEnsureFx(layer, labels, index);
-    _zkPathProDropLegacy(layer);
-    entries = _zkPathProEntries(scan, layer);
-    expr = _zkPathProPosExpr(entries);
-    _zkPathProWritePos(pos, expr);
-    rot = _zkPathProRotProp(layer);
+    _mtPathProEnsureFx(layer, labels, index);
+    _mtPathProDropLegacy(layer);
+    entries = _mtPathProEntries(scan, layer);
+    expr = _mtPathProPosExpr(entries);
+    _mtPathProWritePos(pos, expr);
+    rot = _mtPathProRotProp(layer);
     if (rot) {
         try {
-            rot.expression = _zkPathProRotExpr(entries);
+            rot.expression = _mtPathProRotExpr(entries);
             rot.expressionEnabled = true;
         } catch (eR) {}
     }
-    _zkPathProKeys(layer, _zkFindMatch(layer, _ZK_PATHPRO_MATCH));
+    _mtPathProKeys(layer, _mtFindMatch(layer, _MT_PATHPRO_MATCH));
     return true;
 }
 
-function _zkPathProFollowers(layers, pathLayer) {
+function _mtPathProFollowers(layers, pathLayer) {
     var out = [];
     var i;
     if (!pathLayer || layers.length === 1) return layers;
@@ -1987,7 +1990,7 @@ function _zkPathProFollowers(layers, pathLayer) {
     return out.length ? out : layers;
 }
 
-function _zkPathProRestoreSel(layers) {
+function _mtPathProRestoreSel(layers) {
     var comp = null;
     var i;
     if (!layers || !layers.length) return;
@@ -2001,87 +2004,87 @@ function _zkPathProRestoreSel(layers) {
     }
 }
 
-function _zkPathPro(alt) {
-    var layers = _zkLayers();
+function _mtPathPro(alt) {
+    var layers = _mtLayers();
     var comp, scan, labels, picked, pathLayer, targets, done, i, layer, index;
     if (alt) {
         done = 0;
         for (i = 0; i < layers.length; i++) {
             layer = layers[i];
-            _zkUnlocked(layer, function () {
-                if (_zkPathProUnlinkLayer(layer)) done++;
+            _mtUnlocked(layer, function () {
+                if (_mtPathProUnlinkLayer(layer)) done++;
             });
         }
-        if (!done) throw new Error("No PathPro on these layers");
-        return done === 1 ? "PathPro removed" : ("PathPro removed from " + done + " layers");
+        if (!done) throw new Error("No Path+ on these layers");
+        return done === 1 ? "Path+ removed" : ("Path+ removed from " + done + " layers");
     }
-    try { comp = layers[0].containingComp; } catch (eC) { comp = _zkComp(); }
-    scan = _zkPathProScan(comp);
+    try { comp = layers[0].containingComp; } catch (eC) { comp = _mtComp(); }
+    scan = _mtPathProScan(comp);
     if (!scan.length) throw new Error("No mask or Bezier path in this comp. Convert a rectangle or ellipse to a Bezier path first.");
     labels = [];
-    for (i = 0; i < scan.length; i++) labels.push(_zkPathProMenuItem(scan[i].label || "Path"));
-    picked = _zkPathProSelected(layers);
-    pathLayer = picked ? (picked.layer || (picked.prop && _zkPathFollow(picked.prop).layer)) : null;
-    targets = _zkPathProFollowers(layers, pathLayer);
+    for (i = 0; i < scan.length; i++) labels.push(_mtPathProMenuItem(scan[i].label || "Path"));
+    picked = _mtPathProSelected(layers);
+    pathLayer = picked ? (picked.layer || (picked.prop && _mtPathFollow(picked.prop).layer)) : null;
+    targets = _mtPathProFollowers(layers, pathLayer);
     done = 0;
     for (i = 0; i < targets.length; i++) {
         layer = targets[i];
-        index = _zkPathProIndex(scan, picked, layer);
+        index = _mtPathProIndex(scan, picked, layer);
         if (index < 1 || index > scan.length) index = 1;
-        _zkUnlocked(layer, function () {
-            if (_zkPathProLinkLayer(layer, scan, labels, index)) done++;
+        _mtUnlocked(layer, function () {
+            if (_mtPathProLinkLayer(layer, scan, labels, index)) done++;
         });
     }
-    _zkPathProRestoreSel(layers);
+    _mtPathProRestoreSel(layers);
     if (!done) throw new Error("Select layers to attach");
-    if (done === 1) return "PathPro. Path menu and Path % are on the effect";
-    return "PathPro on " + done + " layers. Path menu and Path % are on the effect";
+    if (done === 1) return "Path+. Path menu and Path % are on the effect";
+    return "Path+ on " + done + " layers. Path menu and Path % are on the effect";
 }
 
-function _zkIds(comp) {
+function _mtIds(comp) {
     var map = {};
     var i;
     for (i = 1; i <= comp.numLayers; i++) map[comp.layer(i).id] = 1;
     return map;
 }
 
-function _zkNameArtboard(name) {
+function _mtNameArtboard(name) {
     return /artboard/i.test(String(name || ""));
 }
 
-function _zkNameRect(name) {
+function _mtNameRect(name) {
     return /^rectangle\b/i.test(String(name || ""));
 }
 
-function _zkCloseSize(w, h, tw, th) {
+function _mtCloseSize(w, h, tw, th) {
     return Math.abs(w - tw) < 3 && Math.abs(h - th) < 3;
 }
 
-function _zkIsPlate(group, layer, comp) {
+function _mtIsPlate(group, layer, comp) {
     var contents, i, child, shapes, b, w, h, rect, size;
-    if (!_zkMatch(group, "ADBE Vector Group")) return false;
-    if (!_zkNameArtboard(group.name) && !_zkNameRect(group.name)) return false;
+    if (!_mtMatch(group, "ADBE Vector Group")) return false;
+    if (!_mtNameArtboard(group.name) && !_mtNameRect(group.name)) return false;
     contents = group.property("ADBE Vectors Group");
     if (!contents) return false;
     shapes = 0;
     for (i = 1; i <= contents.numProperties; i++) {
         child = contents.property(i);
-        if (_zkMatch(child, "ADBE Vector Group")) return false;
-        if (_zkMatch(child, "ADBE Vector Shape - Group") || _zkMatch(child, "ADBE Vector Shape - Rect") || _zkMatch(child, "ADBE Vector Shape - Ellipse")) shapes++;
+        if (_mtMatch(child, "ADBE Vector Group")) return false;
+        if (_mtMatch(child, "ADBE Vector Shape - Group") || _mtMatch(child, "ADBE Vector Shape - Rect") || _mtMatch(child, "ADBE Vector Shape - Ellipse")) shapes++;
     }
     if (shapes !== 1) return false;
-    b = _zkGroupLocalBounds(group, comp.time);
+    b = _mtGroupLocalBounds(group, comp.time);
     if (!b || !b.ok) return false;
     w = b.maxx - b.minx;
     h = b.maxy - b.miny;
     try { rect = layer.sourceRectAtTime(comp.time, false); } catch (e) { rect = null; }
-    size = rect && rect.width ? _zkCloseSize(w, h, rect.width, rect.height) : false;
-    return size || _zkCloseSize(w, h, comp.width, comp.height);
+    size = rect && rect.width ? _mtCloseSize(w, h, rect.width, rect.height) : false;
+    return size || _mtCloseSize(w, h, comp.width, comp.height);
 }
 
-function _zkPathBox(shapeGroup) {
+function _mtPathBox(shapeGroup) {
     var prop, path, verts, inn, outt, i, t, minx, miny, maxx, maxy, v, straight;
-    if (!_zkMatch(shapeGroup, "ADBE Vector Shape - Group")) return null;
+    if (!_mtMatch(shapeGroup, "ADBE Vector Shape - Group")) return null;
     try { prop = shapeGroup.property("ADBE Vector Shape"); } catch (e0) { return null; }
     try { path = prop.value; } catch (e1) { return null; }
     if (!path || !path.vertices) return null;
@@ -2110,13 +2113,13 @@ function _zkPathBox(shapeGroup) {
     return { n: verts.length, straight: straight, w: maxx - minx, h: maxy - miny };
 }
 
-function _zkDropPlates(contents) {
+function _mtDropPlates(contents) {
     var i, box, other, w, h, area, marks, n;
     if (!contents) return 0;
     try { if (contents.numProperties < 2) return 0; } catch (eN) { return 0; }
     marks = [];
     for (i = 1; i <= contents.numProperties; i++) {
-        box = _zkPathBox(contents.property(i));
+        box = _mtPathBox(contents.property(i));
         if (!box || !box.straight) {
             marks.push(0);
             continue;
@@ -2128,7 +2131,7 @@ function _zkDropPlates(contents) {
         var j, sib;
         for (j = 1; j <= contents.numProperties; j++) {
             if (j === i) continue;
-            sib = _zkPathBox(contents.property(j));
+            sib = _mtPathBox(contents.property(j));
             if (!sib) continue;
             if (sib.w > w) w = sib.w;
             if (sib.h > h) h = sib.h;
@@ -2143,7 +2146,7 @@ function _zkDropPlates(contents) {
     n = 0;
     for (i = contents.numProperties; i >= 1; i--) {
         if (!marks[i - 1]) continue;
-        if (i < contents.numProperties && _zkMatch(contents.property(i + 1), "ADBE Vector Filter - Merge")) {
+        if (i < contents.numProperties && _mtMatch(contents.property(i + 1), "ADBE Vector Filter - Merge")) {
             try { contents.property(i + 1).remove(); } catch (eM) {}
         }
         try { contents.property(i).remove(); n++; } catch (eR) {}
@@ -2151,23 +2154,23 @@ function _zkDropPlates(contents) {
     return n;
 }
 
-function _zkStripGroup(group, layer, comp) {
+function _mtStripGroup(group, layer, comp) {
     var contents, i, n;
-    if (!_zkMatch(group, "ADBE Vector Group")) return 0;
-    if (_zkIsPlate(group, layer, comp)) {
+    if (!_mtMatch(group, "ADBE Vector Group")) return 0;
+    if (_mtIsPlate(group, layer, comp)) {
         group.remove();
         return 1;
     }
     contents = group.property("ADBE Vectors Group");
     if (!contents) return 0;
-    n = _zkDropPlates(contents);
+    n = _mtDropPlates(contents);
     for (i = contents.numProperties; i >= 1; i--) {
-        n += _zkStripGroup(contents.property(i), layer, comp);
+        n += _mtStripGroup(contents.property(i), layer, comp);
     }
     return n;
 }
 
-function _zkStripArtboards(layer) {
+function _mtStripArtboards(layer) {
     var contents, i, n, comp;
     if (!(layer instanceof ShapeLayer)) return 0;
     comp = layer.containingComp;
@@ -2175,20 +2178,20 @@ function _zkStripArtboards(layer) {
     if (!contents) return 0;
     n = 0;
     for (i = contents.numProperties; i >= 1; i--) {
-        n += _zkStripGroup(contents.property(i), layer, comp);
+        n += _mtStripGroup(contents.property(i), layer, comp);
     }
     return n;
 }
 
-function _zkArtboard() {
-    var layers = _zkLayers();
+function _mtArtboard() {
+    var layers = _mtLayers();
     var n = 0;
     var i, shapes;
     shapes = 0;
     for (i = 0; i < layers.length; i++) {
         if (layers[i] instanceof ShapeLayer) {
             shapes++;
-            n += _zkStripArtboards(layers[i]);
+            n += _mtStripArtboards(layers[i]);
         }
     }
     if (!shapes) throw new Error("Select shape layers");
@@ -2196,50 +2199,234 @@ function _zkArtboard() {
     return "Removed " + n + (n === 1 ? " artboard" : " artboards");
 }
 
-function _zkShapesFromVector(alt, shift) {
-    var comp = _zkComp();
-    var before = _zkIds(comp);
-    var selected = {};
-    var layers = _zkSelected(comp);
-    var id = 0;
-    var i, layer, created, removed, boards, cmdOk;
-    if (!layers.length) throw new Error("Select a vector layer");
-    for (i = 0; i < layers.length; i++) selected[layers[i].id] = 1;
-    try { id = app.findMenuCommandId("Create Shapes from Vector Layer"); } catch (eId) { id = 0; }
-    if (!id) id = 3973;
-    try { cmdOk = app.executeCommand(id); } catch (eCmd) { cmdOk = false; }
-    created = [];
+function _mtIsTextLayer(layer) {
+    try { return layer instanceof TextLayer; } catch (e) { return false; }
+}
+
+function _mtSelectLayers(comp, layers) {
+    var i;
+    for (i = 1; i <= comp.numLayers; i++) {
+        try { comp.layer(i).selected = false; } catch (eOff) {}
+    }
+    for (i = 0; i < layers.length; i++) {
+        try { if (layers[i] && layers[i].containingComp) layers[i].selected = true; } catch (eOn) {}
+    }
+}
+
+function _mtNewLayers(comp, before) {
+    var created = [];
+    var i, layer;
     for (i = 1; i <= comp.numLayers; i++) {
         layer = comp.layer(i);
         if (!before[layer.id]) created.push(layer);
     }
-    if (!created.length) throw new Error("Select an Illustrator, SVG or PDF layer");
-    boards = 0;
-    if (shift) {
-        for (i = 0; i < created.length; i++) boards += _zkStripArtboards(created[i]);
-    }
+    return created;
+}
+
+function _mtRunMenu(name, fallbackId) {
+    var id = 0;
+    try { id = app.findMenuCommandId(name); } catch (eId) { id = 0; }
+    if (!id) id = fallbackId;
+    try { app.executeCommand(id); } catch (eCmd) {}
+}
+
+function _mtShapesFromText(comp, textLayers, alt) {
+    var before = _mtIds(comp);
+    var created, removed, i;
+    _mtSelectLayers(comp, textLayers);
+    _mtRunMenu("Create Shapes from Text", 3781);
+    created = _mtNewLayers(comp, before);
+    if (!created.length) throw new Error("Could not create shapes from text");
     removed = 0;
     if (alt) {
-        for (i = comp.numLayers; i >= 1; i--) {
-            layer = comp.layer(i);
-            if (selected[layer.id] && before[layer.id] && !(layer instanceof ShapeLayer)) {
-                try { layer.remove(); removed++; } catch (eRm) {}
-            }
+        for (i = 0; i < textLayers.length; i++) {
+            try {
+                if (textLayers[i] && textLayers[i].containingComp) {
+                    textLayers[i].remove();
+                    removed++;
+                }
+            } catch (eRm) {}
         }
     }
-    for (i = 1; i <= comp.numLayers; i++) {
-        try { comp.layer(i).selected = false; } catch (eOff) {}
+    _mtSelectLayers(comp, created);
+    return created;
+}
+
+function _mtIsShapeLayer(layer) {
+    try { return layer instanceof ShapeLayer; } catch (e) { return false; }
+}
+
+function _mtVectorFile(layer) {
+    var name = "";
+    try {
+        if (layer.source && layer.source.file) name = String(layer.source.file.name || "");
+        else if (layer.source) name = String(layer.source.name || "");
+    } catch (e) { name = ""; }
+    return /\.(ai|svg|pdf|eps)$/i.test(name);
+}
+
+function _mtMaskParade(layer) {
+    try { return layer.property("ADBE Mask Parade"); } catch (e) { return null; }
+}
+
+function _mtHasMasks(layer) {
+    var parade = _mtMaskParade(layer);
+    try { return !!(parade && parade.numProperties); } catch (e) { return false; }
+}
+
+function _mtCopyProp(srcLayer, dstLayer, match) {
+    try {
+        _mtCopyValue(srcLayer.property("ADBE Transform Group").property(match), dstLayer.property("ADBE Transform Group").property(match));
+    } catch (e) {}
+}
+
+function _mtMaskFillColor(layer) {
+    try {
+        if (layer.source && layer.source.mainSource && layer.source.mainSource.color) {
+            return layer.source.mainSource.color;
+        }
+    } catch (e) {}
+    return [1, 1, 1];
+}
+
+function _mtCopyMaskPath(mask, pathProp) {
+    var src = null;
+    try { src = mask.property("ADBE Mask Shape"); } catch (e) { src = null; }
+    if (!src || !pathProp) return false;
+    try {
+        if (src.expression && src.expression !== "") return false;
+    } catch (eExpr) {}
+    _mtCopyValue(src, pathProp);
+    return true;
+}
+
+function _mtShapeFromMasks(comp, layer) {
+    var parade = _mtMaskParade(layer);
+    var shapeLayer, root, i, mask, group, contents, pathGroup, pathProp, fill, made;
+    if (!parade || !parade.numProperties) return null;
+    shapeLayer = comp.layers.addShape();
+    try { shapeLayer.name = layer.name + " Outlines"; } catch (eN) {}
+    try { shapeLayer.startTime = layer.startTime; } catch (eS) {}
+    try { shapeLayer.inPoint = layer.inPoint; } catch (eI) {}
+    try { shapeLayer.outPoint = layer.outPoint; } catch (eO) {}
+    try { if (layer.parent) shapeLayer.parent = layer.parent; } catch (eP) {}
+    _mtCopyProp(layer, shapeLayer, "ADBE Anchor Point");
+    _mtCopyProp(layer, shapeLayer, "ADBE Position");
+    _mtCopyProp(layer, shapeLayer, "ADBE Scale");
+    _mtCopyProp(layer, shapeLayer, "ADBE Rotate Z");
+    try { _mtCopyValue(layer.property("ADBE Transform Group").property("ADBE Opacity"), shapeLayer.property("ADBE Transform Group").property("ADBE Opacity")); } catch (eOp) {}
+    try { shapeLayer.moveBefore(layer); } catch (eM) {}
+
+    root = shapeLayer.property("ADBE Root Vectors Group");
+    made = 0;
+    for (i = 1; i <= parade.numProperties; i++) {
+        mask = parade.property(i);
+        group = root.addProperty("ADBE Vector Group");
+        try { group.name = mask.name; } catch (eG) {}
+        contents = group.property("ADBE Vectors Group");
+        pathGroup = contents.addProperty("ADBE Vector Shape - Group");
+        pathProp = pathGroup.property("ADBE Vector Shape");
+        if (!_mtCopyMaskPath(mask, pathProp)) {
+            try { group.remove(); } catch (eRm) {}
+            continue;
+        }
+        fill = contents.addProperty("ADBE Vector Graphic - Fill");
+        try { fill.property("ADBE Vector Fill Color").setValue(_mtMaskFillColor(layer)); } catch (eF) {}
+        try {
+            if (mask.inverted) fill.property("ADBE Vector Fill Rule").setValue(2);
+        } catch (eInv) {}
+        made++;
     }
-    for (i = 0; i < created.length; i++) {
-        try { if (created[i].containingComp) created[i].selected = true; } catch (eOn) {}
+    if (!made) {
+        try { shapeLayer.remove(); } catch (eDel) {}
+        return null;
     }
+    return shapeLayer;
+}
+
+function _mtRemoveSources(layers) {
+    var n = 0;
+    var i;
+    for (i = 0; i < layers.length; i++) {
+        try {
+            if (layers[i] && layers[i].containingComp) {
+                layers[i].remove();
+                n++;
+            }
+        } catch (eRm) {}
+    }
+    return n;
+}
+
+function _mtShapesFromVector(alt, shift) {
+    var comp = _mtComp();
+    var before, selected, layers, textLayers, vectorLayers, maskLayers, sources;
+    var i, layer, created, vectorCreated, maskCreated, removed, boards, skipped;
+    layers = _mtSelected(comp);
+    if (!layers.length) throw new Error("Select layers to convert to shapes");
+
+    textLayers = [];
+    vectorLayers = [];
+    maskLayers = [];
+    skipped = 0;
+    for (i = 0; i < layers.length; i++) {
+        layer = layers[i];
+        if (_mtIsTextLayer(layer)) textLayers.push(layer);
+        else if (_mtVectorFile(layer)) vectorLayers.push(layer);
+        else if (!_mtIsShapeLayer(layer) && _mtHasMasks(layer)) maskLayers.push(layer);
+        else skipped++;
+    }
+
+    created = [];
+    sources = [];
+    if (textLayers.length) {
+        created = created.concat(_mtShapesFromText(comp, textLayers, false));
+        sources = sources.concat(textLayers);
+    }
+
+    boards = 0;
+    if (vectorLayers.length) {
+        before = _mtIds(comp);
+        selected = {};
+        for (i = 0; i < vectorLayers.length; i++) selected[vectorLayers[i].id] = 1;
+        _mtSelectLayers(comp, vectorLayers);
+        _mtRunMenu("Create Shapes from Vector Layer", 3973);
+        vectorCreated = _mtNewLayers(comp, before);
+        if (vectorCreated.length) {
+            created = created.concat(vectorCreated);
+            sources = sources.concat(vectorLayers);
+            if (shift) {
+                for (i = 0; i < vectorCreated.length; i++) boards += _mtStripArtboards(vectorCreated[i]);
+            }
+        } else {
+            skipped += vectorLayers.length;
+        }
+    }
+
+    for (i = 0; i < maskLayers.length; i++) {
+        maskCreated = _mtShapeFromMasks(comp, maskLayers[i]);
+        if (maskCreated) {
+            created.push(maskCreated);
+            sources.push(maskLayers[i]);
+        } else {
+            skipped++;
+        }
+    }
+
+    if (!created.length) throw new Error("Nothing selected can become a shape");
+
+    removed = 0;
+    if (alt) removed = _mtRemoveSources(sources);
+
+    _mtSelectLayers(comp, created);
     var msg = "Created " + created.length + (created.length === 1 ? " shape layer" : " shape layers");
     if (alt && removed) msg += ". Source removed";
-    if (shift) msg += boards ? (". Artboards removed: " + boards) : ". No artboard rectangle";
+    if (shift && vectorLayers.length) msg += boards ? (". Artboards removed: " + boards) : ". No artboard rectangle";
+    if (skipped) msg += ". Skipped " + skipped;
     return msg;
 }
 
-function _zkCopyValue(src, dst) {
+function _mtCopyValue(src, dst) {
     var n = 0;
     var k;
     try { n = src.numKeys; } catch (e) { n = 0; }
@@ -2261,7 +2448,7 @@ function _zkCopyValue(src, dst) {
     } catch (e4) {}
 }
 
-function _zkChildMatch(group, match) {
+function _mtChildMatch(group, match) {
     var i, child;
     try {
         for (i = 1; i <= group.numProperties; i++) {
@@ -2272,26 +2459,26 @@ function _zkChildMatch(group, match) {
     return null;
 }
 
-function _zkCopyTree(src, dst) {
+function _mtCopyTree(src, dst) {
     var i, srcChild, dstChild, bag;
     if (!src || !dst) return;
-    if (_zkKind(src) === PropertyType.PROPERTY) {
-        _zkCopyValue(src, dst);
+    if (_mtKind(src) === PropertyType.PROPERTY) {
+        _mtCopyValue(src, dst);
         return;
     }
-    bag = _zkMatch(src, "ADBE Root Vectors Group") || _zkMatch(src, "ADBE Vectors Group");
+    bag = _mtMatch(src, "ADBE Root Vectors Group") || _mtMatch(src, "ADBE Vectors Group");
     if (!bag) {
         try { dst.name = src.name; } catch (eN) {}
     }
     try { dst.enabled = src.enabled; } catch (eE) {}
-    if (_zkKind(src) === PropertyType.NAMED_GROUP) {
+    if (_mtKind(src) === PropertyType.NAMED_GROUP) {
         for (i = 1; i <= src.numProperties; i++) {
             srcChild = src.property(i);
-            dstChild = _zkChildMatch(dst, srcChild.matchName);
+            dstChild = _mtChildMatch(dst, srcChild.matchName);
             if (!dstChild) {
                 try { dstChild = dst.addProperty(srcChild.matchName); } catch (eA) { dstChild = null; }
             }
-            if (dstChild) _zkCopyTree(srcChild, dstChild);
+            if (dstChild) _mtCopyTree(srcChild, dstChild);
         }
         return;
     }
@@ -2300,30 +2487,30 @@ function _zkCopyTree(src, dst) {
         try { dstChild = dst.addProperty(srcChild.matchName); } catch (eAdd) { dstChild = null; }
         if (!dstChild) continue;
         try { dstChild.name = srcChild.name; } catch (eNm) {}
-        _zkCopyTree(srcChild, dstChild);
+        _mtCopyTree(srcChild, dstChild);
     }
 }
 
-function _zkXformTimes(layer) {
+function _mtXformTimes(layer) {
     var times = [];
     var xform = layer.property("ADBE Transform Group");
-    _zkPushKeys(times, layer.position);
-    _zkPushKeys(times, _zkSep(layer.position, 0));
-    _zkPushKeys(times, _zkSep(layer.position, 1));
+    _mtPushKeys(times, layer.position);
+    _mtPushKeys(times, _mtSep(layer.position, 0));
+    _mtPushKeys(times, _mtSep(layer.position, 1));
     if (xform) {
-        _zkPushKeys(times, xform.property("ADBE Anchor Point"));
-        _zkPushKeys(times, xform.property("ADBE Scale"));
-        _zkPushKeys(times, xform.property("ADBE Rotate Z"));
-        _zkPushKeys(times, xform.property("ADBE Opacity"));
+        _mtPushKeys(times, xform.property("ADBE Anchor Point"));
+        _mtPushKeys(times, xform.property("ADBE Scale"));
+        _mtPushKeys(times, xform.property("ADBE Rotate Z"));
+        _mtPushKeys(times, xform.property("ADBE Opacity"));
     }
     if (!times.length) times.push(layer.containingComp.time);
     return times;
 }
 
-function _zkWorld(layer, t) {
-    var o = _zkToComp(layer, [0, 0], t);
-    var x = _zkToComp(layer, [100, 0], t);
-    var y = _zkToComp(layer, [0, 100], t);
+function _mtWorld(layer, t) {
+    var o = _mtToComp(layer, [0, 0], t);
+    var x = _mtToComp(layer, [100, 0], t);
+    var y = _mtToComp(layer, [0, 100], t);
     var vx0 = x[0] - o[0];
     var vx1 = x[1] - o[1];
     var vy0 = y[0] - o[0];
@@ -2335,9 +2522,9 @@ function _zkWorld(layer, t) {
     };
 }
 
-function _zkBakeGroup(layer, group) {
+function _mtBakeGroup(layer, group) {
     var tr = group.property("ADBE Vector Transform Group");
-    var times = _zkXformTimes(layer);
+    var times = _mtXformTimes(layer);
     var pos = tr.property("ADBE Vector Position");
     var scale = tr.property("ADBE Vector Scale");
     var rot = tr.property("ADBE Vector Rotation");
@@ -2349,24 +2536,24 @@ function _zkBakeGroup(layer, group) {
         if (layer.position.numKeys > 0) keyed = true;
     } catch (eK) {}
     if (!keyed && times.length === 1) {
-        w = _zkWorld(layer, times[0]);
+        w = _mtWorld(layer, times[0]);
         pos.setValue(w.pos);
         scale.setValue(w.scale);
         rot.setValue(w.rot);
     } else {
         for (i = 0; i < times.length; i++) {
-            w = _zkWorld(layer, times[i]);
+            w = _mtWorld(layer, times[i]);
             pos.setValueAtTime(times[i], w.pos);
             scale.setValueAtTime(times[i], w.scale);
             rot.setValueAtTime(times[i], w.rot);
         }
     }
-    try { _zkCopyValue(layer.opacity, op); } catch (eOp) {}
+    try { _mtCopyValue(layer.opacity, op); } catch (eOp) {}
     try { group.name = layer.name; } catch (eN) {}
 }
 
-function _zkMerge(alt) {
-    var layers = _zkLayers();
+function _mtMerge(alt) {
+    var layers = _mtLayers();
     var shapes = [];
     var i, comp, neu, contents, wrapper, masked, top, minIn, maxOut;
     for (i = 0; i < layers.length; i++) {
@@ -2375,7 +2562,7 @@ function _zkMerge(alt) {
     if (shapes.length < 2) throw new Error("Select at least two shape layers");
     comp = shapes[0].containingComp;
     neu = comp.layers.addShape();
-    neu.name = _zkUniqueName(comp, "Merged");
+    neu.name = _mtUniqueName(comp, "Merged");
     neu.anchorPoint.setValue([0, 0]);
     neu.position.setValue([0, 0]);
     neu.scale.setValue([100, 100]);
@@ -2395,8 +2582,8 @@ function _zkMerge(alt) {
         } catch (eM) {}
         wrapper = contents.addProperty("ADBE Vector Group");
         wrapper.name = shapes[i].name;
-        _zkCopyTree(shapes[i].property("ADBE Root Vectors Group"), wrapper.property("ADBE Vectors Group"));
-        _zkBakeGroup(shapes[i], wrapper);
+        _mtCopyTree(shapes[i].property("ADBE Root Vectors Group"), wrapper.property("ADBE Vectors Group"));
+        _mtBakeGroup(shapes[i], wrapper);
     }
     try { neu.startTime = 0; } catch (eSt) {}
     try { neu.inPoint = minIn; } catch (eIn) {}
@@ -2416,7 +2603,7 @@ function _zkMerge(alt) {
     return "Merged " + shapes.length + " shape layers";
 }
 
-function _zkIndexPath(prop) {
+function _mtIndexPath(prop) {
     var path = [];
     var cur = prop;
     while (cur) {
@@ -2429,7 +2616,7 @@ function _zkIndexPath(prop) {
     return path;
 }
 
-function _zkByPath(layer, path) {
+function _mtByPath(layer, path) {
     var cur = layer;
     var i;
     for (i = 0; i < path.length; i++) {
@@ -2438,32 +2625,32 @@ function _zkByPath(layer, path) {
     return cur;
 }
 
-function _zkSameOrInside(parent, target) {
+function _mtSameOrInside(parent, target) {
     var cur;
-    if (_zkSameProp(parent, target)) return true;
+    if (_mtSameProp(parent, target)) return true;
     try { if (!parent.numProperties) return false; } catch (e) { return false; }
     cur = target;
     while (cur) {
-        if (_zkSameProp(cur, parent)) return true;
+        if (_mtSameProp(cur, parent)) return true;
         try { cur = cur.parentProperty; } catch (e2) { break; }
     }
     return false;
 }
 
-function _zkPruneTo(layer, contentsPath, keepPath) {
+function _mtPruneTo(layer, contentsPath, keepPath) {
     var contents, i, child, childPath, n;
-    contents = _zkByPath(layer, contentsPath);
+    contents = _mtByPath(layer, contentsPath);
     if (!contents) return;
     try { n = contents.numProperties; } catch (eN) { return; }
     for (i = n; i >= 1; i--) {
-        contents = _zkByPath(layer, contentsPath);
+        contents = _mtByPath(layer, contentsPath);
         if (!contents) return;
         try { child = contents.property(i); } catch (eChild) { continue; }
-        childPath = _zkIndexKey(child);
+        childPath = _mtIndexKey(child);
         if (childPath && childPath === keepPath) continue;
         if (childPath && keepPath.indexOf(childPath + "/") === 0) {
-            if (_zkMatch(child, "ADBE Vector Group")) {
-                try { _zkPruneTo(layer, _zkIndexPath(child.property("ADBE Vectors Group")), keepPath); } catch (eIn) {}
+            if (_mtMatch(child, "ADBE Vector Group")) {
+                try { _mtPruneTo(layer, _mtIndexPath(child.property("ADBE Vectors Group")), keepPath); } catch (eIn) {}
             }
         } else {
             try { child.remove(); } catch (e) {}
@@ -2471,7 +2658,7 @@ function _zkPruneTo(layer, contentsPath, keepPath) {
     }
 }
 
-function _zkRootGroups(layer) {
+function _mtRootGroups(layer) {
     var contents = layer.property("ADBE Root Vectors Group");
     var list = [];
     var i;
@@ -2480,8 +2667,8 @@ function _zkRootGroups(layer) {
     return list;
 }
 
-function _zkExtract(alt) {
-    var layers = _zkLayers();
+function _mtExtract(alt) {
+    var layers = _mtLayers();
     var made = [];
     var i, j, layer, targets, props, g, dup, path, keep, comp;
     comp = null;
@@ -2493,22 +2680,22 @@ function _zkExtract(alt) {
         try { props = layer.selectedProperties; } catch (eP) { props = []; }
         if (props) {
             for (j = 0; j < props.length; j++) {
-                g = _zkOwningGroup(props[j]);
-                if (g) _zkPushSame(targets, g);
+                g = _mtOwningGroup(props[j]);
+                if (g) _mtPushSame(targets, g);
             }
         }
-        if (!targets.length) targets = _zkRootGroups(layer);
+        if (!targets.length) targets = _mtRootGroups(layer);
         if (!targets.length) continue;
         for (j = 0; j < targets.length; j++) {
-            path = _zkIndexPath(targets[j]);
+            path = _mtIndexPath(targets[j]);
             dup = layer.duplicate();
-            keep = _zkByPath(dup, path);
+            keep = _mtByPath(dup, path);
             if (!keep) {
                 try { dup.remove(); } catch (eBad) {}
                 continue;
             }
-            dup.name = _zkUniqueName(comp, targets[j].name || layer.name);
-            _zkPruneTo(dup, _zkIndexPath(dup.property("ADBE Root Vectors Group")), _zkIndexKey(keep));
+            dup.name = _mtUniqueName(comp, targets[j].name || layer.name);
+            _mtPruneTo(dup, _mtIndexPath(dup.property("ADBE Root Vectors Group")), _mtIndexKey(keep));
             made.push(dup);
         }
         if (!alt) {
@@ -2528,22 +2715,22 @@ function _zkExtract(alt) {
     return "Extracted " + made.length + (made.length === 1 ? " shape" : " shapes");
 }
 
-function _zkNudgePos(layer, dx, dy) {
-    if (_zkExprOn(layer.position)) return false;
-    _zkUnlocked(layer, function () {
-        _zkShiftVec(layer.position, dx, dy);
+function _mtNudgePos(layer, dx, dy) {
+    if (_mtExprOn(layer.position)) return false;
+    _mtUnlocked(layer, function () {
+        _mtShiftVec(layer.position, dx, dy);
     });
     return true;
 }
 
-function _zkNudgeMasks(layer, dx, dy) {
+function _mtNudgeMasks(layer, dx, dy) {
     var parade, i, mask, path, n, k, shape, v, j;
     try { parade = layer.property("ADBE Mask Parade"); } catch (e) { return; }
     if (!parade) return;
     for (i = 1; i <= parade.numProperties; i++) {
         mask = parade.property(i);
         path = mask.property("ADBE Mask Shape");
-        if (!path || _zkExprOn(path)) continue;
+        if (!path || _mtExprOn(path)) continue;
         try { n = path.numKeys; } catch (eN) { n = 0; }
         if (n > 0) {
             for (k = 1; k <= n; k++) {
@@ -2569,7 +2756,7 @@ function _zkNudgeMasks(layer, dx, dy) {
     }
 }
 
-function _zkForUsers(src, fn) {
+function _mtForUsers(src, fn) {
     var i, c, j, layer;
     for (i = 1; i <= app.project.numItems; i++) {
         c = app.project.item(i);
@@ -2583,7 +2770,7 @@ function _zkForUsers(src, fn) {
     }
 }
 
-function _zkLayerSourceTime(layer, parentTime) {
+function _mtLayerSourceTime(layer, parentTime) {
     var stretch = 100;
     var start = 0;
     var remap = null;
@@ -2601,13 +2788,13 @@ function _zkLayerSourceTime(layer, parentTime) {
     return (parentTime - start) * (stretch / 100);
 }
 
-function _zkSkipPixel(layer) {
+function _mtSkipPixel(layer) {
     try { if (!layer.enabled || layer.guideLayer || layer.nullLayer || layer.adjustmentLayer) return true; } catch (e) {}
     try { if (layer instanceof CameraLayer || layer instanceof LightLayer) return true; } catch (e2) {}
     return false;
 }
 
-function _zkSourceCorners(layer, time) {
+function _mtSourceCorners(layer, time) {
     var src = null;
     var rect = null;
     try { src = layer.source; } catch (e) { src = null; }
@@ -2622,7 +2809,7 @@ function _zkSourceCorners(layer, time) {
     ];
 }
 
-function _zkUnionPoint(box, x, y) {
+function _mtUnionPoint(box, x, y) {
     if (!box) return { minx: x, miny: y, maxx: x, maxy: y };
     if (x < box.minx) box.minx = x;
     if (y < box.miny) box.miny = y;
@@ -2633,20 +2820,20 @@ function _zkUnionPoint(box, x, y) {
 
 // After Effects 2026 reports a precomp's sourceRect as the whole frame,
 // so the pixels are measured from the layers inside.
-function _zkCompBounds(comp, time, depth) {
+function _mtCompBounds(comp, time, depth) {
     var box = null;
     var i, layer, src, inner, corners, k, p;
     if (!comp || depth > 6) return null;
     for (i = 1; i <= comp.numLayers; i++) {
         layer = comp.layer(i);
-        if (_zkSkipPixel(layer)) continue;
+        if (_mtSkipPixel(layer)) continue;
         try {
             if (time < layer.inPoint - 0.001 || time >= layer.outPoint - 0.0001) continue;
         } catch (eT) {}
         src = null;
         try { src = layer.source; } catch (eS) { src = null; }
         if (src instanceof CompItem) {
-            inner = _zkCompBounds(src, _zkLayerSourceTime(layer, time), depth + 1);
+            inner = _mtCompBounds(src, _mtLayerSourceTime(layer, time), depth + 1);
             corners = inner ? [
                 [inner.minx, inner.miny],
                 [inner.maxx, inner.miny],
@@ -2654,24 +2841,24 @@ function _zkCompBounds(comp, time, depth) {
                 [inner.maxx, inner.maxy]
             ] : null;
         } else {
-            corners = _zkSourceCorners(layer, time);
+            corners = _mtSourceCorners(layer, time);
         }
         if (!corners) continue;
         for (k = 0; k < corners.length; k++) {
             p = null;
             try {
-                p = _zkAtTime(comp, time, function () {
+                p = _mtAtTime(comp, time, function () {
                     return layer.sourcePointToComp(corners[k]);
                 });
             } catch (eP) { p = null; }
             if (!p || typeof p.length !== "number") continue;
-            box = _zkUnionPoint(box, p[0], p[1]);
+            box = _mtUnionPoint(box, p[0], p[1]);
         }
     }
     return box;
 }
 
-function _zkCopyVec(v) {
+function _mtCopyVec(v) {
     var out = [];
     var i;
     if (!v || typeof v.length !== "number") return null;
@@ -2679,26 +2866,26 @@ function _zkCopyVec(v) {
     return out;
 }
 
-function _zkCopyPt(p) {
+function _mtCopyPt(p) {
     if (!p || typeof p.length !== "number") return [0, 0];
     return [p[0], p[1]];
 }
 
-function _zkCopyShape(shape) {
+function _mtCopyShape(shape) {
     var v = shape.vertices;
     var inn = shape.inTangents;
     var outt = shape.outTangents;
     var copy = { vertices: [], inTangents: [], outTangents: [], closed: !!shape.closed };
     var j;
     for (j = 0; j < v.length; j++) {
-        copy.vertices.push(_zkCopyPt(v[j]));
-        copy.inTangents.push(inn && inn[j] ? _zkCopyPt(inn[j]) : [0, 0]);
-        copy.outTangents.push(outt && outt[j] ? _zkCopyPt(outt[j]) : [0, 0]);
+        copy.vertices.push(_mtCopyPt(v[j]));
+        copy.inTangents.push(inn && inn[j] ? _mtCopyPt(inn[j]) : [0, 0]);
+        copy.outTangents.push(outt && outt[j] ? _mtCopyPt(outt[j]) : [0, 0]);
     }
     return copy;
 }
 
-function _zkShapeShifted(copy, dx, dy) {
+function _mtShapeShifted(copy, dx, dy) {
     var shape = new Shape();
     var v = [];
     var inn = [];
@@ -2716,10 +2903,10 @@ function _zkShapeShifted(copy, dx, dy) {
     return shape;
 }
 
-function _zkSnapScalar(prop) {
+function _mtSnapScalar(prop) {
     var n = 0;
     var k, snap;
-    if (!prop || _zkExprOn(prop)) return null;
+    if (!prop || _mtExprOn(prop)) return null;
     snap = { keys: null, value: null };
     try { n = prop.numKeys; } catch (e) { n = 0; }
     if (n > 0) {
@@ -2731,7 +2918,7 @@ function _zkSnapScalar(prop) {
     return snap;
 }
 
-function _zkWriteScalar(prop, snap, d) {
+function _mtWriteScalar(prop, snap, d) {
     var k;
     if (!prop || !snap) return;
     if (snap.keys) {
@@ -2745,50 +2932,50 @@ function _zkWriteScalar(prop, snap, d) {
 
 // After Effects 2026 rescales a precomp's anchor and masks by itself when the
 // comp size changes. Snapshot first, then write the old value shifted once.
-function _zkSnapAnchor(layer) {
+function _mtSnapAnchor(layer) {
     var prop = null;
     var n = 0;
     var k, snap;
     try { prop = layer.anchorPoint; } catch (e) { prop = null; }
-    if (!prop || _zkExprOn(prop)) return null;
+    if (!prop || _mtExprOn(prop)) return null;
     snap = { sep: false, keys: null, value: null, x: null, y: null };
     try { snap.sep = !!prop.dimensionsSeparated; } catch (e2) {}
     if (snap.sep) {
-        snap.x = _zkSnapScalar(_zkSep(prop, 0));
-        snap.y = _zkSnapScalar(_zkSep(prop, 1));
+        snap.x = _mtSnapScalar(_mtSep(prop, 0));
+        snap.y = _mtSnapScalar(_mtSep(prop, 1));
         return snap;
     }
     try { n = prop.numKeys; } catch (e3) { n = 0; }
     if (n > 0) {
         snap.keys = [];
-        for (k = 1; k <= n; k++) snap.keys.push(_zkCopyVec(prop.keyValue(k)));
+        for (k = 1; k <= n; k++) snap.keys.push(_mtCopyVec(prop.keyValue(k)));
     } else {
-        snap.value = _zkCopyVec(prop.value);
+        snap.value = _mtCopyVec(prop.value);
     }
     return snap;
 }
 
-function _zkWriteAnchor(layer, snap, dx, dy) {
+function _mtWriteAnchor(layer, snap, dx, dy) {
     var prop = null;
     var k;
     if (!snap) return;
     try { prop = layer.anchorPoint; } catch (e) { prop = null; }
-    if (!prop || _zkExprOn(prop)) return;
+    if (!prop || _mtExprOn(prop)) return;
     if (snap.sep) {
-        _zkWriteScalar(_zkSep(prop, 0), snap.x, dx);
-        _zkWriteScalar(_zkSep(prop, 1), snap.y, dy);
+        _mtWriteScalar(_mtSep(prop, 0), snap.x, dx);
+        _mtWriteScalar(_mtSep(prop, 1), snap.y, dy);
         return;
     }
     if (snap.keys) {
         for (k = 0; k < snap.keys.length; k++) {
-            try { prop.setValueAtKey(k + 1, _zkWithDelta(snap.keys[k], dx, dy)); } catch (eK) {}
+            try { prop.setValueAtKey(k + 1, _mtWithDelta(snap.keys[k], dx, dy)); } catch (eK) {}
         }
     } else if (snap.value) {
-        try { prop.setValue(_zkWithDelta(snap.value, dx, dy)); } catch (eV) {}
+        try { prop.setValue(_mtWithDelta(snap.value, dx, dy)); } catch (eV) {}
     }
 }
 
-function _zkSnapMasks(layer) {
+function _mtSnapMasks(layer) {
     var parade = null;
     var list = [];
     var i, mask, path, n, k, item;
@@ -2797,21 +2984,21 @@ function _zkSnapMasks(layer) {
     for (i = 1; i <= parade.numProperties; i++) {
         mask = parade.property(i);
         path = mask.property("ADBE Mask Shape");
-        if (!path || _zkExprOn(path)) continue;
+        if (!path || _mtExprOn(path)) continue;
         item = { index: i, keys: null, value: null };
         try { n = path.numKeys; } catch (eN) { n = 0; }
         if (n > 0) {
             item.keys = [];
-            for (k = 1; k <= n; k++) item.keys.push(_zkCopyShape(path.keyValue(k)));
+            for (k = 1; k <= n; k++) item.keys.push(_mtCopyShape(path.keyValue(k)));
         } else {
-            item.value = _zkCopyShape(path.value);
+            item.value = _mtCopyShape(path.value);
         }
         list.push(item);
     }
     return list.length ? list : null;
 }
 
-function _zkWriteMasks(layer, list, dx, dy) {
+function _mtWriteMasks(layer, list, dx, dy) {
     var parade = null;
     var i, item, path, k;
     if (!list) return;
@@ -2820,19 +3007,19 @@ function _zkWriteMasks(layer, list, dx, dy) {
     for (i = 0; i < list.length; i++) {
         item = list[i];
         try { path = parade.property(item.index).property("ADBE Mask Shape"); } catch (eP) { path = null; }
-        if (!path || _zkExprOn(path)) continue;
+        if (!path || _mtExprOn(path)) continue;
         if (item.keys) {
             for (k = 0; k < item.keys.length; k++) {
-                try { path.setValueAtKey(k + 1, _zkShapeShifted(item.keys[k], dx, dy)); } catch (eK) {}
+                try { path.setValueAtKey(k + 1, _mtShapeShifted(item.keys[k], dx, dy)); } catch (eK) {}
             }
         } else if (item.value) {
-            try { path.setValue(_zkShapeShifted(item.value, dx, dy)); } catch (eV) {}
+            try { path.setValue(_mtShapeShifted(item.value, dx, dy)); } catch (eV) {}
         }
     }
 }
 
-function _zkCrop() {
-    var layers = _zkLayers();
+function _mtCrop() {
+    var layers = _mtLayers();
     var seen = {};
     var cropped = 0;
     var stuck = 0;
@@ -2842,12 +3029,12 @@ function _zkCrop() {
         try { src = layer.source; } catch (eS) { src = null; }
         if (!(src instanceof CompItem)) continue;
         try { if (layer.collapseTransformation) throw new Error("Turn off Collapse Transformations on the precomp"); } catch (eCol) {
-            if (_zkMsg(eCol).indexOf("Collapse Transformations") >= 0) throw eCol;
+            if (_mtMsg(eCol).indexOf("Collapse Transformations") >= 0) throw eCol;
         }
         if (seen[src.id]) continue;
         seen[src.id] = 1;
         t = layer.containingComp.time;
-        box = _zkCompBounds(src, _zkLayerSourceTime(layer, t), 0);
+        box = _mtCompBounds(src, _mtLayerSourceTime(layer, t), 0);
         if (!box) continue;
         left = Math.floor(box.minx);
         top = Math.floor(box.miny);
@@ -2857,21 +3044,21 @@ function _zkCrop() {
         h = Math.max(1, bottom - top);
         if (Math.abs(left) < 0.5 && Math.abs(top) < 0.5 && Math.abs(w - src.width) < 1 && Math.abs(h - src.height) < 1) continue;
         users = [];
-        _zkForUsers(src, function (user) {
-            users.push({ layer: user, anchor: _zkSnapAnchor(user), masks: _zkSnapMasks(user) });
+        _mtForUsers(src, function (user) {
+            users.push({ layer: user, anchor: _mtSnapAnchor(user), masks: _mtSnapMasks(user) });
         });
         for (li = 1; li <= src.numLayers; li++) {
             inner = src.layer(li);
             try { if (inner.parent) continue; } catch (ePar) {}
             moved = true;
-            try { moved = _zkNudgePos(inner, -left, -top); } catch (eMv) { moved = false; }
+            try { moved = _mtNudgePos(inner, -left, -top); } catch (eMv) { moved = false; }
             if (!moved) stuck++;
         }
         src.width = w;
         src.height = h;
         for (u = 0; u < users.length; u++) {
-            _zkWriteAnchor(users[u].layer, users[u].anchor, -left, -top);
-            _zkWriteMasks(users[u].layer, users[u].masks, -left, -top);
+            _mtWriteAnchor(users[u].layer, users[u].anchor, -left, -top);
+            _mtWriteMasks(users[u].layer, users[u].masks, -left, -top);
         }
         cropped++;
     }
@@ -2880,8 +3067,8 @@ function _zkCrop() {
     return "Cropped " + cropped + (cropped === 1 ? " precomp" : " precomps");
 }
 
-function _zkCenter(layers, t) {
-    var box = _zkEmptyBox();
+function _mtCenter(layers, t) {
+    var box = _mtEmptyBox();
     var i, layer, rect, corners, c, k;
     for (i = 0; i < layers.length; i++) {
         layer = layers[i];
@@ -2896,14 +3083,14 @@ function _zkCenter(layers, t) {
             ];
             for (k = 0; k < 4; k++) {
                 try {
-                    c = _zkToComp(layer, corners[k], t);
-                    _zkAddPoint(box, c[0], c[1]);
+                    c = _mtToComp(layer, corners[k], t);
+                    _mtAddPoint(box, c[0], c[1]);
                 } catch (eC) {}
             }
         } else {
             try {
-                c = _zkToComp(layer, _zkNow(layer.anchorPoint, t), t);
-                _zkAddPoint(box, c[0], c[1]);
+                c = _mtToComp(layer, _mtNow(layer.anchorPoint, t), t);
+                _mtAddPoint(box, c[0], c[1]);
             } catch (eA) {}
         }
     }
@@ -2911,7 +3098,7 @@ function _zkCenter(layers, t) {
     return [(box.minx + box.maxx) / 2, (box.miny + box.maxy) / 2];
 }
 
-function _zkSharedParent(layers) {
+function _mtSharedParent(layers) {
     var id = -1;
     var i, pid, parent;
     for (i = 0; i < layers.length; i++) {
@@ -2926,7 +3113,7 @@ function _zkSharedParent(layers) {
     return null;
 }
 
-function _zkTopLayer(layers) {
+function _mtTopLayer(layers) {
     var top = layers[0];
     var i;
     for (i = 1; i < layers.length; i++) {
@@ -2935,20 +3122,20 @@ function _zkTopLayer(layers) {
     return top;
 }
 
-function _zkOneParent(layer, t, classic) {
+function _mtOneParent(layer, t, classic) {
     var comp = layer.containingComp;
-    var world = _zkToComp(layer, _zkNow(layer.anchorPoint, t), t);
+    var world = _mtToComp(layer, _mtNow(layer.anchorPoint, t), t);
     var nl = comp.layers.addNull();
     var parent = null;
     var local;
-    nl.name = _zkUniqueName(comp, layer.name + " Null");
+    nl.name = _mtUniqueName(comp, layer.name + " Null");
     nl.comment = "zwissknife-parent";
     nl.label = 2;
     nl.anchorPoint.setValue(classic ? [0, 0] : [50, 50]);
     try { parent = layer.parent; } catch (e) {}
     if (parent) {
         nl.parent = parent;
-        local = _zkFromComp(parent, world, t);
+        local = _mtFromComp(parent, world, t);
         nl.position.setValue([local[0], local[1]]);
     } else {
         nl.position.setValue([world[0], world[1]]);
@@ -2958,8 +3145,8 @@ function _zkOneParent(layer, t, classic) {
     return nl;
 }
 
-function _zkParent(alt, shift) {
-    var layers = _zkLayers();
+function _mtParent(alt, shift) {
+    var layers = _mtLayers();
     var comp = layers[0].containingComp;
     var t = comp.time;
     var i, nl, center, parent, local, pos, made;
@@ -2967,7 +3154,7 @@ function _zkParent(alt, shift) {
         made = [];
         for (i = 0; i < layers.length; i++) {
             if (layers[i].locked) continue;
-            made.push(_zkOneParent(layers[i], t, alt));
+            made.push(_mtOneParent(layers[i], t, alt));
         }
         if (!made.length) throw new Error("Could not add nulls");
         for (i = 1; i <= comp.numLayers; i++) {
@@ -2978,22 +3165,22 @@ function _zkParent(alt, shift) {
         }
         return made.length + (made.length === 1 ? " null" : " nulls");
     }
-    center = _zkCenter(layers, t);
+    center = _mtCenter(layers, t);
     nl = comp.layers.addNull();
-    nl.name = _zkUniqueName(comp, "Parent");
+    nl.name = _mtUniqueName(comp, "Parent");
     nl.comment = "zwissknife-parent";
     nl.label = 2;
     nl.anchorPoint.setValue(alt ? [0, 0] : [50, 50]);
-    parent = _zkSharedParent(layers);
+    parent = _mtSharedParent(layers);
     if (parent) {
         nl.parent = parent;
-        local = _zkFromComp(parent, center, t);
+        local = _mtFromComp(parent, center, t);
         pos = [local[0], local[1]];
     } else {
         pos = center;
     }
     nl.position.setValue(pos);
-    try { nl.moveBefore(_zkTopLayer(layers)); } catch (eMv) {}
+    try { nl.moveBefore(_mtTopLayer(layers)); } catch (eMv) {}
     for (i = 0; i < layers.length; i++) {
         if (layers[i] === nl || layers[i].locked) continue;
         try { layers[i].parent = nl; } catch (eP) {}
@@ -3003,7 +3190,7 @@ function _zkParent(alt, shift) {
     return "Parent null, anchor in the middle";
 }
 
-function _zkSliderOn(layer, name, value) {
+function _mtSliderOn(layer, name, value) {
     var fx, slider;
     fx = layer.property("ADBE Effect Parade").addProperty("ADBE Slider Control");
     fx.name = name;
@@ -3013,25 +3200,25 @@ function _zkSliderOn(layer, name, value) {
     return fx;
 }
 
-function _zkLimbIndex(comp) {
+function _mtLimbIndex(comp) {
     var n = 1;
-    while (n < 300 && _zkFindLayer(comp, "Limb" + n + "_Base")) n++;
+    while (n < 300 && _mtFindLayer(comp, "Limb" + n + "_Base")) n++;
     return n;
 }
 
-function _zkLimbCheck(layer, name, on) {
+function _mtLimbCheck(layer, name, on) {
     var fx = layer.property("ADBE Effect Parade").addProperty("ADBE Checkbox Control");
     fx.name = name;
     fx.property("ADBE Checkbox Control-0001").setValue(on ? 1 : 0);
 }
 
-function _zkLimbColor(layer, name, color) {
+function _mtLimbColor(layer, name, color) {
     var fx = layer.property("ADBE Effect Parade").addProperty("ADBE Color Control");
     fx.name = name;
     fx.property("ADBE Color Control-0001").setValue(color);
 }
 
-function _zkLimbShape(comp, name, pos, guide) {
+function _mtLimbShape(comp, name, pos, guide) {
     var layer = comp.layers.addShape();
     layer.name = name;
     layer.label = 3;
@@ -3043,18 +3230,18 @@ function _zkLimbShape(comp, name, pos, guide) {
     return layer;
 }
 
-function _zkLimbContents(layer, groupName) {
+function _mtLimbContents(layer, groupName) {
     return layer.property("ADBE Root Vectors Group").property(groupName).property("ADBE Vectors Group");
 }
 
-function _zkLimbCircle(layer, groupName, size, filled) {
+function _mtLimbCircle(layer, groupName, size, filled) {
     var group = layer.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
     var inner, ell, paint;
     group.name = groupName;
-    inner = _zkLimbContents(layer, groupName);
+    inner = _mtLimbContents(layer, groupName);
     ell = inner.addProperty("ADBE Vector Shape - Ellipse");
     ell.property("ADBE Vector Ellipse Size").setValue([size, size]);
-    inner = _zkLimbContents(layer, groupName);
+    inner = _mtLimbContents(layer, groupName);
     if (filled) {
         paint = inner.addProperty("ADBE Vector Graphic - Fill");
         paint.property("ADBE Vector Fill Color").setValue([0, 0, 0, 1]);
@@ -3065,19 +3252,19 @@ function _zkLimbCircle(layer, groupName, size, filled) {
     }
 }
 
-function _zkLimbBar(layer, groupName, w, h) {
+function _mtLimbBar(layer, groupName, w, h) {
     var group = layer.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
     var inner, rect, fill;
     group.name = groupName;
-    inner = _zkLimbContents(layer, groupName);
+    inner = _mtLimbContents(layer, groupName);
     rect = inner.addProperty("ADBE Vector Shape - Rect");
     rect.property("ADBE Vector Rect Size").setValue([w, h]);
-    inner = _zkLimbContents(layer, groupName);
+    inner = _mtLimbContents(layer, groupName);
     fill = inner.addProperty("ADBE Vector Graphic - Fill");
     fill.property("ADBE Vector Fill Color").setValue([0, 0, 0, 1]);
 }
 
-function _zkLimbPaint(layer, colorExpr) {
+function _mtLimbPaint(layer, colorExpr) {
     var root = layer.property("ADBE Root Vectors Group");
     var i, j, group, inner, p, paint;
     for (i = 1; i <= root.numProperties; i++) {
@@ -3094,21 +3281,21 @@ function _zkLimbPaint(layer, colorExpr) {
     }
 }
 
-function _zkLimbRingSize(layer, sizeExpr) {
-    var ell = _zkLimbContents(layer, "Ring").property("ADBE Vector Shape - Ellipse");
+function _mtLimbRingSize(layer, sizeExpr) {
+    var ell = _mtLimbContents(layer, "Ring").property("ADBE Vector Shape - Ellipse");
     ell.property("ADBE Vector Ellipse Size").expression = sizeExpr;
 }
 
-function _zkLimbDrop(made) {
+function _mtLimbDrop(made) {
     var i;
     for (i = made.length - 1; i >= 0; i--) {
         try { made[i].remove(); } catch (eRm) {}
     }
 }
 
-function _zkLimb() {
-    var comp = _zkComp();
-    var layers = _zkSelected(comp);
+function _mtLimb() {
+    var comp = _mtComp();
+    var layers = _mtSelected(comp);
     var t = comp.time;
     var made = [];
     var id, center, half, limbLen;
@@ -3117,12 +3304,12 @@ function _zkLimb() {
     var curve, inner, pathGroup, path, stroke, sh, i;
     var colorExpr, sizeExpr, pathExpr, midExpr, rotExpr, stretchExpr;
     try {
-        if (layers.length) center = _zkCenter(layers, t);
+        if (layers.length) center = _mtCenter(layers, t);
         else center = [comp.width / 2, comp.height / 2];
         limbLen = 480;
         if (limbLen > comp.height * 0.7) limbLen = Math.round(comp.height * 0.5);
         half = limbLen / 2;
-        id = _zkLimbIndex(comp);
+        id = _mtLimbIndex(comp);
         botName = "Limb" + id + "_bot_1";
         topName = "Limb" + id + "_top_1";
         midName = "Limb" + id + "_mid_1";
@@ -3130,28 +3317,28 @@ function _zkLimb() {
         topRotName = "Limb" + id + "_top_Rotation_1";
         baseName = "Limb" + id + "_Base";
 
-        bot = _zkLimbShape(comp, botName, [center[0], center[1] + half], true);
+        bot = _mtLimbShape(comp, botName, [center[0], center[1] + half], true);
         made.push(bot);
-        top = _zkLimbShape(comp, topName, [center[0], center[1] - half], true);
+        top = _mtLimbShape(comp, topName, [center[0], center[1] - half], true);
         made.push(top);
-        mid = _zkLimbShape(comp, midName, [center[0], center[1]], true);
+        mid = _mtLimbShape(comp, midName, [center[0], center[1]], true);
         made.push(mid);
-        botRot = _zkLimbShape(comp, botRotName, [center[0], center[1] + half], true);
+        botRot = _mtLimbShape(comp, botRotName, [center[0], center[1] + half], true);
         made.push(botRot);
-        topRot = _zkLimbShape(comp, topRotName, [center[0], center[1] - half], true);
+        topRot = _mtLimbShape(comp, topRotName, [center[0], center[1] - half], true);
         made.push(topRot);
-        base = _zkLimbShape(comp, baseName, [center[0], center[1]], false);
+        base = _mtLimbShape(comp, baseName, [center[0], center[1]], false);
         made.push(base);
 
         _skApplyCompact(bot, "limb.ffx", "Pseudo/ZKLimb", "Limb");
         _skSetCompact(_skFindMatch(bot, "Pseudo/ZKLimb"), "Pseudo/ZKLimb", "0001", limbLen);
-        _zkLimbCircle(bot, "Ring", 120, false);
-        _zkLimbCircle(bot, "Inner", 30, false);
-        _zkLimbCircle(bot, "Dot", 15, true);
-        _zkLimbCircle(top, "Ring", 120, false);
-        _zkLimbCircle(top, "Dot", 15, true);
-        _zkLimbCircle(mid, "Ring", 30, false);
-        _zkLimbCircle(mid, "Dot", 15, true);
+        _mtLimbCircle(bot, "Ring", 120, false);
+        _mtLimbCircle(bot, "Inner", 30, false);
+        _mtLimbCircle(bot, "Dot", 15, true);
+        _mtLimbCircle(top, "Ring", 120, false);
+        _mtLimbCircle(top, "Dot", 15, true);
+        _mtLimbCircle(mid, "Ring", 30, false);
+        _mtLimbCircle(mid, "Dot", 15, true);
 
         botRot.parent = bot;
         botRot.position.setValue([0, 0]);
@@ -3159,14 +3346,14 @@ function _zkLimb() {
         topRot.position.setValue([0, 0]);
         _skApplyCompact(botRot, "limb-rot.ffx", "Pseudo/ZKLimbRot", "Limb Rotation");
         _skApplyCompact(topRot, "limb-rot.ffx", "Pseudo/ZKLimbRot", "Limb Rotation");
-        _zkLimbBar(botRot, "Bar H", 60, 3);
-        _zkLimbBar(botRot, "Bar V", 3, 60);
-        _zkLimbBar(topRot, "Bar H", 60, 3);
-        _zkLimbBar(topRot, "Bar V", 3, 60);
+        _mtLimbBar(botRot, "Bar H", 60, 3);
+        _mtLimbBar(botRot, "Bar V", 3, 60);
+        _mtLimbBar(topRot, "Bar H", 60, 3);
+        _mtLimbBar(topRot, "Bar V", 3, 60);
 
         curve = base.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
         curve.name = "Curve";
-        inner = _zkLimbContents(base, "Curve");
+        inner = _mtLimbContents(base, "Curve");
         pathGroup = inner.addProperty("ADBE Vector Shape - Group");
         pathGroup.name = "Line";
         path = pathGroup.property("ADBE Vector Shape");
@@ -3176,7 +3363,7 @@ function _zkLimb() {
         sh.outTangents = [[0, 0], [0, 0], [0, 0]];
         sh.closed = false;
         path.setValue(sh);
-        inner = _zkLimbContents(base, "Curve");
+        inner = _mtLimbContents(base, "Curve");
         stroke = inner.addProperty("ADBE Vector Graphic - Stroke");
         stroke.property("ADBE Vector Stroke Color").setValue([1, 1, 1, 1]);
         stroke.property("ADBE Vector Stroke Width").setValue(8);
@@ -3184,18 +3371,18 @@ function _zkLimb() {
         try { stroke.property("ADBE Vector Stroke Line Join").setValue(1); } catch (eJoin) {}
         _skApplyCompact(base, "limb-draw.ffx", "Pseudo/ZKLimbDraw", "Limb Draw");
 
-        colorExpr = _skFxOrExpr("thisComp.layer(" + _zkQuote(botName) + ")", "Limb", "Control Color", "Control Color", "Color") + ";";
-        sizeExpr = "var s = " + _skFxOrExpr("thisComp.layer(" + _zkQuote(botName) + ")", "Limb", "Size") + "; [s, s];";
-        _zkLimbPaint(bot, colorExpr);
-        _zkLimbPaint(top, colorExpr);
-        _zkLimbPaint(mid, colorExpr);
-        _zkLimbPaint(botRot, colorExpr);
-        _zkLimbPaint(topRot, colorExpr);
-        _zkLimbRingSize(bot, sizeExpr);
-        _zkLimbRingSize(top, sizeExpr);
+        colorExpr = _skFxOrExpr("thisComp.layer(" + _mtQuote(botName) + ")", "Limb", "Control Color", "Control Color", "Color") + ";";
+        sizeExpr = "var s = " + _skFxOrExpr("thisComp.layer(" + _mtQuote(botName) + ")", "Limb", "Size") + "; [s, s];";
+        _mtLimbPaint(bot, colorExpr);
+        _mtLimbPaint(top, colorExpr);
+        _mtLimbPaint(mid, colorExpr);
+        _mtLimbPaint(botRot, colorExpr);
+        _mtLimbPaint(topRot, colorExpr);
+        _mtLimbRingSize(bot, sizeExpr);
+        _mtLimbRingSize(top, sizeExpr);
 
-        pathExpr = "var topL = thisComp.layer(" + _zkQuote(topName) + ");\n" +
-            "var botL = thisComp.layer(" + _zkQuote(botName) + ");\n" +
+        pathExpr = "var topL = thisComp.layer(" + _mtQuote(topName) + ");\n" +
+            "var botL = thisComp.layer(" + _mtQuote(botName) + ");\n" +
             "var len = Math.max(" + _skFxOrExpr("botL", "Limb", "Limb Length") + ", 0.001);\n" +
             "var along = " + _skFxOrExpr("botL", "Limb", "Mid") + " / 100;\n" +
             "var realism = " + _skFxOrExpr("botL", "Limb", "Realism") + " / 50;\n" +
@@ -3213,21 +3400,21 @@ function _zkLimb() {
             "var mid = a + d * along + [s * bow, -c * bow];\n" +
             "var handle = [c * bend, s * bend];\n" +
             "createPath([thisLayer.fromComp(a), thisLayer.fromComp(mid), thisLayer.fromComp(b)], [[0, 0], -handle, [0, 0]], [[0, 0], handle, [0, 0]], false);";
-        path = _zkLimbContents(base, "Curve").property("Line").property("ADBE Vector Shape");
+        path = _mtLimbContents(base, "Curve").property("Line").property("ADBE Vector Shape");
         path.expression = pathExpr;
-        stroke = _zkLimbContents(base, "Curve").property("ADBE Vector Graphic - Stroke");
+        stroke = _mtLimbContents(base, "Curve").property("ADBE Vector Graphic - Stroke");
         stroke.property("ADBE Vector Stroke Color").expression = _skFxOrExpr("", "Limb Draw", "Color", "Color", "Color") + ";";
         stroke.property("ADBE Vector Stroke Width").expression = _skFxOrExpr("", "Limb Draw", "Width") + ";";
 
-        midExpr = "var baseL = thisComp.layer(" + _zkQuote(baseName) + ");\n" +
-            "var botL = thisComp.layer(" + _zkQuote(botName) + ");\n" +
+        midExpr = "var baseL = thisComp.layer(" + _mtQuote(baseName) + ");\n" +
+            "var botL = thisComp.layer(" + _mtQuote(botName) + ");\n" +
             "var curve = baseL.content(\"Curve\").content(\"Line\").path;\n" +
             "baseL.toComp(curve.pointOnPath(" + _skFxOrExpr("botL", "Limb", "Mid") + " / 100, time));";
         mid.position.expression = midExpr;
 
         rotExpr = "if (" + _skFxOrExpr("", "Limb Rotation", "Auto Rotation", "Auto Rotation", "Checkbox") + " < 1) value;\n" +
             "else {\n" +
-            "var baseL = thisComp.layer(" + _zkQuote(baseName) + ");\n" +
+            "var baseL = thisComp.layer(" + _mtQuote(baseName) + ");\n" +
             "var curve = baseL.content(\"Curve\").content(\"Line\").path;\n" +
             "var tng = curve.tangentOnPath(PCT, time);\n" +
             "var ang = radiansToDegrees(Math.atan2(tng[1], tng[0]));\n" +
@@ -3240,8 +3427,8 @@ function _zkLimb() {
         topRot.rotation.expression = rotExpr.replace("PCT", "0.08");
         stretchExpr = "if (" + _skFxOrExpr("", "Limb Rotation", "Stretch", "Stretch", "Checkbox") + " < 1) value;\n" +
             "else {\n" +
-            "var midL = thisComp.layer(" + _zkQuote(midName) + ");\n" +
-            "var botL = thisComp.layer(" + _zkQuote(botName) + ");\n" +
+            "var midL = thisComp.layer(" + _mtQuote(midName) + ");\n" +
+            "var botL = thisComp.layer(" + _mtQuote(botName) + ");\n" +
             "var len = " + _skFxOrExpr("botL", "Limb", "Limb Length") + ";\n" +
             "if (len < 1) len = 1;\n" +
             "var here = thisLayer.toComp(thisLayer.anchorPoint);\n" +
@@ -3264,12 +3451,12 @@ function _zkLimb() {
         try { bot.selected = true; } catch (eOn) {}
         return "Limb " + id + ". Drag the top and bottom circles. Length and bend are on the bottom circle";
     } catch (eBuild) {
-        _zkLimbDrop(made);
+        _mtLimbDrop(made);
         throw eBuild;
     }
 }
 
-function _zkSnapIndex(v) {
+function _mtSnapIndex(v) {
     var steps = [0, 0.25, 0.5, 0.75, 1];
     var i, d, best, bestD;
     best = -1;
@@ -3285,32 +3472,32 @@ function _zkSnapIndex(v) {
     return best;
 }
 
-function _zkFracPair(ax, ay, left, top, w, h) {
+function _mtFracPair(ax, ay, left, top, w, h) {
     var ix, iy;
     if (!(w > 0.5) || !(h > 0.5)) return null;
-    ix = _zkSnapIndex((ax - left) / w);
-    iy = _zkSnapIndex((ay - top) / h);
+    ix = _mtSnapIndex((ax - left) / w);
+    iy = _mtSnapIndex((ay - top) / h);
     if (ix < 0 || iy < 0) return null;
     return [ix, iy];
 }
 
-function _zkLayerFrac(layer, t) {
+function _mtLayerFrac(layer, t) {
     var rect, cur;
     try { rect = layer.sourceRectAtTime(t, false); } catch (e) { return null; }
     if (!rect) return null;
-    cur = _zkNow(layer.anchorPoint, t);
+    cur = _mtNow(layer.anchorPoint, t);
     if (!cur) return null;
-    return _zkFracPair(cur[0], cur[1], rect.left, rect.top, rect.width, rect.height);
+    return _mtFracPair(cur[0], cur[1], rect.left, rect.top, rect.width, rect.height);
 }
 
-function _zkGroupFrac(group, t) {
+function _mtGroupFrac(group, t) {
     var b, cur, tr;
-    b = _zkGroupLocalBounds(group, t);
+    b = _mtGroupLocalBounds(group, t);
     if (!b || !b.ok) return null;
     tr = group.property("ADBE Vector Transform Group");
-    cur = _zkNow(tr.property("ADBE Vector Anchor"), t);
+    cur = _mtNow(tr.property("ADBE Vector Anchor"), t);
     if (!cur) return null;
-    return _zkFracPair(cur[0], cur[1], b.minx, b.miny, b.maxx - b.minx, b.maxy - b.miny);
+    return _mtFracPair(cur[0], cur[1], b.minx, b.miny, b.maxx - b.minx, b.maxy - b.miny);
 }
 
 function swissAnchorPeek() {
@@ -3320,22 +3507,22 @@ function swissAnchorPeek() {
         if (!app.project) return '{"ok":true}';
         comp = app.project.activeItem;
         if (!(comp instanceof CompItem)) return '{"ok":true}';
-        layers = _zkSelected(comp);
+        layers = _mtSelected(comp);
         if (!layers.length) return '{"ok":true}';
         fx = -1;
         fy = -1;
         for (i = 0; i < layers.length; i++) {
             layer = layers[i];
-            groups = _zkAnchorTargets(layer);
+            groups = _mtAnchorTargets(layer);
             if (groups.length) {
                 for (j = 0; j < groups.length; j++) {
-                    pair = _zkGroupFrac(groups[j], comp.time);
+                    pair = _mtGroupFrac(groups[j], comp.time);
                     if (!pair) return '{"ok":true}';
                     if (fx < 0) { fx = pair[0]; fy = pair[1]; }
                     else if (fx !== pair[0] || fy !== pair[1]) return '{"ok":true}';
                 }
             } else {
-                pair = _zkLayerFrac(layer, comp.time);
+                pair = _mtLayerFrac(layer, comp.time);
                 if (!pair) return '{"ok":true}';
                 if (fx < 0) { fx = pair[0]; fy = pair[1]; }
                 else if (fx !== pair[0] || fy !== pair[1]) return '{"ok":true}';
@@ -3351,11 +3538,11 @@ function swissAnchorPeek() {
 function swissAnchor(fx, fy) {
     fx = Number(fx);
     fy = Number(fy);
-    if (fx !== fx || fy !== fy) return _zkFail("Bad anchor");
-    return _zkRun("Anchor", function () { return _zkAnchor(fx, fy); });
+    if (fx !== fx || fy !== fy) return _mtFail("Bad anchor");
+    return _mtRun("Anchor", function () { return _mtAnchor(fx, fy); });
 }
 
-var _zkRemapExpr = [
+var _mtRemapExpr = [
     "action = thisLayer.source.layer('Control');",
     "",
     "n = 0;",
@@ -3387,12 +3574,12 @@ var _zkRemapExpr = [
     "}"
 ].join("\n");
 
-function _zkRemapLayer(layer) {
+function _mtRemapLayer(layer) {
     var can = false;
     var prop = null;
     try { can = !!(layer && layer.canSetTimeRemapEnabled); } catch (eCan) { can = false; }
     if (!can) return false;
-    _zkUnlocked(layer, function () {
+    _mtUnlocked(layer, function () {
         try {
             if (!layer.timeRemapEnabled) layer.timeRemapEnabled = true;
         } catch (eOn) {
@@ -3400,25 +3587,25 @@ function _zkRemapLayer(layer) {
         }
         try { prop = layer.property("ADBE Time Remapping"); } catch (eProp) { prop = null; }
         if (!prop) throw new Error("No time remap");
-        prop.expression = _zkRemapExpr;
+        prop.expression = _mtRemapExpr;
         try { prop.expressionEnabled = true; } catch (eExpr) {}
     });
     return true;
 }
 
-function _zkRemap() {
-    var layers = _zkLayers();
+function _mtRemap() {
+    var layers = _mtLayers();
     var done = 0;
     var i;
     for (i = 0; i < layers.length; i++) {
-        if (_zkRemapLayer(layers[i])) done++;
+        if (_mtRemapLayer(layers[i])) done++;
     }
     if (!done) throw new Error("Select a layer that can take time remap");
     if (done === 1) return "Time remap";
     return "Time remap on " + done + " layers";
 }
 
-var _zkTiltExpr = [
+var _mtTiltExpr = [
     "maxTilt = " + (typeof _skFxOrExpr === "function" ? _skFxOrExpr("", "Tilt", "maxTilt") : "effect(\"maxTilt\")(\"Slider\")") + ";",
     "sensitivity = " + (typeof _skFxOrExpr === "function" ? _skFxOrExpr("", "Tilt", "sensitivity") : "effect(\"sensitivity\")(\"Slider\")") + ";",
     "smoothTime = " + (typeof _skFxOrExpr === "function" ? _skFxOrExpr("", "Tilt", "smoothTime") : "effect(\"smoothTime\")(\"Slider\")") + ";",
@@ -3442,14 +3629,14 @@ var _zkTiltExpr = [
     "value + smoothTilt;"
 ].join("\n");
 
-var _zkTiltSliders = [
+var _mtTiltSliders = [
     ["maxTilt", 20],
     ["sensitivity", 0.04],
     ["smoothTime", 0.15],
     ["samples", 8]
 ];
 
-function _zkTiltSlider(layer, name, value) {
+function _mtTiltSlider(layer, name, value) {
     var parade = null;
     var i, fx, slider;
     try { parade = layer.property("ADBE Effect Parade"); } catch (eParade) { parade = null; }
@@ -3470,7 +3657,7 @@ function _zkTiltSlider(layer, name, value) {
     return true;
 }
 
-function _zkTiltLayer(layer) {
+function _mtTiltLayer(layer) {
     var prop = null;
     var group = null;
     var i;
@@ -3479,27 +3666,27 @@ function _zkTiltLayer(layer) {
         try { prop = group.property("ADBE Rotate Z"); } catch (eRot) { prop = null; }
     }
     if (!prop) return false;
-    _zkUnlocked(layer, function () {
+    _mtUnlocked(layer, function () {
         _skApplyCompact(layer, "tilt.ffx", "Pseudo/ZKTilt", "Tilt");
-        prop.expression = _zkTiltExpr;
+        prop.expression = _mtTiltExpr;
         try { prop.expressionEnabled = true; } catch (eExpr) {}
     });
     return true;
 }
 
-function _zkTilt() {
-    var layers = _zkLayers();
+function _mtTilt() {
+    var layers = _mtLayers();
     var done = 0;
     var i;
     for (i = 0; i < layers.length; i++) {
-        if (_zkTiltLayer(layers[i])) done++;
+        if (_mtTiltLayer(layers[i])) done++;
     }
     if (!done) throw new Error("Select a layer with Rotation");
     if (done === 1) return "Tilt";
     return "Tilt on " + done + " layers";
 }
 
-var _zkPulseExpr = [
+var _mtPulseExpr = [
     "amp = thisComp.layer(\"Audio Amplitude\").effect(\"Both Channels\")(\"Slider\");",
     "minA = " + (typeof _skFxOrExpr === "function" ? _skFxOrExpr("", "Pulse", "minA") : "effect(\"minA\")(\"Slider\")") + ";",
     "maxA = " + (typeof _skFxOrExpr === "function" ? _skFxOrExpr("", "Pulse", "maxA") : "effect(\"maxA\")(\"Slider\")") + ";",
@@ -3508,12 +3695,12 @@ var _zkPulseExpr = [
     "[s, s]"
 ].join("\n");
 
-var _zkPulseSliders = [
+var _mtPulseSliders = [
     ["minA", 5],
     ["maxA", 30]
 ];
 
-function _zkPulseLayer(layer) {
+function _mtPulseLayer(layer) {
     var prop = null;
     var group = null;
     var i;
@@ -3522,27 +3709,27 @@ function _zkPulseLayer(layer) {
         try { prop = group.property("ADBE Scale"); } catch (eScale) { prop = null; }
     }
     if (!prop) return false;
-    _zkUnlocked(layer, function () {
+    _mtUnlocked(layer, function () {
         _skApplyCompact(layer, "pulse.ffx", "Pseudo/ZKPulse", "Pulse");
-        prop.expression = _zkPulseExpr;
+        prop.expression = _mtPulseExpr;
         try { prop.expressionEnabled = true; } catch (eExpr) {}
     });
     return true;
 }
 
-function _zkPulse() {
-    var layers = _zkLayers();
+function _mtPulse() {
+    var layers = _mtLayers();
     var done = 0;
     var i;
     for (i = 0; i < layers.length; i++) {
-        if (_zkPulseLayer(layers[i])) done++;
+        if (_mtPulseLayer(layers[i])) done++;
     }
     if (!done) throw new Error("Select a layer with Scale");
     if (done === 1) return "Pulse";
     return "Pulse on " + done + " layers";
 }
 
-var _zkCounterExpr = [
+var _mtCounterExpr = [
     "function pad(num, w) {",
     "  var s = String(Math.floor(Math.abs(num)));",
     "  while (s.length < w) s = \"0\" + s;",
@@ -3599,12 +3786,12 @@ var _zkCounterExpr = [
     "var mode, base, dec, thou, tPick, dPick, n, counter, kOn;",
     "try {",
     "  counter = effect(\"Counter\");",
-    "  mode = counter(\"Pseudo/ZKSwissCountPt-0001\");",
-    "  base = counter(\"Pseudo/ZKSwissCountPt-0002\")[0];",
-    "  dec = Math.max(0, Math.min(6, Math.round(counter(\"Pseudo/ZKSwissCountPt-0003\"))));",
-    "  thou = counter(\"Pseudo/ZKSwissCountPt-0004\") == 1;",
-    "  tPick = counter(\"Pseudo/ZKSwissCountPt-0005\");",
-    "  dPick = counter(\"Pseudo/ZKSwissCountPt-0006\");",
+    "  mode = counter(\"Pseudo/ZKCountPt-0001\");",
+    "  base = counter(\"Pseudo/ZKCountPt-0002\")[0];",
+    "  dec = Math.max(0, Math.min(6, Math.round(counter(\"Pseudo/ZKCountPt-0003\"))));",
+    "  thou = counter(\"Pseudo/ZKCountPt-0004\") == 1;",
+    "  tPick = counter(\"Pseudo/ZKCountPt-0005\");",
+    "  dPick = counter(\"Pseudo/ZKCountPt-0006\");",
     "} catch (eOld) {",
     "  mode = effect(\"Mode\")(\"Menu\");",
     "  base = effect(\"Number\")(1)[0];",
@@ -3643,7 +3830,7 @@ var _zkCounterExpr = [
     "catch (e) { try { style.setText(shown); } catch (e2) { shown; } }"
 ].join("\n");
 
-function _zkDropdown(layer, name, items, value) {
+function _mtDropdown(layer, name, items, value) {
     var parade = layer.property("ADBE Effect Parade");
     var fx = null;
     var idx = 0;
@@ -3658,7 +3845,7 @@ function _zkDropdown(layer, name, items, value) {
     try { menu.setPropertyParameters(items); } catch (eSet) {
         throw new Error("Dropdown controls need After Effects 2020 or newer");
     }
-    fx = _zkFindEffect(layer, "Dropdown Menu Control") || _zkFindEffect(layer, name);
+    fx = _mtFindEffect(layer, "Dropdown Menu Control") || _mtFindEffect(layer, name);
     if (!fx) {
         try { fx = parade.property(parade.numProperties); } catch (eLast) { fx = null; }
     }
@@ -3672,12 +3859,12 @@ function _zkDropdown(layer, name, items, value) {
     return fx;
 }
 
-function _zkEnsureDropdown(layer, name, items, value) {
-    if (_zkFindEffect(layer, name)) return;
-    _zkDropdown(layer, name, items, value);
+function _mtEnsureDropdown(layer, name, items, value) {
+    if (_mtFindEffect(layer, name)) return;
+    _mtDropdown(layer, name, items, value);
 }
 
-function _zkCheck(layer, name, value) {
+function _mtCheck(layer, name, value) {
     var parade = layer.property("ADBE Effect Parade");
     var fx = null;
     try { fx = parade.addProperty("ADBE Checkbox Control"); } catch (eAdd) { fx = null; }
@@ -3687,12 +3874,12 @@ function _zkCheck(layer, name, value) {
     return fx;
 }
 
-function _zkEnsureK(layer) {
-    if (_zkFindEffect(layer, "K")) return;
-    _zkCheck(layer, "K", 0);
+function _mtEnsureK(layer) {
+    if (_mtFindEffect(layer, "K")) return;
+    _mtCheck(layer, "K", 0);
 }
 
-function _zkPoint(layer, name, x, y) {
+function _mtPoint(layer, name, x, y) {
     var parade = layer.property("ADBE Effect Parade");
     var fx = null;
     var idx = 0;
@@ -3707,18 +3894,18 @@ function _zkPoint(layer, name, x, y) {
     return fx;
 }
 
-function _zkTextProp(layer) {
+function _mtTextProp(layer) {
     return layer.property("ADBE Text Properties").property("ADBE Text Document");
 }
 
-var _ZK_HOST = "";
+var _MT_HOST = "";
 try {
-    if (typeof $ !== "undefined" && $.fileName) _ZK_HOST = new File($.fileName).parent.fsName;
-} catch (eMtHost) { _ZK_HOST = ""; }
+    if (typeof $ !== "undefined" && $.fileName) _MT_HOST = new File($.fileName).parent.fsName;
+} catch (eMtHost) { _MT_HOST = ""; }
 
-var _ZK_COUNTER_MATCH = "Pseudo/ZKSwissCountPt";
+var _MT_COUNTER_MATCH = "Pseudo/ZKCountPt";
 
-function _zkFindMatch(layer, match) {
+function _mtFindMatch(layer, match) {
     var parade = null;
     var i, fx;
     try { parade = layer.property("ADBE Effect Parade"); } catch (e) { parade = null; }
@@ -3730,9 +3917,9 @@ function _zkFindMatch(layer, match) {
     return null;
 }
 
-function _zkCounterPresetFile() {
+function _mtCounterPresetFile() {
     var file = null;
-    if (_ZK_HOST) file = new File(_ZK_HOST + "/counter.ffx");
+    if (_MT_HOST) file = new File(_MT_HOST + "/counter.ffx");
     if (!file || !file.exists) {
         try { file = new File(new File($.fileName).parent.fsName + "/counter.ffx"); } catch (eFile) { file = null; }
     }
@@ -3740,7 +3927,7 @@ function _zkCounterPresetFile() {
     return file;
 }
 
-function _zkSelectOnly(comp, layer) {
+function _mtSelectOnly(comp, layer) {
     var i;
     for (i = 1; i <= comp.numLayers; i++) {
         try { comp.layer(i).selected = false; } catch (eOff) {}
@@ -3748,19 +3935,19 @@ function _zkSelectOnly(comp, layer) {
     try { layer.selected = true; } catch (eOn) {}
 }
 
-function _zkApplyCounter(layer) {
+function _mtApplyCounter(layer) {
     var fx;
-    _zkSelectOnly(layer.containingComp, layer);
-    layer.applyPreset(_zkCounterPresetFile());
-    fx = _zkFindMatch(layer, _ZK_COUNTER_MATCH);
+    _mtSelectOnly(layer.containingComp, layer);
+    layer.applyPreset(_mtCounterPresetFile());
+    fx = _mtFindMatch(layer, _MT_COUNTER_MATCH);
     if (!fx) throw new Error("Could not add Counter");
     try { fx.name = "Counter"; } catch (eName) {}
-    try { fx.property(_ZK_COUNTER_MATCH + "-0002").setValue([1000, 0]); } catch (eNum) {}
-    _zkEnsureK(layer);
+    try { fx.property(_MT_COUNTER_MATCH + "-0002").setValue([1000, 0]); } catch (eNum) {}
+    _mtEnsureK(layer);
     return fx;
 }
 
-function _zkFindEffect(layer, name) {
+function _mtFindEffect(layer, name) {
     var parade = null;
     var i, fx, n;
     try { parade = layer.Effects; } catch (eFxg) { parade = null; }
@@ -3776,33 +3963,33 @@ function _zkFindEffect(layer, name) {
     return null;
 }
 
-function _zkIsCounter(layer) {
+function _mtIsCounter(layer) {
     try {
         if (!layer || !layer.property("ADBE Text Properties")) return false;
     } catch (eText) { return false; }
-    if (_zkFindMatch(layer, _ZK_COUNTER_MATCH)) return true;
-    if (!_zkFindEffect(layer, "Number") || !_zkFindEffect(layer, "Mode")) return false;
+    if (_mtFindMatch(layer, _MT_COUNTER_MATCH)) return true;
+    if (!_mtFindEffect(layer, "Number") || !_mtFindEffect(layer, "Mode")) return false;
     return true;
 }
 
-function _zkOwnCounter() {
-    var sel = _zkSelected(_zkComp());
+function _mtOwnCounter() {
+    var sel = _mtSelected(_mtComp());
     if (sel.length !== 1) return null;
-    if (!_zkIsCounter(sel[0])) return null;
+    if (!_mtIsCounter(sel[0])) return null;
     return sel[0];
 }
 
-function _zkCompCounters(comp) {
+function _mtCompCounters(comp) {
     var out = [];
     var i;
     for (i = 1; i <= comp.numLayers; i++) {
-        if (_zkIsCounter(comp.layer(i))) out.push(comp.layer(i));
+        if (_mtIsCounter(comp.layer(i))) out.push(comp.layer(i));
     }
     return out;
 }
 
-function _zkCounterWrite(layer, str) {
-    var prop = _zkTextProp(layer);
+function _mtCounterWrite(layer, str) {
+    var prop = _mtTextProp(layer);
     var doc = prop.value;
     doc.text = str;
     try { doc.tracking = 0; } catch (eTrack) {}
@@ -3811,7 +3998,7 @@ function _zkCounterWrite(layer, str) {
     prop.setValue(doc);
 }
 
-function _zkCounterWhen(layer) {
+function _mtCounterWhen(layer) {
     var t = 0;
     try { t = layer.containingComp.time; } catch (e) {}
     try {
@@ -3820,26 +4007,26 @@ function _zkCounterWhen(layer) {
     return t;
 }
 
-function _zkCounterRect(layer) {
+function _mtCounterRect(layer) {
     var r = null;
-    try { r = layer.sourceRectAtTime(_zkCounterWhen(layer), false); } catch (e) { r = null; }
+    try { r = layer.sourceRectAtTime(_mtCounterWhen(layer), false); } catch (e) { r = null; }
     if (r && r.width > 0) return r;
     try { r = layer.sourceRectAtTime(0, false); } catch (e2) { r = null; }
     return r;
 }
 
-function _zkCounterWidth(layer) {
-    var r = _zkCounterRect(layer);
+function _mtCounterWidth(layer) {
+    var r = _mtCounterRect(layer);
     var w = 0;
     try { if (r) w = r.width; } catch (e) {}
     return w > 0 ? w : 0;
 }
 
-function _zkJsQuote(s) {
+function _mtJsQuote(s) {
     return String(s).replace(/\\/g, "\\\\").replace(/"/g, "\\\"");
 }
 
-function _zkCounterAlphabet(layer) {
+function _mtCounterAlphabet(layer) {
     var raw = "{n}";
     var spot, extra, alphabet, i, ch;
     try { if (layer.comment) raw = String(layer.comment); } catch (e) {}
@@ -3856,7 +4043,7 @@ function _zkCounterAlphabet(layer) {
     return alphabet;
 }
 
-function _zkMeasureEm(ch, size, widthOf) {
+function _mtMeasureEm(ch, size, widthOf) {
     var px = 0;
     var em = 0;
     if (ch >= "0" && ch <= "9") px = widthOf(ch + ch) - widthOf(ch);
@@ -3866,7 +4053,7 @@ function _zkMeasureEm(ch, size, widthOf) {
     return em > 0 ? em : 0;
 }
 
-function _zkEm(px, size) {
+function _mtEm(px, size) {
     if (!(size > 0)) return 0;
     return Math.round(px / size * 1000);
 }
@@ -3876,25 +4063,25 @@ function _zkEm(px, size) {
 // Tracking cannot do this: the gap between two digits is not the left digit's
 // own pad. The expression must not call sourceRect: that relayouts every
 // character and is what froze the comp.
-function _zkCounterMetrics(layer) {
+function _mtCounterMetrics(layer) {
     var cache = {};
     var alphabet, size, midY, rect, i, ch, adv, advs, lefts, rights, cell, keys, n, size100, mid100, inkL, inkR;
     function widthOf(str) {
         if (cache.hasOwnProperty(str)) return cache[str];
-        _zkCounterWrite(layer, str);
-        var w = _zkCounterWidth(layer);
+        _mtCounterWrite(layer, str);
+        var w = _mtCounterWidth(layer);
         cache[str] = w;
         return w;
     }
-    _zkCounterWrite(layer, "0");
+    _mtCounterWrite(layer, "0");
     size = 96;
     midY = -34;
-    try { size = _zkTextProp(layer).value.fontSize; } catch (eSize) {}
+    try { size = _mtTextProp(layer).value.fontSize; } catch (eSize) {}
     if (!(size > 0)) size = 96;
-    rect = _zkCounterRect(layer);
+    rect = _mtCounterRect(layer);
     if (rect && rect.height > 0) midY = rect.top + rect.height / 2;
     cache["0"] = (rect && rect.width > 0) ? rect.width : 0;
-    alphabet = _zkCounterAlphabet(layer);
+    alphabet = _mtCounterAlphabet(layer);
     advs = [];
     lefts = [];
     rights = [];
@@ -3902,16 +4089,16 @@ function _zkCounterMetrics(layer) {
     cell = 0;
     for (i = 0; i < alphabet.length; i++) {
         ch = alphabet.charAt(i);
-        _zkCounterWrite(layer, ch);
-        rect = _zkCounterRect(layer);
+        _mtCounterWrite(layer, ch);
+        rect = _mtCounterRect(layer);
         inkL = 0;
         inkR = 0;
         if (rect) {
-            inkL = _zkEm(rect.left, size);
-            inkR = _zkEm(rect.left + rect.width, size);
+            inkL = _mtEm(rect.left, size);
+            inkR = _mtEm(rect.left + rect.width, size);
             cache[ch] = rect.width > 0 ? rect.width : 0;
         }
-        adv = _zkMeasureEm(ch, size, widthOf);
+        adv = _mtMeasureEm(ch, size, widthOf);
         keys += ch;
         advs.push(adv);
         lefts.push(inkL);
@@ -3923,7 +4110,7 @@ function _zkCounterMetrics(layer) {
         ch = keys.charAt(n);
         if (ch >= "0" && ch <= "9" && !(advs[n] > 0)) advs[n] = cell;
     }
-    _zkCounterWrite(layer, "{n}");
+    _mtCounterWrite(layer, "{n}");
     size100 = Math.round(size * 100);
     if (!(size100 > 0)) size100 = 9600;
     mid100 = Math.round(midY * 100);
@@ -3935,17 +4122,17 @@ function _zkCounterMetrics(layer) {
         cell: cell,
         size100: size100,
         mid100: mid100,
-        font: _zkLiveFont(layer)
+        font: _mtLiveFont(layer)
     };
 }
 
-function _zkLiveFont(layer) {
+function _mtLiveFont(layer) {
     var font = "";
-    try { font = String(_zkTextProp(layer).value.font || ""); } catch (e) { font = ""; }
+    try { font = String(_mtTextProp(layer).value.font || ""); } catch (e) { font = ""; }
     return font;
 }
 
-function _zkBakedFont(layer) {
+function _mtBakedFont(layer) {
     var expr = "";
     var mark = "var fontName = \"";
     var at, rest, end;
@@ -3960,15 +4147,15 @@ function _zkBakedFont(layer) {
     return rest.substring(0, end);
 }
 
-function _zkSlotExprs(metrics) {
+function _mtSlotExprs(metrics) {
     var head = [
-        "var fontName = \"" + _zkJsQuote(metrics.font || "") + "\";",
+        "var fontName = \"" + _mtJsQuote(metrics.font || "") + "\";",
         "var scale = 1;",
-        "try { scale = effect(\"Counter\")(\"Pseudo/ZKSwissCountPt-0008\") / 100; } catch (e) { try { scale = effect(\"Cell\")(1) / 100; } catch (e2) {} }",
+        "try { scale = effect(\"Counter\")(\"Pseudo/ZKCountPt-0008\") / 100; } catch (e) { try { scale = effect(\"Cell\")(1) / 100; } catch (e2) {} }",
         "if (!(scale > 0)) scale = 0;",
         "var cell = " + metrics.cell + " * scale;",
         "var pad = 160 * scale;",
-        "var keys = \"" + _zkJsQuote(metrics.keys) + "\";",
+        "var keys = \"" + _mtJsQuote(metrics.keys) + "\";",
         "var advs = [" + metrics.advs.join(",") + "];"
     ];
     var read = [
@@ -3999,11 +4186,11 @@ function _zkSlotExprs(metrics) {
     ]).join("\n");
     var ink = [
         "var scale = 1;",
-        "try { scale = effect(\"Counter\")(\"Pseudo/ZKSwissCountPt-0008\") / 100; } catch (e) { try { scale = effect(\"Cell\")(1) / 100; } catch (e2) {} }",
+        "try { scale = effect(\"Counter\")(\"Pseudo/ZKCountPt-0008\") / 100; } catch (e) { try { scale = effect(\"Cell\")(1) / 100; } catch (e2) {} }",
         "if (!(scale > 0)) scale = 0;",
         "var cell = " + metrics.cell + " * scale;",
         "var pad = 160 * scale;",
-        "var keys = \"" + _zkJsQuote(metrics.keys) + "\";",
+        "var keys = \"" + _mtJsQuote(metrics.keys) + "\";",
         "var advs = [" + metrics.advs.join(",") + "];",
         "var lefts = [" + metrics.lefts.join(",") + "];",
         "var rights = [" + metrics.rights.join(",") + "];",
@@ -4050,7 +4237,7 @@ function _zkSlotExprs(metrics) {
         "  w += (ch >= \"0\" && ch <= \"9\") ? cell : adv + pad;",
         "}",
         "var align = 2;",
-        "try { align = effect(\"Counter\")(\"Pseudo/ZKSwissCountPt-0007\"); } catch (eA) { try { align = effect(\"Align\")(1); } catch (eA2) {} }",
+        "try { align = effect(\"Counter\")(\"Pseudo/ZKCountPt-0007\"); } catch (eA) { try { align = effect(\"Align\")(1); } catch (eA2) {} }",
         "var span = w / 1000 * fs;",
         "var x = span / 2;",
         "if (align == 1) x = 0;",
@@ -4063,32 +4250,32 @@ function _zkSlotExprs(metrics) {
     return { amount: amount, anchor: anchor, ink: ink };
 }
 
-function _zkIsSlotAnimator(name) {
+function _mtIsSlotAnimator(name) {
     return name === "Slots" || name === "Ink" || name === "Cell width" || name === "Cell align";
 }
 
-function _zkClearSlotAnimators(layer) {
+function _mtClearSlotAnimators(layer) {
     var animators = null;
     var i, a, name, left;
     try { animators = layer.property("ADBE Text Properties").property("ADBE Text Animators"); } catch (e) { return; }
     if (!animators) return;
     for (i = animators.numProperties; i >= 1; i--) {
         try { a = animators.property(i); name = a.name; } catch (eA) { continue; }
-        if (_zkIsSlotAnimator(name)) {
+        if (_mtIsSlotAnimator(name)) {
             try { a.remove(); } catch (eR) {}
         }
     }
     left = 0;
     for (i = 1; i <= animators.numProperties; i++) {
         try { name = animators.property(i).name; } catch (eN) { name = ""; }
-        if (_zkIsSlotAnimator(name)) left++;
+        if (_mtIsSlotAnimator(name)) left++;
     }
     // Measuring through a leftover animator bakes its own cell back into the
     // table, and every digit then looks the same width. Colons follow the font.
     if (left > 0) throw new Error("Could not clear the old digit slots");
 }
 
-function _zkAddSlots(layer, amountExpr) {
+function _mtAddSlots(layer, amountExpr) {
     var animators = layer.property("ADBE Text Properties").property("ADBE Text Animators");
     var animator = animators.addProperty("ADBE Text Animator");
     var selectors, s, sel, amount, props, tracking;
@@ -4108,7 +4295,7 @@ function _zkAddSlots(layer, amountExpr) {
     tracking.setValue(1000);
 }
 
-function _zkAddInk(layer, amountExpr) {
+function _mtAddInk(layer, amountExpr) {
     var animators = layer.property("ADBE Text Properties").property("ADBE Text Animators");
     var animator = animators.addProperty("ADBE Text Animator");
     var selectors, s, sel, amount, props, pos;
@@ -4129,18 +4316,18 @@ function _zkAddInk(layer, amountExpr) {
     pos.setValue([1000, 0, 0]);
 }
 
-function _zkApplySlots(layer, metrics) {
-    var exprs = _zkSlotExprs(metrics);
+function _mtApplySlots(layer, metrics) {
+    var exprs = _mtSlotExprs(metrics);
     var anchor = layer.property("ADBE Transform Group").property("ADBE Anchor Point");
-    _zkClearSlotAnimators(layer);
+    _mtClearSlotAnimators(layer);
     // Tracking pads the gap from both digits, so mixed numbers still drifted.
     // One position animator places every glyph on the cell from its own origin.
-    _zkAddInk(layer, exprs.ink);
+    _mtAddInk(layer, exprs.ink);
     anchor.expression = exprs.anchor;
     try { anchor.expressionEnabled = true; } catch (e) {}
 }
 
-function _zkCounterFont(doc) {
+function _mtCounterFont(doc) {
     var fonts = ["Inter-Bold", "InterBold", "Inter-BoldMT"];
     var i;
     for (i = 0; i < fonts.length; i++) {
@@ -4149,14 +4336,14 @@ function _zkCounterFont(doc) {
     try { doc.font = "ArialMT"; } catch (eFont) {}
 }
 
-function _zkCounterPaint(layer) {
+function _mtCounterPaint(layer) {
     var prop = layer.property("ADBE Text Properties").property("ADBE Text Document");
     var doc = prop.value;
     doc.fontSize = 96;
     doc.applyFill = true;
     doc.fillColor = [1, 1, 1];
     doc.tracking = 0;
-    _zkCounterFont(doc);
+    _mtCounterFont(doc);
     try { doc.justification = ParagraphJustification.LEFT_JUSTIFY; } catch (eJust) {}
     try { prop.setValue(doc); } catch (eSet) {
         doc = prop.value;
@@ -4168,24 +4355,24 @@ function _zkCounterPaint(layer) {
     }
 }
 
-function _zkCounterRefit(layer) {
-    var prop = _zkTextProp(layer);
+function _mtCounterRefit(layer) {
+    var prop = _mtTextProp(layer);
     var metrics = null;
     try { prop.expressionEnabled = false; } catch (eOff) {}
     try {
-        _zkClearSlotAnimators(layer);
-        metrics = _zkCounterMetrics(layer);
-        if (!_zkFindMatch(layer, _ZK_COUNTER_MATCH)) {
-            _zkApplyCounter(layer);
+        _mtClearSlotAnimators(layer);
+        metrics = _mtCounterMetrics(layer);
+        if (!_mtFindMatch(layer, _MT_COUNTER_MATCH)) {
+            _mtApplyCounter(layer);
         } else {
-            _zkEnsureK(layer);
+            _mtEnsureK(layer);
         }
-        prop.expression = _zkCounterExpr;
+        prop.expression = _mtCounterExpr;
         try { prop.expressionEnabled = true; } catch (eOn) {}
-        _zkApplySlots(layer, metrics);
+        _mtApplySlots(layer, metrics);
     } catch (e) {
         try {
-            prop.expression = _zkCounterExpr;
+            prop.expression = _mtCounterExpr;
             prop.expressionEnabled = true;
         } catch (eBack) {}
         throw e;
@@ -4193,8 +4380,8 @@ function _zkCounterRefit(layer) {
     return "Counter refit. Digits share one cell. Align pins the number: Left, Center or Right.";
 }
 
-function _zkCounterCreate() {
-    var comp = _zkComp();
+function _mtCounterCreate() {
+    var comp = _mtComp();
     var layer = null;
     var prop = null;
     var metrics = null;
@@ -4203,13 +4390,13 @@ function _zkCounterCreate() {
         layer = comp.layers.addText("{n}");
         layer.name = "Counter";
         try { layer.comment = "{n}"; } catch (eNote) {}
-        _zkCounterPaint(layer);
+        _mtCounterPaint(layer);
         layer.property("ADBE Transform Group").property("ADBE Position").setValue([comp.width / 2, comp.height / 2]);
-        _zkApplyCounter(layer);
-        metrics = _zkCounterMetrics(layer);
-        _zkApplySlots(layer, metrics);
-        prop = _zkTextProp(layer);
-        prop.expression = _zkCounterExpr;
+        _mtApplyCounter(layer);
+        metrics = _mtCounterMetrics(layer);
+        _mtApplySlots(layer, metrics);
+        prop = _mtTextProp(layer);
+        prop.expression = _mtCounterExpr;
         try { prop.expressionEnabled = true; } catch (eOn) {}
         try { layer.moveToBeginning(); } catch (eMove) {}
         for (i = 1; i <= comp.numLayers; i++) {
@@ -4223,65 +4410,65 @@ function _zkCounterCreate() {
     return "Counter. First field of Number is the value, the second stays 0. Digits share one cell. Align pins Left, Center or Right. Click Counter again to refresh widths, no selection needed. Alt-click makes another. Symbols go in the comment around {n}";
 }
 
-var _zkFontSyncing = false;
-var _zkFontPending = {};
+var _mtFontSyncing = false;
+var _mtFontPending = {};
 
 function swissCounterSync() {
     var comp = null;
     var todo = [];
     var i, layer, live, baked, id, pend, now, result;
-    if (_zkFontSyncing) return _zkOk("");
+    if (_mtFontSyncing) return _mtOk("");
     try { comp = app.project.activeItem; } catch (e) { comp = null; }
-    if (!(comp instanceof CompItem)) return _zkOk("");
+    if (!(comp instanceof CompItem)) return _mtOk("");
     now = new Date().getTime();
     for (i = 1; i <= comp.numLayers; i++) {
         layer = comp.layer(i);
         try {
             if (!layer.property("ADBE Text Properties")) continue;
         } catch (eText) { continue; }
-        if (!_zkIsCounter(layer)) continue;
+        if (!_mtIsCounter(layer)) continue;
         try { id = layer.id; } catch (eId) { id = i; }
-        live = _zkLiveFont(layer);
-        baked = _zkBakedFont(layer);
+        live = _mtLiveFont(layer);
+        baked = _mtBakedFont(layer);
         if (!live || baked === live) {
-            _zkFontPending[id] = null;
+            _mtFontPending[id] = null;
             continue;
         }
         // The font menu previews every face it passes. Measure only after the
         // same face has stayed for a moment, so the menu is not torn down mid-pick.
-        pend = _zkFontPending[id];
+        pend = _mtFontPending[id];
         if (!pend || pend.font !== live) {
-            _zkFontPending[id] = { font: live, at: now };
+            _mtFontPending[id] = { font: live, at: now };
             continue;
         }
         if (now - pend.at < 2500) continue;
         todo.push(layer);
     }
-    if (!todo.length) return _zkOk("");
-    _zkFontSyncing = true;
+    if (!todo.length) return _mtOk("");
+    _mtFontSyncing = true;
     for (i = 0; i < todo.length; i++) {
         try { id = todo[i].id; } catch (eId2) { id = 0; }
-        _zkFontPending[id] = { font: _zkLiveFont(todo[i]), at: now };
+        _mtFontPending[id] = { font: _mtLiveFont(todo[i]), at: now };
     }
-    result = _zkRun("Counter", function () {
+    result = _mtRun("Counter", function () {
         var n;
-        for (n = 0; n < todo.length; n++) _zkCounterRefit(todo[n]);
+        for (n = 0; n < todo.length; n++) _mtCounterRefit(todo[n]);
         return "Counter refit for the new font.";
     });
-    _zkFontSyncing = false;
+    _mtFontSyncing = false;
     return result;
 }
 
-function _zkCounter(alt) {
+function _mtCounter(alt) {
     var existing = null;
     var counters = null;
     var i;
-    if (alt) return _zkCounterCreate();
-    existing = _zkOwnCounter();
-    if (existing) return _zkCounterRefit(existing);
-    counters = _zkCompCounters(_zkComp());
-    if (!counters.length) return _zkCounterCreate();
-    for (i = 0; i < counters.length; i++) _zkCounterRefit(counters[i]);
+    if (alt) return _mtCounterCreate();
+    existing = _mtOwnCounter();
+    if (existing) return _mtCounterRefit(existing);
+    counters = _mtCompCounters(_mtComp());
+    if (!counters.length) return _mtCounterCreate();
+    for (i = 0; i < counters.length; i++) _mtCounterRefit(counters[i]);
     if (counters.length === 1) return "Counter refit. Digits share one cell. Align pins the number: Left, Center or Right.";
     return counters.length + " counters refit. Digits share one cell. Align pins Left, Center or Right.";
 }
@@ -4292,35 +4479,35 @@ function swissTool(action, alt, shift) {
     shift = !!Number(shift);
     if (action === "selectPath" || action === "selectFill" || action === "selectStroke") {
         var kind = action === "selectPath" ? "path" : (action === "selectFill" ? "fill" : "stroke");
-        return _zkRun("Select", function () { return _zkSelect(kind, alt, shift); });
+        return _mtRun("Select", function () { return _mtSelect(kind, alt, shift); });
     }
-    if (action === "stroke") return _zkRun("Stroke", function () { return _zkToggleStroke(); });
-    if (action === "path") return _zkRun("Path", function () { return _zkSlider(alt); });
-    if (action === "pathPro") return _zkRun("PathPro", function () { return _zkPathPro(alt); });
+    if (action === "stroke") return _mtRun("Stroke", function () { return _mtToggleStroke(); });
+    if (action === "path") return _mtRun("Path", function () { return _mtSlider(alt); });
+    if (action === "pathPro") return _mtRun("Path+", function () { return _mtPathPro(alt); });
     if (action === "camRig") {
         try {
-            $.evalFile(new File((_ZK_HOST || new File($.fileName).parent.fsName) + "/camrig.jsx"));
+            $.evalFile(new File((_MT_HOST || new File($.fileName).parent.fsName) + "/camrig.jsx"));
         } catch (eCamLoad) {}
         if (!(typeof $ !== "undefined" && $.global && typeof $.global._crBuild === "function")) {
-            return _zkFail("CamRig is missing");
+            return _mtFail("CamRig is missing");
         }
-        return _zkRun("CamRig", function () { return $.global._crBuild(); });
+        return _mtRun("CamRig", function () { return $.global._crBuild(); });
     }
-    if (action === "vector") return _zkRun("Shapes", function () { return _zkShapesFromVector(alt, shift); });
-    if (action === "artboard") return _zkRun("Artboard", function () { return _zkArtboard(); });
-    if (action === "merge") return _zkRun("Merge", function () { return _zkMerge(alt); });
-    if (action === "extract") return _zkRun("Extract", function () { return _zkExtract(alt); });
-    if (action === "crop") return _zkRun("Crop", function () { return _zkCrop(); });
-    if (action === "parent") return _zkRun("Parent", function () { return _zkParent(alt, shift); });
-    if (action === "limb") return _zkRun("Limb", function () { return _zkLimb(); });
-    if (action === "remap") return _zkRun("Time remap", function () { return _zkRemap(); });
-    if (action === "tilt") return _zkRun("Tilt", function () { return _zkTilt(); });
-    if (action === "pulse") return _zkRun("Pulse", function () { return _zkPulse(); });
-    if (action === "counter") return _zkRun("Counter", function () { return _zkCounter(alt); });
-    return _zkFail("Unknown tool");
+    if (action === "vector") return _mtRun("Shapes", function () { return _mtShapesFromVector(alt, shift); });
+    if (action === "artboard") return _mtRun("Artboard", function () { return _mtArtboard(); });
+    if (action === "merge") return _mtRun("Merge", function () { return _mtMerge(alt); });
+    if (action === "extract") return _mtRun("Extract", function () { return _mtExtract(alt); });
+    if (action === "crop") return _mtRun("Crop", function () { return _mtCrop(); });
+    if (action === "parent") return _mtRun("Parent", function () { return _mtParent(alt, shift); });
+    if (action === "limb") return _mtRun("Limb", function () { return _mtLimb(); });
+    if (action === "remap") return _mtRun("Time remap", function () { return _mtRemap(); });
+    if (action === "tilt") return _mtRun("Tilt", function () { return _mtTilt(); });
+    if (action === "pulse") return _mtRun("Pulse", function () { return _mtPulse(); });
+    if (action === "counter") return _mtRun("Counter", function () { return _mtCounter(alt); });
+    return _mtFail("Unknown tool");
 }
 
-function _zkExprProp(layer, kind) {
+function _mtExprProp(layer, kind) {
     var group = null;
     var match = "";
     if (kind === "timeRemap") {
@@ -4339,7 +4526,7 @@ function _zkExprProp(layer, kind) {
     try { return group.property(match); } catch (eProp) { return null; }
 }
 
-function _zkSelectedExprProps(layer) {
+function _mtSelectedExprProps(layer) {
     var props = [];
     var out = [];
     var i, prop;
@@ -4354,7 +4541,7 @@ function _zkSelectedExprProps(layer) {
     return out;
 }
 
-function _zkWriteExpr(prop, expr) {
+function _mtWriteExpr(prop, expr) {
     if (!prop) return false;
     try {
         if (prop.canSetExpression === false) return false;
@@ -4365,7 +4552,7 @@ function _zkWriteExpr(prop, expr) {
 }
 
 function swissCustomExpr(raw) {
-    return _zkRun("Expression", function () {
+    return _mtRun("Expression", function () {
         var spec = {};
         var expr = "";
         var kind = "selected";
@@ -4377,15 +4564,15 @@ function swissCustomExpr(raw) {
         kind = String(spec.prop || "selected");
         name = String(spec.name || "Expression");
         if (!expr) throw new Error("Write an expression");
-        layers = _zkLayers();
+        layers = _mtLayers();
         for (i = 0; i < layers.length; i++) {
             wrote = false;
             if (kind === "selected") {
-                props = _zkSelectedExprProps(layers[i]);
+                props = _mtSelectedExprProps(layers[i]);
                 for (p = 0; p < props.length; p++) {
-                    if (_zkWriteExpr(props[p], expr)) wrote = true;
+                    if (_mtWriteExpr(props[p], expr)) wrote = true;
                 }
-            } else if (_zkWriteExpr(_zkExprProp(layers[i], kind), expr)) {
+            } else if (_mtWriteExpr(_mtExprProp(layers[i], kind), expr)) {
                 wrote = true;
             }
             if (wrote) done++;
@@ -4399,17 +4586,17 @@ function swissCustomExpr(raw) {
     });
 }
 
-function _zkParse(raw) {
+function _mtParse(raw) {
     if (raw == null || raw === "") return {};
     if (typeof raw === "object") return raw;
     try { return JSON.parse(String(raw)); } catch (e) { return {}; }
 }
 
-function _zkWordChar(ch) {
+function _mtWordChar(ch) {
     return /[A-Za-z0-9_]/.test(ch);
 }
 
-function _zkExprRewrite(text, search, repl, matchCase, notInside) {
+function _mtExprRewrite(text, search, repl, matchCase, notInside) {
     text = String(text || "");
     search = String(search || "");
     repl = String(repl == null ? "" : repl);
@@ -4422,8 +4609,8 @@ function _zkExprRewrite(text, search, repl, matchCase, notInside) {
     while (at <= hay.length - needle.length) {
         found = hay.indexOf(needle, at);
         if (found < 0) break;
-        before = found === 0 || !_zkWordChar(text.charAt(found - 1));
-        after = found + needle.length >= text.length || !_zkWordChar(text.charAt(found + needle.length));
+        before = found === 0 || !_mtWordChar(text.charAt(found - 1));
+        after = found + needle.length >= text.length || !_mtWordChar(text.charAt(found + needle.length));
         if (!notInside || (before && after)) {
             out += text.substring(at, found) + repl;
             at = found + needle.length;
@@ -4436,7 +4623,7 @@ function _zkExprRewrite(text, search, repl, matchCase, notInside) {
     return out;
 }
 
-function _zkPropExpr(prop) {
+function _mtPropExpr(prop) {
     var expr = "";
     try {
         if (!prop || !prop.canSetExpression) return "";
@@ -4445,7 +4632,7 @@ function _zkPropExpr(prop) {
     return expr;
 }
 
-function _zkExprState(prop) {
+function _mtExprState(prop) {
     var enabled = false;
     var err = "";
     try { enabled = !!prop.expressionEnabled; } catch (eOn) { enabled = false; }
@@ -4453,19 +4640,19 @@ function _zkExprState(prop) {
     return { enabled: enabled, error: err };
 }
 
-function _zkExprPasses(prop, filter) {
-    var expr = _zkPropExpr(prop);
+function _mtExprPasses(prop, filter) {
+    var expr = _mtPropExpr(prop);
     var state;
     if (!expr) return false;
     if (!filter || filter === "all") return true;
-    state = _zkExprState(prop);
+    state = _mtExprState(prop);
     if (filter === "enabled") return state.enabled;
     if (filter === "disabled") return !state.enabled;
     if (filter === "errors") return !!state.error;
     return true;
 }
 
-function _zkWalkExpr(group, path, visit) {
+function _mtWalkExpr(group, path, visit) {
     var n = 0;
     var i, prop, next;
     if (!group) return;
@@ -4474,17 +4661,17 @@ function _zkWalkExpr(group, path, visit) {
         visit(group, path);
         return;
     }
-    if (_zkPropExpr(group)) visit(group, path);
+    if (_mtPropExpr(group)) visit(group, path);
     for (i = 1; i <= n; i++) {
         try { prop = group.property(i); } catch (eP) { prop = null; }
         if (!prop) continue;
         next = path.slice(0);
         next.push(i);
-        _zkWalkExpr(prop, next, visit);
+        _mtWalkExpr(prop, next, visit);
     }
 }
 
-function _zkSelectedExprRoots(layer) {
+function _mtSelectedExprRoots(layer) {
     var props = [];
     var out = [];
     var i, prop;
@@ -4497,33 +4684,33 @@ function _zkSelectedExprRoots(layer) {
     return out;
 }
 
-function _zkClearExpr(prop) {
-    if (!_zkPropExpr(prop)) return false;
+function _mtClearExpr(prop) {
+    if (!_mtPropExpr(prop)) return false;
     try { prop.expression = ""; } catch (eClear) { return false; }
     return true;
 }
 
 function swissRemoveExpressions() {
-    return _zkRun("Remove Expressions", function () {
-        var comp = _zkComp();
-        var layers = _zkSelected(comp);
+    return _mtRun("Remove Expressions", function () {
+        var comp = _mtComp();
+        var layers = _mtSelected(comp);
         var i, p, roots, done = 0, propsHit = 0;
         if (!layers.length) throw new Error("Select layers in the timeline");
         for (i = 0; i < layers.length; i++) {
-            roots = _zkSelectedExprRoots(layers[i]);
+            roots = _mtSelectedExprRoots(layers[i]);
             (function (layer, chosen) {
-                _zkUnlocked(layer, function () {
+                _mtUnlocked(layer, function () {
                     var n = 0;
                     var r;
                     if (chosen.length) {
                         for (r = 0; r < chosen.length; r++) {
-                            _zkWalkExpr(chosen[r], [], function (prop) {
-                                if (_zkClearExpr(prop)) n++;
+                            _mtWalkExpr(chosen[r], [], function (prop) {
+                                if (_mtClearExpr(prop)) n++;
                             });
                         }
                     } else {
-                        _zkWalkExpr(layer, [], function (prop) {
-                            if (_zkClearExpr(prop)) n++;
+                        _mtWalkExpr(layer, [], function (prop) {
+                            if (_mtClearExpr(prop)) n++;
                         });
                     }
                     if (n) {
@@ -4539,7 +4726,7 @@ function swissRemoveExpressions() {
     });
 }
 
-function _zkCompById(id) {
+function _mtCompById(id) {
     var i, item;
     for (i = 1; i <= app.project.numItems; i++) {
         item = app.project.item(i);
@@ -4548,7 +4735,7 @@ function _zkCompById(id) {
     return null;
 }
 
-function _zkScopeComps(scope) {
+function _mtScopeComps(scope) {
     var out = [];
     var seen = {};
     var i, item, comp, sel;
@@ -4571,18 +4758,18 @@ function _zkScopeComps(scope) {
         if (!out.length) throw new Error("Select compositions in the Project panel");
         return out;
     }
-    comp = _zkComp();
+    comp = _mtComp();
     add(comp);
     return out;
 }
 
-function _zkEachScopeLayer(scope, fn) {
-    var comps = _zkScopeComps(scope);
+function _mtEachScopeLayer(scope, fn) {
+    var comps = _mtScopeComps(scope);
     var c, i, comp, layer, layers;
     for (c = 0; c < comps.length; c++) {
         comp = comps[c];
         if (scope === "layers" || scope === "props") {
-            layers = _zkSelected(comp);
+            layers = _mtSelected(comp);
             if (!layers.length) throw new Error("Select layers in the timeline");
             for (i = 0; i < layers.length; i++) fn(comp, layers[i]);
         } else {
@@ -4594,7 +4781,7 @@ function _zkEachScopeLayer(scope, fn) {
     }
 }
 
-function _zkCollectExprHits(spec, write) {
+function _mtCollectExprHits(spec, write) {
     var scope = String(spec.scope || "layers");
     var filter = String(spec.filter || "all");
     var search = String(spec.search || "");
@@ -4604,16 +4791,16 @@ function _zkCollectExprHits(spec, write) {
     var rows = [];
     var changed = 0;
     if (!search) throw new Error("Write the text to find");
-    _zkEachScopeLayer(scope, function (comp, layer) {
+    _mtEachScopeLayer(scope, function (comp, layer) {
         var roots = [];
         var r;
         function consider(prop, path) {
             var expr, next, state;
-            if (!_zkExprPasses(prop, filter)) return;
-            expr = _zkPropExpr(prop);
-            next = _zkExprRewrite(expr, search, repl, matchCase, notInside);
+            if (!_mtExprPasses(prop, filter)) return;
+            expr = _mtPropExpr(prop);
+            next = _mtExprRewrite(expr, search, repl, matchCase, notInside);
             if (next === expr) return;
-            state = _zkExprState(prop);
+            state = _mtExprState(prop);
             rows.push({
                 compId: comp.id,
                 compName: comp.name,
@@ -4627,43 +4814,43 @@ function _zkCollectExprHits(spec, write) {
                 error: !!state.error
             });
             if (write) {
-                _zkUnlocked(layer, function () {
+                _mtUnlocked(layer, function () {
                     prop.expression = next;
                 });
                 changed++;
             }
         }
         if (scope === "props") {
-            roots = _zkSelectedExprRoots(layer);
+            roots = _mtSelectedExprRoots(layer);
             if (!roots.length) return;
-            for (r = 0; r < roots.length; r++) _zkWalkExpr(roots[r], [], consider);
+            for (r = 0; r < roots.length; r++) _mtWalkExpr(roots[r], [], consider);
         } else {
-            _zkWalkExpr(layer, [], consider);
+            _mtWalkExpr(layer, [], consider);
         }
     });
     if (scope === "props" && !rows.length) {
         var any = false;
-        _zkEachScopeLayer("layers", function (comp, layer) {
-            if (_zkSelectedExprRoots(layer).length) any = true;
+        _mtEachScopeLayer("layers", function (comp, layer) {
+            if (_mtSelectedExprRoots(layer).length) any = true;
         });
         if (!any) throw new Error("Select properties in the timeline");
     }
     return { rows: rows, changed: changed };
 }
 
-function _zkExprRowsJson(rows) {
+function _mtExprRowsJson(rows) {
     var parts = [];
     var i, r;
     for (i = 0; i < rows.length; i++) {
         r = rows[i];
         parts.push("{" +
             '"compId":' + r.compId +
-            ',"compName":' + _zkEnc(r.compName) +
+            ',"compName":' + _mtEnc(r.compName) +
             ',"layerIndex":' + r.layerIndex +
-            ',"layerName":' + _zkEnc(r.layerName) +
-            ',"propName":' + _zkEnc(r.propName) +
-            ',"current":' + _zkEnc(r.current) +
-            ',"next":' + _zkEnc(r.next) +
+            ',"layerName":' + _mtEnc(r.layerName) +
+            ',"propName":' + _mtEnc(r.propName) +
+            ',"current":' + _mtEnc(r.current) +
+            ',"next":' + _mtEnc(r.next) +
             ',"enabled":' + (r.enabled ? "true" : "false") +
             ',"error":' + (r.error ? "true" : "false") +
             "}");
@@ -4673,17 +4860,17 @@ function _zkExprRowsJson(rows) {
 
 function swissFindReplacePreview(raw) {
     try {
-        if (!app.project) return _zkFail("Open a project");
-        var found = _zkCollectExprHits(_zkParse(raw), false);
-        return '{"ok":true,"rows":' + _zkExprRowsJson(found.rows) + ',"count":' + found.rows.length + "}";
+        if (!app.project) return _mtFail("Open a project");
+        var found = _mtCollectExprHits(_mtParse(raw), false);
+        return '{"ok":true,"rows":' + _mtExprRowsJson(found.rows) + ',"count":' + found.rows.length + "}";
     } catch (e) {
-        return _zkFail(_zkMsg(e));
+        return _mtFail(_mtMsg(e));
     }
 }
 
 function swissFindReplaceApply(raw) {
-    return _zkRun("Find and Replace Expressions", function () {
-        var found = _zkCollectExprHits(_zkParse(raw), true);
+    return _mtRun("Find and Replace Expressions", function () {
+        var found = _mtCollectExprHits(_mtParse(raw), true);
         if (!found.changed) throw new Error("No expressions to replace");
         if (found.changed === 1) return "Replaced in 1 expression";
         return "Replaced in " + found.changed + " expressions";

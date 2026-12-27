@@ -476,7 +476,7 @@ function _rlTraceChain(prop) {
         renamable = false;
         original = "";
         try { original = group.name; } catch (eName) { original = ""; }
-        temp = "zk-rail-probe-" + i;
+        temp = "railalm-probe-" + i;
         try {
             group.name = temp;
             renamable = group.name === temp;
@@ -502,20 +502,42 @@ function _rlParade(layer) {
     try { return layer.property("ADBE Effect Parade"); } catch (e) { return null; }
 }
 
+function _rlOldName(name) {
+    name = String(name || "");
+    if (name === "Rail") return "RailAlm";
+    if (name.indexOf("Rail ") === 0) return "RailAlm " + name.substring(5);
+    return "";
+}
+
 function _rlFindEffect(layer, name) {
     var fxGroup = _rlParade(layer);
     if (!fxGroup) return null;
-    var i, fx;
+    var i, fx, oldName = _rlOldName(name);
     for (i = 1; i <= fxGroup.numProperties; i++) {
         try { fx = fxGroup.property(i); } catch (e) { fx = null; }
         if (!fx) continue;
         if (fx.name === name) return fx;
+        if (oldName && fx.name === oldName) {
+            try { fx.name = name; } catch (eN) {}
+            return fx;
+        }
     }
     return null;
 }
 
 function _rlRenameRailProps(fx) {
-    return;
+    var i, prop, name, next;
+    if (!fx) return;
+    try { if (fx.name === "RailAlm") fx.name = "Rail"; } catch (eFx) {}
+    for (i = 1; i <= fx.numProperties; i++) {
+        try { prop = fx.property(i); } catch (eP) { prop = null; }
+        if (!prop) continue;
+        try { name = String(prop.name || ""); } catch (eN) { name = ""; }
+        if (name.indexOf("RailAlm ") === 0) {
+            next = "Rail " + name.substring(8);
+            try { prop.name = next; } catch (eR) {}
+        }
+    }
 }
 
 function _rlAddSlider(layer, name, initial) {
@@ -607,7 +629,7 @@ function _rlCountForeign(props) {
     var i, expr;
     for (i = 0; i < props.length; i++) {
         expr = _rlExpressionOf(props[i]);
-        if (expr && expr.indexOf(RAIL_MARK) === -1) n++;
+        if (expr && expr.indexOf(RAIL_MARK) === -1 && expr.indexOf("/* RailAlm */") === -1) n++;
     }
     return n;
 }
@@ -687,7 +709,7 @@ function _rlClearOurs(layer) {
 
 function _rlClearIfOurs(prop) {
     var expr = _rlExpressionOf(prop);
-    if (!expr || (expr.indexOf(RAIL_MARK) === -1)) return false;
+    if (!expr || (expr.indexOf(RAIL_MARK) === -1 && expr.indexOf("/* RailAlm */") === -1)) return false;
     try {
         prop.expression = "";
         return true;
@@ -729,8 +751,13 @@ function _rlBuildExpression(pathExpr, mode, base, axis) {
 function _rlExpressionBody() {
     return [
         "function fxValue(layer, name, fallback) {",
+        "var oldName = name.indexOf(\"Rail \") === 0 ? (\"RailAlm \" + name.substring(5)) : name;",
         "try { return layer.effect(\"Rail\")(name); } catch (e1) {}",
+        "try { return layer.effect(\"Rail\")(oldName); } catch (e2) {}",
+        "try { return layer.effect(\"RailAlm\")(name); } catch (e3) {}",
+        "try { return layer.effect(\"RailAlm\")(oldName); } catch (e4) {}",
         "try { return layer.effect(name)(1).value; } catch (e5) {}",
+        "try { return layer.effect(oldName)(1).value; } catch (e6) {}",
         "return fallback;",
         "}",
         "function is3D(layer) {",

@@ -11,6 +11,9 @@ Install ZwissKnife
 3. Fully quit After Effects and open it again.
 4. Window → Extensions → ZwissKnife
 
+The installer also copies the ZK Extrude effect into Adobe's plug-ins folder.
+After Effects must be restarted before ZK Extrude appears.
+
 The installer turns on loading of unsigned CEP panels and copies the panel into Adobe's extensions folder:
   Mac:     ~/Library/Application Support/Adobe/CEP/extensions/com.zwissknife
   Windows: %APPDATA%\Adobe\CEP\extensions\com.zwissknife
@@ -20,3 +23,9 @@ For development on Mac: bash install.sh --link — a link to this folder is used
 so edits show up after you restart the panel.
 
 Remove: uninstall.sh (Mac) or uninstall.bat (Windows).
+
+Emoji Pack (optional, one-time download):
+The Emoji panel uses Google Noto Emoji and Twemoji PNG assets (~105 MB).
+Click "Download Emoji Pack" inside the Emoji tab on first use (one-time download from
+GitHub Releases; works 100% offline afterward), or extract ZwissKnife-Emoji-Assets-v1.1.0.zip
+into guests/Emoji/assets/ inside the installed extension folder.

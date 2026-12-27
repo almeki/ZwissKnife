@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <script>
         (function () {
-            var known = { main: 1, layers: 1, markers: 1, grid: 1, zones: 1, loop: 1, wiggle: 1, spring: 1, rail: 1, tween: 1, fly: 1, align: 1, slider: 1, carousel: 1, hevc: 1, cards: 1, filter: 1, captions: 1, dup: 1, sound: 1 };
+            var known = { main: 1, layers: 1, markers: 1, grid: 1, zones: 1, loop: 1, wiggle: 1, spring: 1, rail: 1, tween: 1, fly: 1, align: 1, slider: 1, carousel: 1, hevc: 1, cards: 1, filter: 1, emoji: 1, captions: 1, dup: 1, sound: 1 };
             var id = "";
             var tool = "";
             var match;
@@ -13,7 +13,7 @@
             if (id.indexOf("com.zwissknife.") === 0) tool = id.slice("com.zwissknife.".length);
             if (tool === "panel") tool = "";
             if (!tool) {
-                match = /[?&]tool=(main|layers|markers|grid|zones|loop|wiggle|spring|rail|tween|fly|align|slider|carousel|hevc|cards|filter|captions|dup|sound|noodle|kangaroo|taxon)(?:&|$)/.exec(location.search || "");
+                match = /[?&]tool=(main|layers|markers|grid|zones|loop|wiggle|spring|rail|tween|fly|align|slider|carousel|hevc|cards|filter|emoji|captions|dup|sound|noodle|kangaroo|taxon)(?:&|$)/.exec(location.search || "");
                 if (match) tool = match[1];
             }
             if (tool === "noodle") tool = "spring";
@@ -25,7 +25,7 @@
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ZwissKnife</title>
-    <link rel="stylesheet" href="./css/styles.css?v=322" />
+    <link rel="stylesheet" href="./css/styles.css?v=341" />
     <link rel="stylesheet" href="./css/spring.css?v=9" />
     <link rel="stylesheet" href="./css/markers.css?v=8" />
     <link rel="stylesheet" href="./css/rail.css?v=25" />
@@ -53,6 +53,7 @@
         <button type="button" class="tab" data-tab="hevc" data-tip="Alpha HEVC">HEVC</button>
         <button type="button" class="tab" data-tab="cards" data-tip="Cards">Cards</button>
         <button type="button" class="tab" data-tab="filter" data-tip="Filter">Filter</button>
+        <button type="button" class="tab" data-tab="emoji" data-tip="Emoji">Emoji</button>
         <button type="button" class="tab" data-tab="captions" data-tip="Captions">Captions</button>
         <button type="button" class="tab" data-tab="dup" data-tip="Duplicator">Duplicator</button>
         <button type="button" class="tab" data-tab="sound" data-tip="PlugSound">Sound</button>
@@ -170,6 +171,9 @@
             </button>
             <button type="button" id="lksArrangeReset" class="lks-arrange-reset" data-tip="Put every button back">Reset</button>
             <button type="button" id="lksArrangeGap" class="lks-arrange-gap" data-tip="Add an empty block" aria-label="Add an empty block">+</button>
+            <button type="button" id="lksArrangeWide" class="lks-arrange-gap" data-tip="Add a column" aria-label="Add a column">›</button>
+            <button type="button" id="lksArrangeWideOff" class="lks-arrange-gap" data-tip="Remove the empty column" aria-label="Remove the empty column">‹</button>
+            <button type="button" id="lksArrangeDown" class="lks-arrange-gap" data-tip="Add a row" aria-label="Add a row">↓</button>
         </div>
         <div class="lks-top">
             <div class="anchor-grid" role="group" aria-label="Anchor point">
@@ -212,23 +216,23 @@
             <div class="layer-modes" id="layerModes">
                 <div class="tool-seg" role="group" aria-label="Layer time" data-lks="time" data-group="1" data-home="modes">
                 <button id="layerAlign" class="icon-btn" type="button" data-lks="align" data-home="modes" data-tip="To the playhead" aria-label="Move to current time">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="1.8" height="18"/><rect x="6.4" y="3.2" width="14" height="3"/><rect x="6.4" y="8" width="14" height="3"/><rect x="6.4" y="12.8" width="14" height="3"/><rect x="6.4" y="17.6" width="14" height="3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3.2" y="3" width="1.2" height="18"/><rect x="6.4" y="3.6" width="14" height="1.6"/><rect x="6.4" y="8.4" width="14" height="1.6"/><rect x="6.4" y="13.2" width="14" height="1.6"/><rect x="6.4" y="18" width="14" height="1.6"/></svg>
                 </button>
                 <button id="layerStagger" class="icon-btn" type="button" data-lks="stagger" data-home="modes" data-tip="Stagger down by Num" aria-label="Stagger from top">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.2" width="11.5" height="3"/><rect x="4.6" y="8" width="11.5" height="3"/><rect x="7.2" y="12.8" width="11.5" height="3"/><rect x="9.8" y="17.6" width="11.5" height="3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.6" width="11.5" height="1.6"/><rect x="4.6" y="8.4" width="11.5" height="1.6"/><rect x="7.2" y="13.2" width="11.5" height="1.6"/><rect x="9.8" y="18" width="11.5" height="1.6"/></svg>
                 </button>
                 <button id="layerStaggerUp" class="icon-btn" type="button" data-lks="staggerUp" data-home="modes" data-tip="Stagger up by Num" aria-label="Stagger from bottom">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9.8" y="3.2" width="11.5" height="3"/><rect x="7.2" y="8" width="11.5" height="3"/><rect x="4.6" y="12.8" width="11.5" height="3"/><rect x="2" y="17.6" width="11.5" height="3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="9.8" y="3.6" width="11.5" height="1.6"/><rect x="7.2" y="8.4" width="11.5" height="1.6"/><rect x="4.6" y="13.2" width="11.5" height="1.6"/><rect x="2" y="18" width="11.5" height="1.6"/></svg>
                 </button>
                 <button id="layerRandom" class="icon-btn" type="button" data-lks="random" data-home="modes" data-tip="Scatter within Num" aria-label="Scatter within Num">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.2" width="9" height="3"/><rect x="11" y="8" width="9" height="3"/><rect x="4" y="12.8" width="9" height="3"/><rect x="8" y="17.6" width="9" height="3"/></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3.6" width="9" height="1.6"/><rect x="11" y="8.4" width="9" height="1.6"/><rect x="4" y="13.2" width="9" height="1.6"/><rect x="8" y="18" width="9" height="1.6"/></svg>
                 </button>
                 </div>
                 <button id="layerLeft" class="icon-btn layer-nudge" type="button" data-lks="left" data-home="modes" data-tip="Earlier by Num" aria-label="Nudge earlier">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.2 6.2 8.4 12l5.8 5.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <button id="layerRight" class="icon-btn layer-nudge" type="button" data-lks="right" data-home="modes" data-tip="Later by Num" aria-label="Nudge later">
-                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9.8 6.2 15.6 12l-5.8 5.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
                 <button id="layerReverse" class="icon-btn" type="button" data-lks="reverse" data-home="modes" data-tip="Reverse order" aria-label="Reverse layer order">
                     <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M8.5 7.5v10" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M6.8 9.2 8.5 7.5 10.2 9.2M6.8 15.8 8.5 17.5 10.2 15.8" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 6.5h5M14.5 9.5h5M14.5 12.5h5M14.5 15.5h5M14.5 18.5h5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
@@ -262,11 +266,11 @@
                 </button>
             </div>
             <div id="lksVectorBreak" class="lks-six-break" aria-hidden="true"></div>
-            <button type="button" class="icon-btn" data-tool="vector" data-lks="vector" data-home="tools" data-tip="Vector shapes. Option: delete. Shift: artboards" aria-label="Shapes from vector">
+            <button type="button" class="icon-btn" data-tool="vector" data-lks="vector" data-home="tools" data-tip="Convert selected layers to shapes. Option: delete. Shift: artboards" aria-label="Convert selected layers to shapes">
                 <svg viewBox="0 0 38 37" fill="none" aria-hidden="true"><path d="M29.378 21.6584L31.6775 26.1642L36.6733 26.9588L33.0986 30.5381L33.8867 35.5349L29.378 33.2413L24.8693 35.5349L25.6574 30.5381L22.0827 26.9588L27.0785 26.1642L29.378 21.6584Z" fill="currentColor"/><path d="M21.7713 24.0274C22.0475 24.0274 22.2713 23.8036 22.2713 23.5274V19.0274C22.2713 18.7513 22.0475 18.5274 21.7713 18.5274C21.4952 18.5274 21.2713 18.7513 21.2713 19.0274V23.0274H17.2713C16.9952 23.0274 16.7713 23.2513 16.7713 23.5274C16.7713 23.8036 16.9952 24.0274 17.2713 24.0274H21.7713ZM15.0366 17.4998L21.4178 23.881L22.1249 23.1739L15.7437 16.7927L15.0366 17.4998Z" fill="var(--accent)"/><path d="M0.951172 0H9.38898L13.2243 3.83537V15.3415H0.951172V0Z" fill="currentColor"/><path d="M9.38904 0L13.2244 3.83537H9.38904V0Z" fill="#575757"/></svg>
             </button>
             <button type="button" class="icon-btn" data-tool="artboard" data-lks="artboard" data-home="tools" data-tip="Remove artboard" aria-label="Remove artboard">
-                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M1.15 3.85V1.15H3.85V2.28H2.28V3.85H1.15ZM7.15 1.15H11.35V2.28H7.15V1.15ZM13.65 1.15H17.85V2.28H13.65V1.15ZM23.85 8.55H22.72V16.45H23.85V8.55ZM23.85 21.15H22.72V22.72H21.15V23.85H23.85V21.15ZM17.85 23.85V22.72H13.65V23.85H17.85ZM11.35 23.85V22.72H7.15V23.85H11.35ZM3.85 23.85V22.72H2.28V21.15H1.15V23.85H3.85ZM1.15 16.45H2.28V8.55H1.15V16.45Z"/><path d="M18.7 1.45L22.7 5.45M22.7 1.45L18.7 5.45" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path d="M12.50 7.20 L13.96 11.34 L18.35 11.45 L14.86 14.12 L16.11 18.33 L12.50 15.83 L8.89 18.33 L10.14 14.12 L6.65 11.45 L11.04 11.34 Z" fill="currentColor"/></svg>
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" fill="currentColor" d="M1.15 3.85V1.15H3.85V2.28H2.28V3.85H1.15ZM7.15 1.15H11.35V2.28H7.15V1.15ZM13.65 1.15H17.35V2.28H13.65V1.15ZM23.85 8.55H22.72V16.45H23.85V8.55ZM23.85 21.15H22.72V22.72H21.15V23.85H23.85V21.15ZM17.85 23.85V22.72H13.65V23.85H17.85ZM11.35 23.85V22.72H7.15V23.85H11.35ZM3.85 23.85V22.72H2.28V21.15H1.15V23.85H3.85ZM1.15 16.45H2.28V8.55H1.15V16.45Z"/><path d="M20.15 1.15L23.85 4.85M23.85 1.15L20.15 4.85" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12.50 7.20 L13.96 11.34 L18.35 11.45 L14.86 14.12 L16.11 18.33 L12.50 15.83 L8.89 18.33 L10.14 14.12 L6.65 11.45 L11.04 11.34 Z" fill="currentColor"/></svg>
             </button>
             <button type="button" class="icon-btn" id="trimApply" data-lks="trim" data-home="tools" data-tip="Trim Paths" aria-label="Trim Paths Controller">
                 <svg viewBox="4.1 4.1 16.8 16.8" fill="none" aria-hidden="true"><path d="M14.5 5.5h5v14h-5" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15.5 11.5 7.5M10.5 15.5 6.5 7.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="11" cy="17" r="1.45" stroke="currentColor" stroke-width="1"/><circle cx="7" cy="17" r="1.45" stroke="currentColor" stroke-width="1"/></svg>
@@ -280,11 +284,17 @@
             <button type="button" class="icon-btn" data-tool="path" data-lks="path" data-home="tools" data-tip="Nulls on path. Option: count" aria-label="Slider to path">
                 <svg viewBox="0 0 14 15" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.7477 4.94685C7.98538 6.31702 6.0146 6.31702 5.25228 4.94685L4.28814 3.21394C5.08844 2.7595 6.01391 2.5 7 2.5C7.98608 2.5 8.91155 2.7595 9.71184 3.21393L8.7477 4.94685ZM10.0799 1.7122C9.15047 1.25611 8.10514 1 7 1C5.89485 1 4.84951 1.25611 3.9201 1.71221C4.058 0.786077 4.84506 0 5.90145 0L8.09853 0C9.15491 0 9.94197 0.78607 10.0799 1.7122ZM10.0799 1.7122C10.1411 2.1235 10.0743 2.56241 9.84624 2.97237L9.71184 3.21393C11.3768 4.15936 12.5 5.94851 12.5 8C12.5 11.0376 10.0376 13.5 7 13.5C3.96243 13.5 1.5 11.0376 1.5 8C1.5 5.94852 2.62318 4.15937 4.28814 3.21394L4.15374 2.97237C3.92565 2.56242 3.85886 2.1235 3.9201 1.71221C1.59831 2.85163 0 5.23916 0 8C0 11.866 3.13401 15 7 15C10.866 15 14 11.866 14 8C14 5.23915 12.4017 2.85161 10.0799 1.7122Z" fill="currentColor"/></svg>
             </button>
-            <button type="button" class="icon-btn" data-tool="pathPro" data-lks="pathPro" data-home="tools" data-tip="PathPro. Link to a mask or shape path. Option: unlink" aria-label="PathPro">
+            <button type="button" class="icon-btn" data-tool="pathPro" data-lks="pathPro" data-home="tools" data-tip="Path+. Link to a mask or shape path. Option: unlink" aria-label="Path+">
                 <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M10.667 18L6.667 14L10.667 7.333L4 11.333L0 7.333L18 0Z"/></svg>
             </button>
             <button type="button" class="icon-btn" data-tool="camRig" data-lks="camRig" data-home="tools" data-tip="CamRig" aria-label="CamRig">
                 <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.5 13.5h11v-3l4 2v-6l-4 2v-3h-11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 19.5l2-4h6l2 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 15.5V19.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="cardApply" data-lks="card" data-home="tools" data-tip="Card. Thickness and a back image. Cmd/Ctrl: last settings" aria-label="Card">
+                <svg viewBox="0 0 18 18" fill="currentColor" data-lks-vb="keep" aria-hidden="true"><g font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" text-anchor="middle"><text x="9" y="8.4" font-size="11.2" textLength="17.2" lengthAdjust="spacingAndGlyphs">VOL</text><text x="9" y="17.7" font-size="11.2" textLength="17.2" lengthAdjust="spacingAndGlyphs">UME</text></g></svg>
+            </button>
+            <button type="button" class="icon-btn" id="extrudeApply" data-lks="extrude" data-home="tools" data-tip="ZK Extrude" aria-label="ZK Extrude">
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><g fill="currentColor" opacity="0.26"><path d="M 4.25 0.35 L 11.28 0.35 L 11.28 2.38 L 6.39 2.38 L 6.39 6.01 L 10.35 6.01 L 10.35 7.93 L 6.39 7.93 L 6.39 12.05 L 11.28 12.05 L 11.28 14.08 L 4.25 14.08 Z"/><path d="M 0.35 3.92 L 7.38 3.92 L 11.28 0.35 L 4.25 0.35 Z"/><path d="M 7.38 3.92 L 7.38 5.95 L 11.28 2.38 L 11.28 0.35 Z"/><path d="M 7.38 5.95 L 2.49 5.95 L 6.39 2.38 L 11.28 2.38 Z"/><path d="M 2.49 5.95 L 2.49 9.58 L 6.39 6.01 L 6.39 2.38 Z"/><path d="M 2.49 9.58 L 6.45 9.58 L 10.35 6.01 L 6.39 6.01 Z"/><path d="M 6.45 9.58 L 6.45 11.50 L 10.35 7.93 L 10.35 6.01 Z"/><path d="M 6.45 11.50 L 2.49 11.50 L 6.39 7.93 L 10.35 7.93 Z"/><path d="M 2.49 11.50 L 2.49 15.62 L 6.39 12.05 L 6.39 7.93 Z"/><path d="M 2.49 15.62 L 7.38 15.62 L 11.28 12.05 L 6.39 12.05 Z"/><path d="M 7.38 15.62 L 7.38 17.65 L 11.28 14.08 L 11.28 12.05 Z"/><path d="M 7.38 17.65 L 0.35 17.65 L 4.25 14.08 L 11.28 14.08 Z"/><path d="M 0.35 17.65 L 0.35 3.92 L 4.25 0.35 L 4.25 14.08 Z"/><path d="M 11.99 4.91 L 13.64 4.91 L 14.74 8.26 L 15.84 4.91 L 17.49 4.91 L 15.62 9.47 L 17.65 14.08 L 15.95 14.08 L 14.74 10.68 L 13.53 14.08 L 11.83 14.08 L 13.86 9.47 Z"/><path d="M 8.09 8.48 L 9.74 8.48 L 13.64 4.91 L 11.99 4.91 Z"/><path d="M 9.74 8.48 L 10.84 11.83 L 14.74 8.26 L 13.64 4.91 Z"/><path d="M 10.84 11.83 L 11.94 8.48 L 15.84 4.91 L 14.74 8.26 Z"/><path d="M 11.94 8.48 L 13.59 8.48 L 17.49 4.91 L 15.84 4.91 Z"/><path d="M 13.59 8.48 L 11.72 13.04 L 15.62 9.47 L 17.49 4.91 Z"/><path d="M 11.72 13.04 L 13.75 17.65 L 17.65 14.08 L 15.62 9.47 Z"/><path d="M 13.75 17.65 L 12.05 17.65 L 15.95 14.08 L 17.65 14.08 Z"/><path d="M 12.05 17.65 L 10.84 14.24 L 14.74 10.68 L 15.95 14.08 Z"/><path d="M 10.84 14.24 L 9.63 17.65 L 13.53 14.08 L 14.74 10.68 Z"/><path d="M 9.63 17.65 L 7.93 17.65 L 11.83 14.08 L 13.53 14.08 Z"/><path d="M 7.93 17.65 L 9.96 13.04 L 13.86 9.47 L 11.83 14.08 Z"/><path d="M 9.96 13.04 L 8.09 8.48 L 11.99 4.91 L 13.86 9.47 Z"/></g><path d="M 0.35 3.92 L 7.38 3.92 L 7.38 5.95 L 2.49 5.95 L 2.49 9.58 L 6.45 9.58 L 6.45 11.50 L 2.49 11.50 L 2.49 15.62 L 7.38 15.62 L 7.38 17.65 L 0.35 17.65 Z" fill="currentColor"/><path d="M 8.09 8.48 L 9.74 8.48 L 10.84 11.83 L 11.94 8.48 L 13.59 8.48 L 11.72 13.04 L 13.75 17.65 L 12.05 17.65 L 10.84 14.24 L 9.63 17.65 L 7.93 17.65 L 9.96 13.04 Z" fill="currentColor"/></svg>
             </button>
             <button type="button" class="icon-btn" data-tool="crop" data-lks="crop" data-home="tools" data-tip="Crop to pixels" aria-label="Crop comp">
                 <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M13.0909 11.4545H14.7273V4.90909C14.7273 4.00909 13.9909 3.27273 13.0909 3.27273H6.54545V4.90909H13.0909V11.4545ZM4.90909 13.0909V0H3.27273V3.27273H0V4.90909H3.27273V13.0909C3.27273 13.9909 4.00909 14.7273 4.90909 14.7273H13.0909V18H14.7273V14.7273H18V13.0909H4.90909Z" fill="currentColor"/></svg>
@@ -387,7 +397,7 @@
                 <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M7.424 5.538v6.812M4.538 5.538h5.772" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.649 7.3v2.24h-2.24" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.31 7.982a5.027 5.027 0 0 1 5.748.967" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M7.362 17.7v-2.24H9.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.69 17.024a5.024 5.024 0 0 1-5.735-.973" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/><path d="M15.883 19.461h3.386M17.576 12.65v6.812M14.689 13.845V12.652h5.772v1.193" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <button type="button" class="icon-btn" data-text="split" data-tip="Split Text Object" aria-label="Split Text Object">
-                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M6.2 6.2v3.1M18.8 6.2v3.1M8.4 7.7h8.2M12.5 7.7v9.4M9.3 17.1h6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.7 6.7h5.15M4.7 6.7v1.35M9.85 6.7v1.35M7.28 6.7v7.85M5.85 14.55h2.85" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 4.35v13.7" stroke="currentColor" stroke-width="0.8" stroke-linecap="round"/><path d="M14.85 12.7h3.55" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><path d="M18.4 12.7A1.9 2.25 0 1 0 17.95 14.15" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
             </button>
             <button type="button" class="icon-btn" data-text="type" data-tip="Typewriter" aria-label="Typewriter">
                 <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.3 6.3h6.1M4.3 6.3v1.6M10.4 6.3v1.6M7.35 6.3v9.3M5.6 15.6h3.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.15 10.1 13.45 14.7 15.75 10.1M13.45 14.7 12.55 17.7" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><rect x="17.3" y="5.6" width="3.5" height="13.6" rx="0.7" fill="currentColor"/></svg>
@@ -399,10 +409,10 @@
                 <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M3.8 6.6h3.1M6.9 3.8v3.1M18.1 6.6h3.1M18.1 3.8v3.1M18.1 18.4h3.1M18.1 18.1v3.1M3.8 18.4h3.1M6.9 18.1v3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M10.1 5.1h4.8M10.1 19.9h4.8M5.1 10.2v4.6M19.9 10.2v4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8.8 9.2h7.4M8.8 9.2v1.45M16.2 9.2v1.45M12.5 9.2v6.4M10.6 15.6h3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <button type="button" class="icon-btn" data-text="wiggly" data-tip="Wiggly Text" aria-label="Wiggly Text">
-                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.95 10.87L11.62 6.44M5.95 10.87L6.87 12.05M11.62 6.44L12.55 7.62M8.79 8.65L14.45 15.90M12.87 17.14L16.03 14.67M13.39 6.58L15.36 5.04M15.66 8.36L17.63 6.82M16.83 11.00L18.80 9.46" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M9.55 6.55h5.9M9.55 6.55v1.45M15.45 6.55v1.45M12.5 6.55v10.15M10.8 16.7h3.4" stroke="currentColor" stroke-width="0.88" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.88 8.9c-.58.55-.58 1.3 0 1.85s.58 1.3 0 1.85-.58 1.3 0 1.85" stroke="currentColor" stroke-width="0.82" stroke-linecap="round"/><path d="M17.12 8.9c.58.55.58 1.3 0 1.85s-.58 1.3 0 1.85.58 1.3 0 1.85" stroke="currentColor" stroke-width="0.82" stroke-linecap="round"/></svg>
             </button>
             <button type="button" class="icon-btn" data-text="reveal" data-tip="Text Reveal" aria-label="Text Reveal">
-                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M4.4 7.2h6.1M4.4 10.1h5.3M4.4 13h6.1M4.4 15.9h5.3M4.4 18.8h6.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12.3 18.8 16.5 6.4 20.7 18.8M13.8 14.5h5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg viewBox="0 0 25 25" fill="none" aria-hidden="true"><path d="M5.58 7.3h4.16M5.58 10.15h3.56M5.58 13h4.16M5.58 15.85h3.56M5.58 18.7h4.16" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><path d="M11.4 18.7 14.58 6.7 17.76 18.7M12.48 14.55h4.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </button>
             <button type="button" class="icon-btn" data-text="highlight" data-tip="Highlight Text" aria-label="Highlight Text">
                 <svg viewBox="0 0 25 25" fill="currentColor" aria-hidden="true"><g transform="translate(1.15 0.01)"><path d="M14.1 10.72V4.97H3.97v15.05H14.1v-3.29a3.29 3.29 0 0 1-1.12-.9 3.39 3.39 0 0 1-.62-3.06A3.26 3.26 0 0 1 14.1 10.72Zm-1.75-.09a.75.75 0 0 1-.75-.75V9.1h-1.56v6.93h.78a.75.75 0 1 1 0 1.5H7.75a.75.75 0 0 1 0-1.5h.79V9.1H6.97v.78a.75.75 0 0 1-1.5 0V7.61H13.1v2.28a.75.75 0 0 1-.75.75Z"/><path d="M18.61 13.37a1.15 1.15 0 0 0 .03-.98 3.36 3.36 0 0 0-4.14-1.86 3.24 3.24 0 0 0-.4.19V12.6a1.75 1.75 0 0 1 .86-.64 2 2 0 0 1 .62-.1 1.82 1.82 0 0 1 1.47.74l-2.95.68v1.54l3.75-.86a1.14 1.14 0 0 0 .76-.59Z"/><path d="M15.49 17.04h.17a3.65 3.65 0 0 0 2.55-1.12.75.75 0 1 0-1.06-1.07 2.17 2.17 0 0 1-1.57.69 1.69 1.69 0 0 1-1.43-.66l-.05-.06v1.9a3.16 3.16 0 0 0 1.39.32Z"/></g></svg>
@@ -962,6 +972,7 @@
     <div id="tabHevc" class="tab-pane guest-pane" data-tab="hevc"></div>
     <div id="tabCards" class="tab-pane guest-pane" data-tab="cards"></div>
     <div id="tabFilter" class="tab-pane guest-pane" data-tab="filter"></div>
+    <div id="tabEmoji" class="tab-pane guest-pane" data-tab="emoji"></div>
     <div id="tabCaptions" class="tab-pane guest-pane" data-tab="captions"></div>
     <div id="tabDup" class="tab-pane guest-pane" data-tab="dup"></div>
     <div id="tabSound" class="tab-pane guest-pane" data-tab="sound"></div>
@@ -1023,13 +1034,16 @@
 <script src="./js/fly.js?v=1"></script>
 <script src="./js/zones.js?v=2"></script>
 <script src="./js/zones-panel.js?v=1"></script>
-<script src="./js/guests.js?v=12"></script>
+<script src="./js/guests.js?v=13"></script>
 <script src="./js/kit.js?v=14"></script>
 <script src="./js/anim.js?v=2"></script>
 <script src="./js/stroke.js?v=1"></script>
+<script src="./js/extrude.js?v=1"></script>
+<script src="./js/card-volume.js?v=9"></script>
+<script src="./js/card-btn.js?v=3"></script>
 <script src="./js/expr.js?v=7"></script>
 <script src="./js/text.js?v=5"></script>
-<script src="./js/main.js?v=205"></script>
+<script src="./js/main.js?v=228"></script>
 <script src="./js/tip.js?v=3"></script>
 </body>
 </html>

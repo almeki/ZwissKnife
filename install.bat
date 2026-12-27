@@ -42,7 +42,7 @@ if exist "%DEST%" (
 )
 
 echo Copying panel files...
-robocopy "%SRC%" "%DEST%" /E /NFL /NDL /NJH /NJS /NP /XD _research tests .git /XF install.bat uninstall.bat install.sh uninstall.sh INSTALL.txt .debug .DS_Store build-compact-ffx.py >nul
+robocopy "%SRC%" "%DEST%" /E /NFL /NDL /NJH /NJS /NP /XD _research _re tests .git /XF install.bat uninstall.bat install.sh uninstall.sh INSTALL.txt .debug .DS_Store build-compact-ffx.py >nul
 if errorlevel 8 (
     echo ERROR: copying failed. Check that you can write to:
     echo   %EXT_DIR%

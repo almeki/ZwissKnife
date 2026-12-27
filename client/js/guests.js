@@ -11,6 +11,7 @@
         hevc: { id: "hevc", bundle: "com.zwissknife.hevc", extId: "com.zwissknife.hevc.panel", folder: "Alpha HEVC" },
         cards: { id: "cards", bundle: "com.zwissknife.cards", extId: "com.zwissknife.cards.panel", folder: "Cards" },
         filter: { id: "filter", bundle: "com.zwissknife.filter", extId: "com.zwissknife.filter.panel", folder: "Filter" },
+        emoji: { id: "emoji", bundle: "com.zwissknife.emoji", extId: "com.zwissknife.emoji.panel", folder: "Emoji" },
         captions: { id: "captions", bundle: "com.zwissknife.captions", extId: "com.zwissknife.captions.panel", folder: "Captions" },
         dup: { id: "dup", bundle: "com.zwissknife.duplicator", extId: "com.zwissknife.duplicator.panel", folder: "Duplicator" },
         sound: { id: "sound", bundle: "com.zwissknife.plugsound", extId: "com.zwissknife.plugsound.panel", folder: "PlugSound" }
@@ -154,7 +155,7 @@
         if (spec.ownStore) spec.userData = guestStoreDir(spec.id);
         frame = document.createElement("iframe");
         frame.setAttribute("title", spec.folder);
-        frame.src = "guest.html?v=4";
+        frame.src = "guest.html?v=5";
         frame.addEventListener("load", function () {
             var child = frame.contentWindow;
             if (!child || !child.startGuest || child.__guestLive) return;

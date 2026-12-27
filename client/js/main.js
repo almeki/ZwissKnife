@@ -1937,7 +1937,7 @@
             d: d,
             "class": cls,
             fill: "none",
-            "stroke-width": "1.55",
+            "stroke-width": "1",
             "stroke-linecap": "round",
             "stroke-linejoin": "round"
         });
@@ -1962,8 +1962,9 @@
 
     function easeLinearIcon() {
         var svg = easeSvg();
-        easeStroke(svg, "M4.2 12.9 L21.5 2.9", "key-line");
-        easeEnds(svg);
+        easeStroke(svg, "M2.8 13 L23.2 3", "key-line");
+        easeDiamond(svg, 2.8, 13);
+        easeDiamond(svg, 23.2, 3);
         return svg;
     }
 
@@ -1985,7 +1986,7 @@
             d: d,
             "class": "key-line",
             fill: "none",
-            "stroke-width": "1",
+            "stroke-width": "0.7",
             "stroke-linecap": "round"
         });
     }
@@ -2907,8 +2908,8 @@
         time: ["align", "stagger", "staggerUp", "random"],
         link: ["fit", "transform", "send", "clear", "remove"],
         tools: ["stroke", "@strokes", "@selects", "vector", "artboard", "trim", "path", "crop", "limb", "parent"],
-        selects: ["selectFill", "selectStroke", "selectPath"],
-        strokes: ["merge", "extract"],
+        selects: ["selectStroke", "selectFill", "selectPath"],
+        strokes: ["extract", "merge"],
         vectors: ["vector", "artboard", "trim"],
         acts: ["@actions"],
         actions: ["duplicate", "counter"],
@@ -3478,51 +3479,24 @@
         var el;
         var n;
         var token;
-        var gap = 8;
-        var rowGap = lksRowGap();
+        var gap = lksRowGap();
+        var rowGap = gap;
+        var six = 33.67;
         var anchorSize;
         var modesSize;
         if (!row || !top || !lksLayers()) return;
-        // Button size is fixed. Measuring the row on screen picks up a stretch
-        // that happens during reload and then locks the buttons at that size.
-        for (i = 0; i < row.children.length; i++) {
-            el = row.children[i];
-            if (!el.classList || !el.classList.contains("tool-seg")) continue;
-            if (el.id === "exprRow" || el.id === "keyRow") continue;
-            if (el.classList.contains("is-empty")) continue;
-            n = 0;
-            for (c = 0; c < el.children.length; c++) {
-                if (!el.children[c].classList || !el.children[c].classList.contains("icon-btn")) continue;
-                n++;
-            }
-            if (!n) continue;
-            width += n * 26 + 2;
-            segs++;
-        }
-        // Vector, artboard and trim are single buttons now. Width stays the old grouped row.
-        for (i = 0; i < row.children.length; i++) {
-            el = row.children[i];
-            if (!el.getAttribute) continue;
-            token = el.getAttribute("data-lks");
-            if (token === "vector" || token === "artboard" || token === "trim") {
-                width += 2 * 26 + 2;
-                segs++;
-                break;
-            }
-        }
-        // Stroke cap and join left the strokes group. Keep the width that button used to add.
-        if (row.querySelector('[data-lks="stroke"]') && row.querySelector('[data-lks="stroke"]').parentNode === row) width += 26;
-        if (!segs) return;
-        if (segs > 1) width += (segs - 1) * rowGap;
-        anchorSize = Math.round((width - gap) * 86 / 202);
-        modesSize = width - gap - anchorSize;
-        if (anchorSize < 1 || modesSize < 1) return;
+        anchorSize = six * 3 + gap * 2;
+        modesSize = six * 4 + gap * 3;
+        width = anchorSize + gap + modesSize;
         top.style.gridTemplateColumns = anchorSize + "px " + modesSize + "px";
         top.style.width = width + "px";
-        if (top.parentNode && top.parentNode.id === "lksBlock") top.parentNode.style.width = width + "px";
+        if (top.parentNode && top.parentNode.id === "lksBlock") {
+            if (lksArrangeCols() > LKS_BASE_COLS) top.parentNode.style.width = "";
+            else top.parentNode.style.width = width + "px";
+        }
         el = document.querySelector(".foot");
         if (el && document.documentElement.classList.contains("lks-on")) el.style.width = width + "px";
-        lksSizeSix(row, width, rowGap);
+        row.style.setProperty("--lks-six", six + "px");
     }
 
     function lksRowGap() {
@@ -3804,7 +3778,10 @@
             edit.setAttribute("aria-pressed", lksEditing ? "true" : "false");
             edit.setAttribute("data-tip", lksEditing ? "Done arranging" : "Rearrange. Click a button to mark it");
         }
-        if (lksLayers()) lksArrangePack();
+        if (lksLayers()) {
+            lksHideDecorate();
+            lksArrangePack();
+        }
     }
 
     function lksAway(x, y) {
@@ -3873,6 +3850,97 @@
     var lksArrangeDrag = null;
     var lksArrangeReady = false;
     var lksArrangeHeldRows = null;
+    var lksArrangeColCount = 7;
+    var lksArrangeHead = null;
+    var LKS_BASE_COLS = 7;
+    var LKS_BLOCK = 7;
+    var LKS_LEAD_ROWS = 5;
+    var LKS_MAX_COLS = 24;
+
+    function lksArrangeCols() {
+        return lksArrangeColCount;
+    }
+
+    function lksArrangeHalfOk(col) {
+        return col % 3 === 0;
+    }
+
+    function lksArrangeBlockOk(col) {
+        return col % LKS_BLOCK === 0;
+    }
+
+    function lksArrangeSetCols(n) {
+        n = parseInt(n, 10);
+        if (!(n >= LKS_BASE_COLS)) n = LKS_BASE_COLS;
+        if (n > LKS_MAX_COLS) n = LKS_MAX_COLS;
+        lksArrangeColCount = n;
+    }
+
+    function lksArrangeColsFromSaved(saved) {
+        var n = LKS_BASE_COLS;
+        var r, len;
+        if (saved && saved.cols >= LKS_BASE_COLS) n = parseInt(saved.cols, 10) || n;
+        else if (saved && saved.zones > 1) n = (parseInt(saved.zones, 10) || 1) * LKS_BASE_COLS;
+        if (saved && saved.toolRows && saved.toolRows.length) {
+            for (r = 0; r < saved.toolRows.length; r++) {
+                len = (saved.toolRows[r] || []).length;
+                if (len > n) n = len;
+            }
+        }
+        if (saved && saved.headRows && saved.headRows.length) {
+            for (r = 0; r < saved.headRows.length; r++) {
+                len = (saved.headRows[r] || []).length;
+                if (len > n) n = len;
+            }
+        }
+        lksArrangeSetCols(n);
+    }
+
+    function lksArrangePadTokenRows(rows) {
+        var cols = lksArrangeCols();
+        var r, row;
+        for (r = 0; r < (rows || []).length; r++) {
+            row = rows[r] || [];
+            while (row.length < cols) row.push("");
+            if (row.length > cols) row = row.slice(0, cols);
+            rows[r] = row;
+        }
+        return rows;
+    }
+
+    function lksArrangeGridWidth() {
+        var six = 33.67;
+        var gap = 4;
+        var cols = lksArrangeCols();
+        return cols * six + (cols - 1) * gap;
+    }
+
+    function lksArrangeSyncWidth() {
+        var block = document.getElementById("lksBlock");
+        var row = document.getElementById("toolRow");
+        var wide = lksArrangeCols() > LKS_BASE_COLS;
+        if (block) {
+            block.classList.toggle("is-wide", wide);
+            block.setAttribute("data-lks-cols", String(lksArrangeCols()));
+        }
+        if (row) row.style.width = wide ? (lksArrangeGridWidth() + "px") : "";
+        if (block) {
+            if (wide) {
+                block.style.width = "";
+                block.style.minWidth = "";
+            } else {
+                block.style.width = "";
+            }
+        }
+    }
+
+    function lksArrangeMakePad(col) {
+        var el = document.createElement("div");
+        el.className = "lks-col-pad";
+        el.setAttribute("data-col", String(col));
+        el.setAttribute("aria-hidden", "true");
+        return el;
+    }
 
     function lksLayers() {
         var tool = forcedTool();
@@ -3932,6 +4000,8 @@
             ['[data-anim="blink"]', "animBlink"],
             ['[data-anim="spin"]', "animSpin"],
             ['[data-anim="bounce"]', "animBounce"],
+            ["#extrudeApply", "extrude"],
+            ["#cardApply", "card"],
             ['[data-anim="stop"]', "animStop"],
             ['[data-text="find"]', "textFind"],
             ['[data-text="fonts"]', "textFonts"],
@@ -4068,7 +4138,7 @@
 
     function lksArrangeApplyGroups(saved) {
         var groups = lksArrangeGroupNodes();
-        var g, group, name, tokens, kids, map, used, i, token, el;
+        var g, group, name, tokens, kids, map, used, i, token, el, mark;
         if (!saved) return;
         for (g = 0; g < groups.length; g++) {
             group = groups[g];
@@ -4091,6 +4161,14 @@
                 token = lksArrangeToken(kids[i]);
                 if (!used[token]) group.appendChild(kids[i]);
             }
+            mark = null;
+            for (i = 0; i < group.children.length; i++) {
+                if (group.children[i].classList && group.children[i].classList.contains("lks-hide-x")) {
+                    mark = group.children[i];
+                    break;
+                }
+            }
+            if (mark) group.appendChild(mark);
         }
     }
 
@@ -4132,7 +4210,7 @@
     function lksArrangeTokenSpan(token, map) {
         var el = map && map[token];
         if (el) return lksArrangeSpan(el);
-        if (token === "spatial" || token === "expr") return 6;
+        if (token === "spatial" || token === "expr") return LKS_BLOCK;
         if (token === "selects" || token === "interp") return 3;
         if (token === "strokes") return 2;
         if (token === "kitPictures") return 2;
@@ -4153,25 +4231,34 @@
         return out;
     }
 
-    var LKS_SHADE_FACTORY = ["modes/reverse", "modes/chain", "precomp", "unprecomp", "tools/parent", "kitShot", "tools/crop", "nullBind", "acts/duplicate", "kitStroke", "kitPictures", "ease/bounce", "ease/elastic", "ease/linear", "ease/soft", "ease/in", "ease/out"];
+    function lksArrangeToolItems() {
+        var items = lksArrangeList(document.getElementById("toolRow"), true);
+        var extra = lksArrangeList(document.getElementById("lksColRail"), true);
+        var i;
+        for (i = 0; i < extra.length; i++) items.push(extra[i]);
+        return items;
+    }
+
+    var LKS_SHADE_FACTORY = ["modes/reverse", "modes/chain", "tools/stroke", "tools/parent", "kitShot", "precomp", "unprecomp", "tools/crop", "nullBind", "acts/duplicate", "kitStroke", "kitPictures", "ease/bounce", "ease/elastic", "ease/linear", "ease/soft", "ease/in", "ease/out"];
     var LKS_ARRANGE_FACTORY = {
-        tools: ["stroke", "strokes", "selects", "interp", "precomp", "unprecomp", "parent", "vector", "artboard", "trim", "kitShot", "crop", "nullBind", "limb", "animSpin", "kitFind", "textFind", "duplicate", "kitStroke", "animConnect", "animBend", "path", "animFader", "kitExport", "counter", "animDelayer", "animStop", "textFonts", "animBlink", "textSplit", "textType", "textBox", "textLimit", "kitPictures", "textWiggly", "textReveal", "textHighlight", "animBounce", "pathPro", "camRig", "spatial", "expr"],
+        tools: ["stroke", "strokes", "selects", "parent", "interp", "trim", "kitShot", "precomp", "unprecomp", "vector", "artboard", "animBend", "animSpin", "limb", "crop", "nullBind", "kitFind", "textFonts", "path", "animFader", "kitExport", "duplicate", "kitStroke", "textFind", "animConnect", "animStop", "animDelayer", "pathPro", "kitPictures", "textBox", "textLimit", "textWiggly", "animBlink", "extrude", "animBounce", "card", "textHighlight", "textSplit", "textType", "textReveal", "camRig", "counter", "spatial", "expr"],
         modes: ["time", "left", "right", "reverse", "chain"],
         ease: ["bounce", "elastic", "linear", "soft", "in", "out"],
         sections: ["objectRow"],
-        shade: ["modes/reverse", "modes/chain", "precomp", "unprecomp", "tools/parent", "kitShot", "tools/crop", "nullBind", "acts/duplicate", "kitStroke", "kitPictures", "ease/bounce", "ease/elastic", "ease/linear", "ease/soft", "ease/in", "ease/out"],
-        plain: ["kitExport"],
+        shade: ["modes/reverse", "modes/chain", "tools/stroke", "tools/parent", "kitShot", "precomp", "unprecomp", "tools/crop", "nullBind", "acts/duplicate", "kitStroke", "kitPictures", "ease/bounce", "ease/elastic", "ease/linear", "ease/soft", "ease/in", "ease/out"],
+        plain: [],
+        hidden: [],
+        cols: 7,
         toolRows: [
-            ["stroke", "strokes", "", "selects", "", ""],
-            ["interp", "", "", "precomp", "unprecomp", "parent"],
-            ["vector", "artboard", "trim", "kitShot", "crop", "nullBind"],
-            ["limb", "animSpin", "kitFind", "textFind", "duplicate", "kitStroke"],
-            ["animConnect", "animBend", "path", "animFader", "kitExport", "counter"],
-            ["animDelayer", "animStop", "textFonts", "animBlink", "textSplit", "textType"],
-            ["textBox", "textLimit", "kitPictures", "", "textWiggly", "textReveal"],
-            ["textHighlight", "animBounce", "pathPro", "camRig", "", ""],
-            ["spatial", "", "", "", "", ""],
-            ["expr", "", "", "", "", ""]
+            ["stroke", "strokes", "", "selects", "", "", "parent"],
+            ["interp", "", "", "trim", "kitShot", "precomp", "unprecomp"],
+            ["vector", "artboard", "animBend", "animSpin", "limb", "crop", "nullBind"],
+            ["kitFind", "textFonts", "path", "animFader", "kitExport", "duplicate", "kitStroke"],
+            ["textFind", "animConnect", "animStop", "animDelayer", "pathPro", "kitPictures", ""],
+            ["textBox", "textLimit", "textWiggly", "animBlink", "extrude", "animBounce", "card"],
+            ["textHighlight", "textSplit", "textType", "textReveal", "camRig", "counter", ""],
+            ["spatial", "", "", "", "", "", ""],
+            ["expr", "", "", "", "", "", ""]
         ],
         groups: {
             time: ["align", "stagger", "staggerUp", "random"],
@@ -4302,17 +4389,167 @@
         lksArrangeSave();
     }
 
+
+    function lksHideToken(el) {
+        var key, home;
+        if (!el || !el.getAttribute || lksArrangeIsGap(el)) return "";
+        key = el.getAttribute("data-lks") || "";
+        home = el.getAttribute("data-home") || "";
+        if (!key) return "";
+        return home ? home + "/" + key : key;
+    }
+
+    function lksHideHost(node) {
+        var block = document.getElementById("lksBlock");
+        while (node && node !== block) {
+            if (node.getAttribute && node.getAttribute("data-lks") && !lksArrangeIsGap(node) && !node.hidden) return node;
+            node = node.parentNode;
+        }
+        return null;
+    }
+
+    function lksHideRestoreTarget(node) {
+        var block = document.getElementById("lksBlock");
+        var el = lksHideHost(node);
+        var pick = null;
+        while (el && el !== block) {
+            if (el.classList && el.classList.contains("is-lks-hidden")) pick = el;
+            el = lksHideHost(el.parentNode);
+        }
+        return pick;
+    }
+
+    function lksHideList() {
+        var block = document.getElementById("lksBlock");
+        var nodes, i, el, out, seen, token;
+        out = [];
+        seen = {};
+        if (!block) return out;
+        nodes = block.querySelectorAll("[data-lks]");
+        for (i = 0; i < nodes.length; i++) {
+            el = nodes[i];
+            if (!el || el.hidden || lksArrangeIsGap(el)) continue;
+            if (el.closest && el.closest("#lksBin")) continue;
+            token = lksHideToken(el);
+            if (!token || seen[token]) continue;
+            seen[token] = true;
+            out.push(el);
+        }
+        return out;
+    }
+
+    function lksHideMatch(el, token) {
+        var hide = lksHideToken(el);
+        var key = el && el.getAttribute ? (el.getAttribute("data-lks") || "") : "";
+        token = String(token || "");
+        return !!(token && (token === hide || token === key));
+    }
+
+    function lksHideRead() {
+        var nodes = lksHideList();
+        var hidden = [];
+        var i, token;
+        for (i = 0; i < nodes.length; i++) {
+            if (!nodes[i].classList.contains("is-lks-hidden")) continue;
+            token = lksHideToken(nodes[i]);
+            if (token) hidden.push(token);
+        }
+        return hidden;
+    }
+
+    function lksHideGroupButtons(group) {
+        var out = [];
+        var i, el;
+        if (!group) return out;
+        for (i = 0; i < group.children.length; i++) {
+            el = group.children[i];
+            if (!el.getAttribute || el.hidden) continue;
+            if (el.tagName !== "BUTTON" && !(el.classList && el.classList.contains("icon-btn"))) continue;
+            if (!el.getAttribute("data-lks")) continue;
+            out.push(el);
+        }
+        return out;
+    }
+
+    function lksHideSyncGroups() {
+        var groups = document.querySelectorAll("#lksBlock [data-group]");
+        var g, group, kids, i, vis;
+        for (g = 0; g < groups.length; g++) {
+            group = groups[g];
+            kids = lksHideGroupButtons(group);
+            vis = 0;
+            for (i = 0; i < kids.length; i++) {
+                if (!kids[i].classList.contains("is-lks-hidden")) vis++;
+            }
+            group.setAttribute("data-lks-vis", String(vis));
+            if (kids.length && !vis) group.classList.add("is-lks-empty");
+            else group.classList.remove("is-lks-empty");
+        }
+    }
+
+    function lksHideDecorate() {
+        var nodes = lksHideList();
+        var i, c, el, mark, hidden;
+        for (i = 0; i < nodes.length; i++) {
+            el = nodes[i];
+            mark = null;
+            for (c = 0; c < el.children.length; c++) {
+                if (el.children[c].classList && el.children[c].classList.contains("lks-hide-x")) {
+                    mark = el.children[c];
+                    break;
+                }
+            }
+            if (!mark) {
+                mark = document.createElement("span");
+                mark.className = "lks-hide-x";
+                mark.setAttribute("aria-hidden", "true");
+                el.appendChild(mark);
+            }
+            hidden = el.classList.contains("is-lks-hidden");
+            mark.textContent = hidden ? "+" : "\u2212";
+            mark.setAttribute("data-tip", hidden ? "Show this button" : "Hide this button");
+        }
+        lksHideSyncGroups();
+    }
+
+    function lksHideApply(saved) {
+        var nodes = lksHideList();
+        var list = saved && saved.hidden && typeof saved.hidden.length === "number" ? saved.hidden : [];
+        var i, j, el, on;
+        for (i = 0; i < nodes.length; i++) {
+            el = nodes[i];
+            on = false;
+            for (j = 0; j < list.length; j++) {
+                if (lksHideMatch(el, list[j])) {
+                    on = true;
+                    break;
+                }
+            }
+            el.classList.toggle("is-lks-hidden", on);
+        }
+        lksHideDecorate();
+    }
+
+    function lksHideToggle(el) {
+        if (!el || !el.classList) return;
+        el.classList.toggle("is-lks-hidden");
+        lksHideDecorate();
+        lksArrangeSave();
+        lksFitSingleIcons();
+        lksSyncAnchor();
+    }
+
     function lksArrangeRead() {
-        var tools = lksArrangeList(document.getElementById("toolRow"), true);
+        var tools = lksArrangeToolItems();
         var modes = lksArrangeList(document.getElementById("layerModes"), false);
         var ease = lksArrangeList(document.getElementById("easeGrid"), false);
         var sections = [];
         var block = document.getElementById("lksBlock");
         var marks = lksShadeRead();
         var i, el, id;
-        var order = { tools: [], modes: [], ease: [], sections: [], shade: marks.shade, plain: marks.plain };
+        var order = { tools: [], modes: [], ease: [], sections: [], shade: marks.shade, plain: marks.plain, hidden: lksHideRead() };
         for (i = 0; i < tools.length; i++) order.tools.push(lksArrangeToken(tools[i]));
-        order.toolRows = lksArrangeRowTokens(lksArrangeCurrentRows());
+        order.toolRows = lksArrangeDropEmptyTokenRows(lksArrangeRowTokens(lksArrangeCurrentRows()));
         for (i = 0; i < modes.length; i++) order.modes.push(lksArrangeToken(modes[i]));
         for (i = 0; i < ease.length; i++) order.ease.push(lksArrangeToken(ease[i]));
         if (block) {
@@ -4324,6 +4561,8 @@
         }
         order.sections = sections;
         order.groups = lksArrangeReadGroups();
+        order.cols = lksArrangeCols();
+        order.headRows = lksArrangeHeadTokens();
         return order;
     }
 
@@ -4378,9 +4617,23 @@
         return saved;
     }
 
+    function lksArrangeHasToken(saved, token) {
+        var i, r, row;
+        if (!saved) return false;
+        if (saved.tools && saved.tools.indexOf(token) >= 0) return true;
+        if (saved.toolRows && saved.toolRows.length) {
+            for (r = 0; r < saved.toolRows.length; r++) {
+                row = saved.toolRows[r] || [];
+                for (i = 0; i < row.length; i++) if (String(row[i] || "") === token) return true;
+            }
+        }
+        return false;
+    }
+
     function lksArrangeSplitStroke(saved) {
         var next, i, r, token, row, src, skip, group;
         if (!saved) return saved;
+        if (lksArrangeHasToken(saved, "stroke")) return saved;
         if (saved.tools && saved.tools.length) {
             next = [];
             for (i = 0; i < saved.tools.length; i++) {
@@ -4574,14 +4827,119 @@
         return saved;
     }
 
+    function lksArrangeInsertExtrude(saved) {
+        var next, i, r, token, row, had;
+        if (!saved) return saved;
+        had = false;
+        if (saved.tools && saved.tools.length) {
+            for (i = 0; i < saved.tools.length; i++) {
+                if (String(saved.tools[i] || "") === "extrude") had = true;
+            }
+            if (!had) {
+                next = [];
+                for (i = 0; i < saved.tools.length; i++) {
+                    token = String(saved.tools[i] || "");
+                    next.push(token);
+                    if (token === "camRig") next.push("extrude");
+                }
+                if (next.indexOf("extrude") < 0) next.push("extrude");
+                saved.tools = next;
+            }
+        }
+        if (saved.toolRows && saved.toolRows.length) {
+            had = false;
+            for (r = 0; r < saved.toolRows.length; r++) {
+                row = saved.toolRows[r] || [];
+                for (i = 0; i < row.length; i++) {
+                    if (String(row[i] || "") === "extrude") had = true;
+                }
+            }
+            if (!had) {
+                next = [];
+                for (r = 0; r < saved.toolRows.length; r++) {
+                    row = (saved.toolRows[r] || []).slice();
+                    if (!had) {
+                        for (i = 0; i < row.length; i++) {
+                            if (String(row[i] || "") !== "camRig") continue;
+                            if (i + 1 < row.length && !row[i + 1]) {
+                                row[i + 1] = "extrude";
+                                had = true;
+                            }
+                            break;
+                        }
+                    }
+                    next.push(row);
+                }
+                if (!had) next.push(["extrude", "", "", "", "", ""]);
+                saved.toolRows = next;
+            }
+        }
+        return saved;
+    }
+
+    function lksArrangeInsertCard(saved) {
+        var next, i, r, token, row, had;
+        if (!saved) return saved;
+        had = false;
+        if (saved.tools && saved.tools.length) {
+            for (i = 0; i < saved.tools.length; i++) {
+                if (String(saved.tools[i] || "") === "card") had = true;
+            }
+            if (!had) {
+                next = [];
+                for (i = 0; i < saved.tools.length; i++) {
+                    token = String(saved.tools[i] || "");
+                    next.push(token);
+                    if (token === "extrude") next.push("card");
+                }
+                if (next.indexOf("card") < 0) next.push("card");
+                saved.tools = next;
+            }
+        }
+        if (saved.toolRows && saved.toolRows.length) {
+            had = false;
+            for (r = 0; r < saved.toolRows.length; r++) {
+                row = saved.toolRows[r] || [];
+                for (i = 0; i < row.length; i++) {
+                    if (String(row[i] || "") === "card") had = true;
+                }
+            }
+            if (!had) {
+                next = [];
+                for (r = 0; r < saved.toolRows.length; r++) {
+                    row = (saved.toolRows[r] || []).slice();
+                    if (!had) {
+                        for (i = 0; i < row.length; i++) {
+                            if (String(row[i] || "") !== "extrude") continue;
+                            if (i + 1 < row.length && !row[i + 1]) {
+                                row[i + 1] = "card";
+                                had = true;
+                            }
+                            break;
+                        }
+                    }
+                    next.push(row);
+                }
+                if (!had) next.push(["card", "", "", "", "", ""]);
+                saved.toolRows = next;
+            }
+        }
+        return saved;
+    }
+
     function lksArrangeLoad() {
         var raw = "";
         try { raw = localStorage.getItem(LKS_ARRANGE_KEY) || ""; } catch (eLoad) { return lksArrangeFactory(); }
         if (!raw) return lksArrangeFactory();
         try {
-            var saved = lksArrangeInsertCamRig(lksArrangeInsertPathPro(lksArrangeInsertPrecomp(lksArrangeSplitStroke(lksArrangeSplitVectors(JSON.parse(raw))))));
+            var saved = lksArrangeInsertCard(lksArrangeInsertExtrude(lksArrangeInsertCamRig(lksArrangeInsertPathPro(lksArrangeInsertPrecomp(lksArrangeSplitStroke(lksArrangeSplitVectors(JSON.parse(raw))))))));
             if (saved && saved.modes && saved.modes.join(",") === "time,chain,reverse,left,right") {
                 saved.modes = ["time", "left", "right", "reverse", "chain"];
+            }
+            lksArrangeColsFromSaved(saved);
+            if (saved && saved.toolRows) {
+                lksArrangePadTokenRows(saved.toolRows);
+                saved.toolRows = lksArrangeDropEmptyTokenRows(saved.toolRows);
             }
             return saved;
         } catch (eParse) { return lksArrangeFactory(); }
@@ -4608,16 +4966,30 @@
 
     function lksArrangeSpan(el) {
         var kind = el && el.getAttribute ? el.getAttribute("data-arrange") : "";
-        if (kind === "block") return 6;
+        if (kind === "block") return LKS_BLOCK;
         if (kind === "half") return 3;
         if (kind === "pair") return 2;
         return 1;
+    }
+
+    function lksArrangeDropCol(x, rect, span) {
+        var m = lksArrangeMetrics();
+        var pitch = Math.max(1, m.pitch || 1);
+        var grab = lksArrangeDrag && typeof lksArrangeDrag.grabDX === "number" ? lksArrangeDrag.grabDX : 0;
+        var col = Math.round((x - grab - (rect ? rect.left : 0)) / pitch);
+        if (col < 0) col = 0;
+        if (span < 1) span = 1;
+        if (col > lksArrangeCols() - span) col = Math.max(0, lksArrangeCols() - span);
+        if (span === 3) col = col - (col % 3);
+        if (span === LKS_BLOCK) col = col - (col % LKS_BLOCK);
+        return col;
     }
 
     function lksArrangePlan(items) {
         var rows = [];
         var row = [];
         var col = 0;
+        var cols = lksArrangeCols();
         var queue = items.slice();
         var el, span;
         function flush() {
@@ -4628,16 +5000,16 @@
         while (queue.length) {
             el = queue.shift();
             span = lksArrangeSpan(el);
-            if (span === 3 && (col === 1 || col === 2)) {
-                while (col < 3 && queue.length && lksArrangeSpan(queue[0]) === 1) {
+            if (span === 3 && col % 3 !== 0) {
+                while (col % 3 !== 0 && col < cols && queue.length && lksArrangeSpan(queue[0]) === 1) {
                     row.push(queue.shift());
                     col += 1;
                 }
             }
-            if (col !== 0 && (span === 6 || col + span > 6 || (span === 3 && col !== 3))) flush();
+            if (col !== 0 && (span === LKS_BLOCK || col + span > cols || (span === 3 && !lksArrangeHalfOk(col)))) flush();
             row.push(el);
             col += span;
-            if (col >= 6) flush();
+            if (col >= cols) flush();
         }
         flush();
         return rows;
@@ -4695,7 +5067,10 @@
     }
 
     function lksArrangeEmptySlots() {
-        return [null, null, null, null, null, null];
+        var slots = [];
+        var i;
+        for (i = 0; i < lksArrangeCols(); i++) slots.push(null);
+        return slots;
     }
 
     function lksArrangeSlotsFromItems(items) {
@@ -4706,9 +5081,9 @@
             el = items[i];
             if (!el || lksArrangeIsTail(el)) continue;
             span = lksArrangeSpan(el);
-            if (span === 3 && col !== 0 && col !== 3) col = col < 3 ? 3 : 6;
-            if (span === 6) col = 0;
-            if (col + span > 6) break;
+            if (span === 3 && !lksArrangeHalfOk(col)) col += 3 - (col % 3);
+            if (span === LKS_BLOCK && !lksArrangeBlockOk(col)) col += LKS_BLOCK - (col % LKS_BLOCK);
+            if (col + span > lksArrangeCols()) break;
             slots[col] = el;
             for (k = 1; k < span; k++) slots[col + k] = LKS_TAIL;
             col += span;
@@ -4721,7 +5096,7 @@
         var r, row, slots;
         for (r = 0; r < (rows || []).length; r++) {
             row = rows[r] || [];
-            if (row.length === 6) {
+            if (row.length === lksArrangeCols()) {
                 slots = row.slice();
                 out.push(slots);
             } else out.push(lksArrangeSlotsFromItems(row));
@@ -4736,7 +5111,7 @@
         for (r = 0; r < rows.length; r++) {
             slots = rows[r];
             row = [];
-            for (i = 0; i < 6; i++) row.push(slots[i] && !lksArrangeIsTail(slots[i]) ? lksArrangeToken(slots[i]) : "");
+            for (i = 0; i < lksArrangeCols(); i++) row.push(slots[i] && !lksArrangeIsTail(slots[i]) ? lksArrangeToken(slots[i]) : "");
             out.push(row);
         }
         return out;
@@ -4745,7 +5120,7 @@
     function lksArrangePlaceSlot(slots, col, el) {
         var span = lksArrangeSpan(el);
         var k;
-        if (col < 0 || col + span > 6) return false;
+        if (col < 0 || col + span > lksArrangeCols()) return false;
         slots[col] = el;
         for (k = 1; k < span; k++) slots[col + k] = LKS_TAIL;
         return true;
@@ -4768,7 +5143,7 @@
         for (i = 0; i < (items || []).length; i++) map[lksArrangeToken(items[i])] = items[i];
         for (r = 0; r < (tokenRows || []).length; r++) {
             row = tokenRows[r] || [];
-            if (row.length !== 6) {
+            if (row.length < 6) {
                 next = [];
                 for (i = 0; i < row.length; i++) if (row[i]) next.push(String(row[i]));
                 if (next.length) out.push(next);
@@ -4776,17 +5151,20 @@
             }
             span = 0;
             last = -1;
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < row.length; i++) {
                 token = String(row[i] || "");
                 if (span > 0) { span--; continue; }
                 if (!token) continue;
                 span = lksArrangeTokenSpan(token, map) - 1;
                 last = i + span;
             }
-            if (last < 0) continue;
+            if (last < 0) {
+                out.push(row.slice());
+                continue;
+            }
             next = [];
             span = 0;
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < row.length; i++) {
                 token = String(row[i] || "");
                 if (span > 0) {
                     span--;
@@ -4817,12 +5195,12 @@
         for (i = 0; i < items.length; i++) map[lksArrangeToken(items[i])] = items[i];
         for (r = 0; r < (tokenRows || []).length; r++) {
             row = tokenRows[r] || [];
-            if (row.length === 6) {
+            if (row.length >= 6) {
                 slots = lksArrangeEmptySlots();
                 placed = false;
                 span = 0;
                 col = -1;
-                for (i = 0; i < 6; i++) {
+                for (i = 0; i < row.length; i++) {
                     token = String(row[i] || "");
                     if (span > 0) { span--; continue; }
                     if (!token) continue;
@@ -4830,7 +5208,7 @@
                     col = i + span;
                 }
                 span = 0;
-                for (i = 0; i < 6; i++) {
+                for (i = 0; i < row.length && i < lksArrangeCols(); i++) {
                     token = String(row[i] || "");
                     if (span > 0) { span--; continue; }
                     if (!token) continue;
@@ -4840,15 +5218,15 @@
                     } else el = map[token];
                     if (!el || used[token]) continue;
                     span = lksArrangeSpan(el);
-                    if (span === 3 && i !== 0 && i !== 3) continue;
-                    if (span === 6 && i !== 0) continue;
-                    if (i + span > 6) continue;
+                    if (span === 3 && !lksArrangeHalfOk(i)) continue;
+                    if (span === LKS_BLOCK && !lksArrangeBlockOk(i)) continue;
+                    if (i + span > lksArrangeCols()) continue;
                     used[token] = true;
                     lksArrangePlaceSlot(slots, i, el);
                     placed = true;
                     span = span - 1;
                 }
-                if (placed) rows.push(slots);
+                rows.push(slots);
             } else {
                 row = [];
                 for (i = 0; i < tokenRows[r].length; i++) {
@@ -4869,9 +5247,9 @@
             placed = false;
             for (r = 0; r < rows.length && !placed; r++) {
                 slots = rows[r];
-                for (col = 0; col <= 6 - span; col++) {
-                    if (span === 3 && col !== 0 && col !== 3) continue;
-                    if (span === 6 && col !== 0) continue;
+                for (col = 0; col <= lksArrangeCols() - span; col++) {
+                    if (span === 3 && !lksArrangeHalfOk(col)) continue;
+                    if (span === LKS_BLOCK && !lksArrangeBlockOk(col)) continue;
                     if (!lksArrangeSlotOpen(slots, col, span)) continue;
                     lksArrangePlaceSlot(slots, col, el);
                     placed = true;
@@ -4890,13 +5268,17 @@
 
     function lksArrangeSlotOpen(slots, col, span) {
         var i;
-        if (!slots || col < 0 || col + span > 6) return false;
+        if (!slots || col < 0 || col + span > lksArrangeCols()) return false;
         for (i = 0; i < span; i++) if (slots[col + i]) return false;
         return true;
     }
 
     function lksArrangeCurrentRows() {
-        var items = lksArrangeList(document.getElementById("toolRow"), true);
+        var items = lksArrangeToolItems();
+        var kept = [];
+        var n;
+        for (n = 0; n < items.length; n++) if (!lksArrangeHeadHas(items[n])) kept.push(items[n]);
+        items = kept;
         if (lksArrangeHeldRows && lksArrangeRowsMatch(lksArrangeHeldRows, items)) return lksArrangeSlotRows(lksArrangeHeldRows);
         return lksArrangeSlotRows(lksArrangePlan(items));
     }
@@ -4944,7 +5326,7 @@
                 to--;
                 continue;
             }
-            while (r < to && r + 1 < rows.length && lksArrangeRowSpan(rows[r]) < 6) {
+            while (r < to && r + 1 < rows.length && lksArrangeRowSpan(rows[r]) < lksArrangeCols()) {
                 next = rows[r + 1];
                 if (!next.length) {
                     rows.splice(r + 1, 1);
@@ -4953,9 +5335,9 @@
                 }
                 item = next[0];
                 span = lksArrangeSpan(item);
-                room = 6 - lksArrangeRowSpan(rows[r]);
+                room = lksArrangeCols() - lksArrangeRowSpan(rows[r]);
                 if (span > room) break;
-                if (span === 3 && lksArrangeRowSpan(rows[r]) !== 0 && lksArrangeRowSpan(rows[r]) !== 3) break;
+                if (span === 3 && !lksArrangeHalfOk(lksArrangeRowSpan(rows[r]))) break;
                 rows[r].push(next.shift());
                 if (!next.length) {
                     rows.splice(r + 1, 1);
@@ -4976,13 +5358,13 @@
             used = 0;
             for (i = 0; i < row.length; i++) {
                 span = lksArrangeSpan(row[i]);
-                if (used !== 0 && (span === 6 || used + span > 6 || (span === 3 && used !== 3))) {
+                if (used !== 0 && (span === LKS_BLOCK || used + span > lksArrangeCols() || (span === 3 && !lksArrangeHalfOk(used)))) {
                     overflow = row.slice(i);
                     break;
                 }
                 keep.push(row[i]);
                 used += span;
-                if (used >= 6) {
+                if (used >= lksArrangeCols()) {
                     overflow = row.slice(i + 1);
                     break;
                 }
@@ -5007,10 +5389,12 @@
 
     function lksArrangePack(rows) {
         var row = document.getElementById("toolRow");
-        var items, breaks, slots, i, r, el, br, need, slotNeed;
+        var items, breaks, slots, pads, i, r, el, br, need, slotNeed, cols, rendered;
         if (!row || !lksLayers()) return;
         lksArrangeAdoptBlocks();
-        items = lksArrangeList(row, true);
+        items = lksArrangeToolItems();
+        for (i = 0; i < items.length; i++) lksArrangeClearRailStyle(items[i]);
+        items = items.filter(function (el) { return !lksArrangeHeadHas(el); });
         if (rows && rows.length) rows = lksArrangeRowsCopy(rows);
         else if (lksArrangeHeldRows && lksArrangeRowsMatch(lksArrangeHeldRows, items)) rows = lksArrangeRowsCopy(lksArrangeHeldRows);
         else rows = lksArrangePlan(items);
@@ -5019,15 +5403,21 @@
         lksArrangeHeldRows = lksArrangeRowsCopy(rows);
         breaks = [];
         slots = [];
+        pads = [];
+        cols = lksArrangeCols();
+        lksArrangeSyncWidth();
         for (i = 0; i < row.children.length; i++) {
             el = row.children[i];
             if (el.classList && el.classList.contains("lks-six-break")) breaks.push(el);
             if (el.classList && el.classList.contains("lks-slot")) slots.push(el);
+            if (el.classList && el.classList.contains("lks-col-pad")) pads.push(el);
         }
         need = 0;
         slotNeed = 0;
+        rendered = 0;
         for (r = 0; r < rows.length; r++) {
-            if (r > 0) {
+            if (lksArrangeRowEmpty(rows[r])) continue;
+            if (rendered > 0) {
                 if (need >= breaks.length) {
                     br = document.createElement("div");
                     br.className = "lks-six-break";
@@ -5037,9 +5427,19 @@
                 row.appendChild(breaks[need]);
                 need++;
             }
-            for (i = 0; i < 6; i++) {
+            for (i = 0; i < cols; i++) {
                 el = rows[r][i];
-                if (!el || lksArrangeIsTail(el)) continue;
+                if (el && lksArrangeIsTail(el)) continue;
+                if (!el) {
+                    if (cols >= LKS_BASE_COLS || (lksEditing && lksArrangeRowEmpty(rows[r]))) {
+                        el = pads.length ? pads.pop() : lksArrangeMakePad(i);
+                        el.setAttribute("data-col", String(i));
+                        el.setAttribute("data-row", String(r));
+                        lksArrangeDecoratePad(el, r, i);
+                        row.appendChild(el);
+                    }
+                    continue;
+                }
                 if (lksArrangeIsGap(el)) {
                     slotNeed++;
                     if (slots.indexOf(el) < 0) slots.push(el);
@@ -5047,6 +5447,7 @@
                 }
                 row.appendChild(el);
             }
+            rendered++;
         }
         for (i = need; i < breaks.length; i++) row.appendChild(breaks[i]);
         for (i = 0; i < slots.length; i++) {
@@ -5058,6 +5459,295 @@
                 if (slots[i].parentNode) slots[i].parentNode.removeChild(slots[i]);
             }
         }
+        for (i = 0; i < pads.length; i++) {
+            if (pads[i].parentNode) pads[i].parentNode.removeChild(pads[i]);
+        }
+        for (i = 0; i < items.length; i++) lksArrangeClearRailStyle(items[i]);
+        lksArrangePackLead();
+    }
+
+    function lksArrangeDecoratePad(el, rowIndex, col) {
+        var mark;
+        if (!el) return;
+        mark = el.querySelector(".lks-slot-x");
+        if (!lksEditing) {
+            if (mark && mark.parentNode) mark.parentNode.removeChild(mark);
+            return;
+        }
+        if (mark && mark.parentNode) mark.parentNode.removeChild(mark);
+    }
+
+    function lksArrangeMetrics() {
+        var row = document.getElementById("toolRow");
+        var cs = row ? getComputedStyle(row) : null;
+        var six = cs ? parseFloat(cs.getPropertyValue("--lks-six")) : 0;
+        var gap = cs ? parseFloat(cs.columnGap) : 0;
+        if (!(six > 0)) six = 33.67;
+        if (!(gap >= 0)) gap = 4;
+        return { six: six, gap: gap, pitch: six + gap };
+    }
+
+    function lksArrangeEnsureHead() {
+        var r, c, row;
+        if (!lksArrangeHead) lksArrangeHead = [];
+        while (lksArrangeHead.length < LKS_LEAD_ROWS) lksArrangeHead.push(lksArrangeEmptySlots());
+        if (lksArrangeHead.length > LKS_LEAD_ROWS) lksArrangeHead.length = LKS_LEAD_ROWS;
+        for (r = 0; r < lksArrangeHead.length; r++) {
+            row = lksArrangeHead[r] || [];
+            while (row.length < lksArrangeCols()) row.push(null);
+            if (row.length > lksArrangeCols()) row = row.slice(0, lksArrangeCols());
+            for (c = 0; c < LKS_BASE_COLS && c < row.length; c++) row[c] = null;
+            lksArrangeHead[r] = row;
+        }
+        return lksArrangeHead;
+    }
+
+    function lksArrangeHeadTokens() {
+        var rows = lksArrangeEnsureHead();
+        var out = [];
+        var r, i, row;
+        if (lksArrangeCols() <= LKS_BASE_COLS) return out;
+        for (r = 0; r < rows.length; r++) {
+            row = [];
+            for (i = 0; i < lksArrangeCols(); i++) row.push(rows[r][i] && !lksArrangeIsTail(rows[r][i]) ? lksArrangeToken(rows[r][i]) : "");
+            out.push(row);
+        }
+        return out;
+    }
+
+    function lksArrangeHeadHas(el) {
+        var rows = lksArrangeHead || [];
+        var r, i;
+        for (r = 0; r < rows.length; r++) {
+            for (i = 0; i < rows[r].length; i++) if (rows[r][i] === el) return true;
+        }
+        return false;
+    }
+
+    function lksArrangeRemoveHead(el) {
+        var rows = lksArrangeEnsureHead();
+        var r, i, k, span;
+        for (r = 0; r < rows.length; r++) {
+            i = rows[r].indexOf(el);
+            if (i < 0) continue;
+            span = lksArrangeSpan(el);
+            for (k = 0; k < span && i + k < rows[r].length; k++) rows[r][i + k] = null;
+            return { index: r, col: i };
+        }
+        return { index: -1, col: -1 };
+    }
+
+    function lksArrangeHeadFromTokens(tokenRows, items) {
+        var map = {};
+        var used = {};
+        var rows = [];
+        var r, i, token, el, slots, span;
+        for (i = 0; i < (items || []).length; i++) map[lksArrangeToken(items[i])] = items[i];
+        for (r = 0; r < LKS_LEAD_ROWS; r++) {
+            slots = lksArrangeEmptySlots();
+            for (i = LKS_BASE_COLS; i < lksArrangeCols(); i++) {
+                token = String((((tokenRows || [])[r] || [])[i]) || "");
+                if (!token) continue;
+                el = map[token];
+                if (!el || used[token]) continue;
+                span = lksArrangeSpan(el);
+                if (span === 3 && !lksArrangeHalfOk(i)) continue;
+                if (span === LKS_BLOCK && !lksArrangeBlockOk(i)) continue;
+                if (i + span > lksArrangeCols()) continue;
+                used[token] = true;
+                lksArrangePlaceSlot(slots, i, el);
+            }
+            rows.push(slots);
+        }
+        lksArrangeHead = rows;
+        return rows;
+    }
+
+    function lksArrangeRail() {
+        var block = document.getElementById("lksBlock");
+        var rail = document.getElementById("lksColRail");
+        if (!block) return null;
+        if (!rail) {
+            rail = document.createElement("div");
+            rail.id = "lksColRail";
+            block.appendChild(rail);
+        }
+        return rail;
+    }
+
+    function lksArrangeClearRailStyle(el) {
+        if (!el || !el.style) return;
+        el.style.position = "";
+        el.style.left = "";
+        el.style.top = "";
+        el.style.width = "";
+        el.style.height = "";
+        el.style.margin = "";
+    }
+
+    function lksArrangePackLead() {
+        var rail = lksArrangeRail();
+        var top = document.querySelector("#lksBlock .lks-top");
+        var block = document.getElementById("lksBlock");
+        var rows, m, r, c, el, span, cell, mark, colEmpty;
+        if (!rail || !top || !block) return;
+        rows = lksArrangeEnsureHead();
+        m = lksArrangeMetrics();
+        while (rail.firstChild) rail.removeChild(rail.firstChild);
+        if (lksArrangeCols() <= LKS_BASE_COLS) {
+            rail.hidden = true;
+            return;
+        }
+        rail.hidden = false;
+        rail.style.left = (top.offsetLeft + top.offsetWidth + m.gap) + "px";
+        rail.style.top = top.offsetTop + "px";
+        rail.style.width = ((lksArrangeCols() - LKS_BASE_COLS) * m.six + (lksArrangeCols() - LKS_BASE_COLS - 1) * m.gap) + "px";
+        rail.style.height = (LKS_LEAD_ROWS * m.six + (LKS_LEAD_ROWS - 1) * m.gap) + "px";
+        colEmpty = lksArrangeColEmpty(lksArrangeCols() - 1);
+        for (r = 0; r < LKS_LEAD_ROWS; r++) {
+            c = LKS_BASE_COLS;
+            while (c < lksArrangeCols()) {
+                el = rows[r][c];
+                if (el && lksArrangeIsTail(el)) { c++; continue; }
+                if (el) {
+                    span = lksArrangeSpan(el);
+                    el.style.position = "absolute";
+                    el.style.left = ((c - LKS_BASE_COLS) * m.pitch) + "px";
+                    el.style.top = (r * m.pitch) + "px";
+                    el.style.width = (span * m.six + (span - 1) * m.gap) + "px";
+                    el.style.height = m.six + "px";
+                    el.style.margin = "0";
+                    rail.appendChild(el);
+                    c += span;
+                    continue;
+                }
+                if (lksEditing) {
+                    cell = lksArrangeMakePad(c);
+                    cell.setAttribute("data-row", String(r));
+                    cell.setAttribute("data-lead", "1");
+                    cell.style.position = "absolute";
+                    cell.style.left = ((c - LKS_BASE_COLS) * m.pitch) + "px";
+                    cell.style.top = (r * m.pitch) + "px";
+                    cell.style.width = m.six + "px";
+                    cell.style.height = m.six + "px";
+                    if (colEmpty && r === 0 && c === lksArrangeCols() - 1) {
+                        mark = document.createElement("span");
+                        mark.className = "lks-slot-x";
+                        mark.textContent = "×";
+                        cell.appendChild(mark);
+                    }
+                    rail.appendChild(cell);
+                }
+                c++;
+            }
+        }
+    }
+
+    function lksArrangeColEmpty(col) {
+        var rows = lksArrangeSlotRows(lksArrangeHeldRows || []);
+        var head = lksArrangeEnsureHead();
+        var r, cell;
+        if (!rows.length) rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        for (r = 0; r < rows.length; r++) {
+            cell = rows[r][col];
+            if (cell) return false;
+        }
+        for (r = 0; r < head.length; r++) {
+            cell = head[r][col];
+            if (cell) return false;
+        }
+        return true;
+    }
+
+    function lksArrangeAddCol() {
+        var rows, r;
+        if (lksArrangeCols() >= LKS_MAX_COLS) return;
+        rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        lksArrangeSetCols(lksArrangeCols() + 1);
+        for (r = 0; r < rows.length; r++) {
+            while (rows[r].length < lksArrangeCols()) rows[r].push(null);
+        }
+        lksArrangeEnsureHead();
+        lksArrangeHeldRows = null;
+        lksArrangePack(rows);
+        lksArrangeSave();
+    }
+
+    function lksArrangeRemoveCol() {
+        var rows, r, col;
+        if (lksArrangeCols() <= LKS_BASE_COLS) return;
+        col = lksArrangeCols() - 1;
+        if (!lksArrangeColEmpty(col)) return;
+        rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        lksArrangeSetCols(col);
+        for (r = 0; r < rows.length; r++) rows[r] = rows[r].slice(0, col);
+        lksArrangeEnsureHead();
+        lksArrangeHeldRows = null;
+        lksArrangePack(rows);
+        lksArrangeSave();
+    }
+
+    function lksArrangeDropHead(x, y, dragEl) {
+        var rail = document.getElementById("lksColRail");
+        var rect, m, row, col, span, rows, head, beforeHead, beforeRows;
+        if (!rail || rail.hidden || lksArrangeCols() <= LKS_BASE_COLS || !dragEl) return false;
+        rect = rail.getBoundingClientRect();
+        if (x < rect.left - 4 || x > rect.right + 4 || y < rect.top - 4 || y > rect.bottom + 4) return false;
+        m = lksArrangeMetrics();
+        row = Math.floor((y - rect.top) / m.pitch);
+        if (row < 0) row = 0;
+        if (row >= LKS_LEAD_ROWS) row = LKS_LEAD_ROWS - 1;
+        span = lksArrangeSpan(dragEl);
+        col = lksArrangeDropCol(x, document.getElementById("toolRow").getBoundingClientRect(), span);
+        if (col < LKS_BASE_COLS) col = LKS_BASE_COLS;
+        if (col < LKS_BASE_COLS || col + span > lksArrangeCols()) return false;
+        rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        head = lksArrangeEnsureHead();
+        beforeRows = lksArrangeRowsCopy(rows);
+        beforeHead = lksArrangeRowsCopy(head);
+        lksArrangeRemoveItem(rows, dragEl);
+        lksArrangeRemoveHead(dragEl);
+        head = lksArrangeEnsureHead();
+        if (!lksArrangeSlotOpen(head[row], col, span)) {
+            lksArrangeHead = beforeHead;
+            lksArrangeHeldRows = beforeRows;
+            return false;
+        }
+        lksArrangePlaceSlot(head[row], col, dragEl);
+        lksArrangeHead = head;
+        lksArrangePack(rows);
+        lksArrangeSave();
+        return true;
+    }
+
+    function lksArrangeAddRow() {
+        var rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        rows.push(lksArrangeEmptySlots());
+        lksArrangeHeldRows = null;
+        lksArrangePack(rows);
+        lksArrangeSave();
+    }
+
+    function lksArrangePadRemove(pad) {
+        var rowIndex, col;
+        if (!pad) return;
+        rowIndex = parseInt(pad.getAttribute("data-row"), 10);
+        col = parseInt(pad.getAttribute("data-col"), 10);
+        if (lksArrangeRowEmpty(lksArrangeSlotRows(lksArrangeCurrentRows())[rowIndex])) {
+            lksArrangeRemoveRow(rowIndex);
+            return;
+        }
+        if (pad.getAttribute("data-lead") === "1") lksArrangeRemoveCol();
+    }
+
+    function lksArrangeRemoveRow(index) {
+        var rows = lksArrangeSlotRows(lksArrangeCurrentRows());
+        if (index < 0 || index >= rows.length) return;
+        if (!lksArrangeRowEmpty(rows[index])) return;
+        rows.splice(index, 1);
+        lksArrangeHeldRows = null;
+        lksArrangePack(rows);
+        lksArrangeSave();
     }
 
     function lksArrangeGapUsed(rows, gap) {
@@ -5077,7 +5767,7 @@
             for (i = 0; i < rows[r].length; i++) {
                 if (rows[r][i] && !lksArrangeIsTail(rows[r][i])) items.push(rows[r][i]);
             }
-            if (items.length) out.push(lksArrangeSlotsFromItems(items));
+            if (items.length) out.push(rows[r].slice());
         }
         return out;
     }
@@ -5086,6 +5776,23 @@
         var i;
         for (i = 0; i < (slots || []).length; i++) if (slots[i] && !lksArrangeIsTail(slots[i])) return false;
         return true;
+    }
+
+    function lksArrangeDropEmptyTokenRows(rows) {
+        var out = [];
+        var r, i, row, empty;
+        for (r = 0; r < (rows || []).length; r++) {
+            row = rows[r] || [];
+            empty = true;
+            for (i = 0; i < row.length; i++) {
+                if (String(row[i] || "")) {
+                    empty = false;
+                    break;
+                }
+            }
+            if (!empty) out.push(row);
+        }
+        return out;
     }
 
     function lksArrangeTrimSlots(rows) {
@@ -5116,6 +5823,8 @@
         lksArrangeStamp();
         lksArrangeAdoptBlocks();
         saved = lksArrangeLoad();
+        if (!saved) lksArrangeSetCols(LKS_BASE_COLS);
+        else lksArrangeColsFromSaved(saved);
         if (saved) {
             tools = lksArrangeList(document.getElementById("toolRow"), true);
             modes = lksArrangeList(document.getElementById("layerModes"), false);
@@ -5134,14 +5843,18 @@
         lksArrangePinModes();
         if (saved && saved.toolRows && saved.toolRows.length) {
             lksArrangeClearGaps();
-            lksArrangePack(lksArrangeRowsFromTokens(lksArrangeMigrateRows(saved.toolRows, lksArrangeList(document.getElementById("toolRow"), true)), lksArrangeList(document.getElementById("toolRow"), true)));
+            lksArrangeHeadFromTokens(saved.headRows || [], lksArrangeToolItems());
+            lksArrangePack(lksArrangeRowsFromTokens(lksArrangeMigrateRows(saved.toolRows, lksArrangeToolItems().filter(function (el) { return !lksArrangeHeadHas(el); })), lksArrangeToolItems().filter(function (el) { return !lksArrangeHeadHas(el); })));
         } else {
             lksArrangeHeldRows = null;
+            lksArrangeHeadFromTokens([], lksArrangeToolItems());
             lksArrangePack();
         }
         lksShadeApply(saved);
+        lksHideApply(saved);
         lksArrangeReady = true;
         lksFitSingleIcons();
+        if (saved && saved.toolRows) lksArrangeSave();
     }
 
     function lksArrangePinModes() {
@@ -5211,20 +5924,21 @@
     var lksFitTries = 0;
 
     function lksFitSingleIcons() {
-        var buttons = document.querySelectorAll("#toolRow > .icon-btn, #toolRow > .tool-seg .icon-btn, #layerModes > .icon-btn, #exprRow > .icon-btn");
+        var buttons = document.querySelectorAll("#toolRow > .icon-btn, #toolRow > .tool-seg .icon-btn, #layerModes .icon-btn, #exprRow > .icon-btn");
         var i, btn, svg, box, stroke, pad, side, inner, span, viewW, viewH, grouped, standalone, refBtn, drawW, drawH, maxW;
         var waiting = false;
         if (!lksLayers()) return;
         for (i = 0; i < buttons.length; i++) {
             btn = buttons[i];
             if (btn.hidden || btn.id === "picturesOpen") continue;
+            if (btn.parentNode && btn.parentNode.getAttribute && btn.parentNode.getAttribute("data-lks") === "time") continue;
             svg = btn.querySelector("svg");
             if (!svg) continue;
             if (!svg.getAttribute("data-vb")) svg.setAttribute("data-vb", svg.getAttribute("viewBox") || "0 0 24 24");
             svg.setAttribute("viewBox", svg.getAttribute("data-vb"));
             side = Math.min(btn.clientWidth, btn.clientHeight);
-            grouped = !!(btn.parentNode && btn.parentNode.classList && btn.parentNode.classList.contains("tool-seg") && btn.parentNode.parentNode && btn.parentNode.parentNode.id === "toolRow");
-            standalone = !!(btn.parentNode && btn.parentNode.id === "toolRow");
+            grouped = !!(btn.parentNode && btn.parentNode.classList && btn.parentNode.classList.contains("tool-seg") && btn.parentNode.parentNode && (btn.parentNode.parentNode.id === "toolRow" || btn.parentNode.parentNode.id === "layerModes"));
+            standalone = !!(btn.parentNode && (btn.parentNode.id === "toolRow" || btn.parentNode.id === "layerModes"));
             if (grouped) {
                 refBtn = document.querySelector("#toolRow > .icon-btn");
                 if (refBtn) side = Math.min(refBtn.clientWidth, refBtn.clientHeight);
@@ -5250,7 +5964,7 @@
             viewH = box.height + pad * 2;
             svg.setAttribute("viewBox", (box.x - pad) + " " + (box.y - pad) + " " + viewW + " " + viewH);
             svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-            inner = Math.max(8, side - (btn.id === "layerChain" ? 8 : btn.id === "layerReverse" ? 13 : 14));
+            inner = Math.max(8, side - 14);
             span = Math.max(viewW, viewH);
             if (btn.id === "exprRemove" || btn.id === "exprFindReplace") span = viewH;
             if ((grouped || standalone) && viewW > viewH) span = viewH;
@@ -5415,7 +6129,7 @@
                 closeBand();
                 continue;
             }
-            usable = el === dragEl || (el.getAttribute && el.getAttribute("data-arrange")) || (el.classList && el.classList.contains("lks-slot"));
+            usable = el === dragEl || (el.getAttribute && el.getAttribute("data-arrange")) || (el.classList && (el.classList.contains("lks-slot") || el.classList.contains("lks-col-pad")));
             if (!usable) continue;
             box = el.getBoundingClientRect();
             if (!band) band = { top: box.top, bottom: box.bottom, left: box.left, right: box.right, items: [], rowIndex: rowIndex };
@@ -5462,7 +6176,7 @@
         var overflow = [];
         var used = 0;
         var i;
-        if (fullBlock || (row.length === 1 && lksArrangeSpan(row[0]) === 6)) {
+        if (fullBlock || (row.length === 1 && lksArrangeSpan(row[0]) === LKS_BLOCK)) {
             rows.splice(side === "after" ? index + 1 : index, 0, [block]);
             return index;
         }
@@ -5474,7 +6188,7 @@
             left.push(block);
             used = 3;
             for (i = 0; i < row.length; i++) {
-                if (used + lksArrangeSpan(row[i]) <= 6) {
+                if (used + lksArrangeSpan(row[i]) <= lksArrangeCols()) {
                     left.push(row[i]);
                     used += lksArrangeSpan(row[i]);
                 } else overflow.push(row[i]);
@@ -5504,7 +6218,7 @@
         var used = 0;
         var i;
         var overflow = [];
-        if (row.length === 1 && lksArrangeSpan(row[0]) === 6) {
+        if (row.length === 1 && lksArrangeSpan(row[0]) === LKS_BLOCK) {
             rows.splice(afterBlock ? index + 1 : index, 0, [block]);
             return;
         }
@@ -5518,7 +6232,7 @@
             at = i + 1;
         }
         row.splice(at, 0, block);
-        while (lksArrangeRowSpan(row) > 6 && row.length) overflow.unshift(row.pop());
+        while (lksArrangeRowSpan(row) > lksArrangeCols() && row.length) overflow.unshift(row.pop());
         rows[index] = row;
         if (overflow.length) {
             if (index + 1 < rows.length) rows[index + 1] = overflow.concat(rows[index + 1]);
@@ -5530,6 +6244,8 @@
         var row = document.getElementById("toolRow");
         var rect, bands, target, rows, before, span, col, gone, index, slots, hit, i, moved, sourceCol, sourceRow, placed;
         if (!row || !dragEl) return false;
+        if (lksArrangeDropHead(x, y, dragEl)) return true;
+        lksArrangeRemoveHead(dragEl);
         rect = row.getBoundingClientRect();
         if (x < rect.left - 8 || x > rect.right + 8 || y < rect.top - 8 || y > rect.bottom + 8) return false;
         bands = lksArrangeBands(dragEl);
@@ -5542,18 +6258,13 @@
         index = target.rowIndex;
         if (index < 0) index = 0;
         if (index >= rows.length) index = rows.length - 1;
-        col = Math.floor((x - rect.left) / Math.max(1, rect.width / 6));
-        if (col < 0) col = 0;
-        if (col > 5) col = 5;
-        if (span === 2 && col > 4) col = 4;
-        if (span === 3) col = col < 3 ? 0 : 3;
-        if (span === 6) col = 0;
-        if (span === 6) {
-            if (lksArrangeRowEmpty(rows[index])) {
-                lksArrangePlaceSlot(rows[index], 0, dragEl);
+        col = lksArrangeDropCol(x, rect, span);
+        if (span === LKS_BLOCK) {
+            if (lksArrangeRowEmpty(rows[index]) || lksArrangeSlotOpen(rows[index], col, LKS_BLOCK)) {
+                lksArrangePlaceSlot(rows[index], col, dragEl);
             } else {
                 slots = lksArrangeEmptySlots();
-                lksArrangePlaceSlot(slots, 0, dragEl);
+                lksArrangePlaceSlot(slots, col, dragEl);
                 rows.splice(y < target.mid ? index : index + 1, 0, slots);
             }
         } else {
@@ -5600,7 +6311,7 @@
         var r, col, placed = false;
         r = rows.length - 1;
         if (r >= 0) {
-            for (col = 0; col < 6; col++) {
+            for (col = 0; col < lksArrangeCols(); col++) {
                 if (!lksArrangeSlotOpen(rows[r], col, 1)) continue;
                 lksArrangePlaceSlot(rows[r], col, gap);
                 placed = true;
@@ -5677,6 +6388,7 @@
         drag.el.style.pointerEvents = "";
         drag.el = group;
         drag.promoted = true;
+        drag.grabDX = drag.x - group.getBoundingClientRect().left;
         drag.shade = null;
         group.classList.add("is-dragging");
         group.style.pointerEvents = "none";
@@ -5692,10 +6404,11 @@
     }
 
     function lksArrangeEnd(commit) {
-        var el, moved, shade;
+        var el, moved, shade, hideRestore;
         if (!lksArrangeDrag) return;
         el = lksArrangeDrag.el;
         shade = lksArrangeDrag.shade;
+        hideRestore = lksArrangeDrag.hideRestore;
         moved = !!(commit && lksArrangeDrag.on && lksArrangeDrag.moved);
         if (commit && lksArrangeDrag.on && el && el.parentNode && el.parentNode.id === "toolRow") {
             if (lksArrangeDropTool(lksArrangeDrag.lastX, lksArrangeDrag.lastY, el)) moved = true;
@@ -5718,6 +6431,8 @@
             lksSyncAnchor();
         } else if (commit && el && lksArrangeIsGap(el)) {
             lksArrangeRemoveGap(el);
+        } else if (commit && hideRestore) {
+            lksHideToggle(hideRestore);
         } else if (commit && shade) {
             lksShadeToggle(shade);
         }
@@ -5772,20 +6487,33 @@
     function onLksArrangeBlur() { lksArrangeEnd(!!(lksArrangeDrag && lksArrangeDrag.on)); }
 
     function onLksArrangeDown(e) {
-        var el;
+        var el, hideEl;
         if (!lksLayers() || !lksEditing || e.button !== 0 || lksArrangeDrag) return;
         if (!e.target || !e.target.closest) return;
-        if (e.target.closest("#lksEdit, #lksArrangeReset, #lksArrangeGap, input, textarea")) return;
+        if (e.target.closest("#lksEdit, #lksArrangeReset, #lksArrangeGap, #lksArrangeWide, #lksArrangeDown, #lksArrangeWideOff, input, textarea")) return;
+        if (e.target.closest(".lks-col-pad .lks-slot-x")) {
+            e.preventDefault();
+            lksArrangePadRemove(e.target.closest(".lks-col-pad"));
+            return;
+        }
         if (e.target.closest(".lks-slot-x")) {
             e.preventDefault();
             lksArrangeRemoveGap(e.target.closest(".lks-slot"));
+            return;
+        }
+        if (e.target.closest(".lks-hide-x")) {
+            e.preventDefault();
+            e.stopPropagation();
+            hideEl = lksHideHost(e.target.closest(".lks-hide-x").parentNode);
+            if (hideEl) lksHideToggle(hideEl);
             return;
         }
         el = lksArrangeUnit(e.target);
         if (!el || !document.getElementById("lksBlock").contains(el)) return;
         e.preventDefault();
         if (lksArrangeTimeGroup(el)) return;
-        lksArrangeDrag = { el: el, shade: lksShadeButton(e.target), x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, on: false, hit: null, moved: false };
+        hideEl = lksHideRestoreTarget(e.target);
+        lksArrangeDrag = { el: el, shade: lksShadeButton(e.target), hideRestore: hideEl, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, grabDX: e.clientX - el.getBoundingClientRect().left, on: false, hit: null, moved: false };
         document.addEventListener("mousemove", onLksArrangeMove);
         document.addEventListener("mouseup", onLksArrangeUp);
         document.addEventListener("pointermove", onLksArrangeMove);
@@ -5798,7 +6526,7 @@
         if (!lksLayers() || !lksEditing) return;
         t = e.target;
         if (!t || !t.closest || !t.closest("#lksBlock")) return;
-        if (t.closest("#lksEdit, #lksArrangeReset, #lksArrangeGap, input, textarea")) return;
+        if (t.closest("#lksEdit, #lksArrangeReset, #lksArrangeGap, #lksArrangeWide, #lksArrangeDown, #lksArrangeWideOff, input, textarea")) return;
         e.preventDefault();
         e.stopPropagation();
     }
@@ -5808,7 +6536,10 @@
         try { localStorage.removeItem(LKS_ARRANGE_KEY); } catch (eReset) {}
         try { localStorage.removeItem(LKS_KEY); } catch (eLks) {}
         lksArrangeHeldRows = null;
+        lksArrangeHead = null;
+        lksArrangeSetCols(LKS_BASE_COLS);
         lksApply(lksCopyFactory());
+        lksHideApply(lksArrangeFactory());
     }
 
     function setupLks() {
@@ -5837,6 +6568,18 @@
                 if (!lksEditing) return;
                 lksArrangeAddGap();
             });
+            if (document.getElementById("lksArrangeWide")) document.getElementById("lksArrangeWide").addEventListener("click", function () {
+                if (!lksEditing) return;
+                lksArrangeAddCol();
+            });
+            if (document.getElementById("lksArrangeWideOff")) document.getElementById("lksArrangeWideOff").addEventListener("click", function () {
+                if (!lksEditing) return;
+                lksArrangeRemoveCol();
+            });
+            if (document.getElementById("lksArrangeDown")) document.getElementById("lksArrangeDown").addEventListener("click", function () {
+                if (!lksEditing) return;
+                lksArrangeAddRow();
+            });
             block.addEventListener("mousedown", onLksArrangeDown);
             block.addEventListener("dragstart", function (e) {
                 if (!lksEditing) return;
@@ -5855,7 +6598,7 @@
     var DETACH_GEN = String(Date.now()) + "-" + Math.random().toString(36).slice(2);
     var liveDetached = {};
     var leaving = false;
-    var TOOL_IDS = ["main", "layers", "markers", "grid", "zones", "loop", "wiggle", "spring", "rail", "tween", "fly", "align", "slider", "carousel", "hevc", "cards", "filter", "captions", "dup", "sound"];
+    var TOOL_IDS = ["main", "layers", "markers", "grid", "zones", "loop", "wiggle", "spring", "rail", "tween", "fly", "align", "slider", "carousel", "hevc", "cards", "filter", "emoji", "captions", "dup", "sound"];
     var tabDrag = null;
     var tabClickSuppress = false;
 

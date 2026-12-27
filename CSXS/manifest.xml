@@ -1,43 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<ExtensionManifest Version="7.0" ExtensionBundleId="com.zwissknife" ExtensionBundleVersion="1.0.0"
+<ExtensionManifest Version="7.0" ExtensionBundleId="com.zwissknife" ExtensionBundleVersion="1.1.0"
     ExtensionBundleName="ZwissKnife" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <ExtensionList>
-        <Extension Id="com.zwissknife.panel" Version="0.1.0" />
-        <Extension Id="com.zwissknife.main" Version="0.1.0" />
-        <Extension Id="com.zwissknife.markers" Version="0.1.0" />
-        <Extension Id="com.zwissknife.grid" Version="0.1.0" />
-        <Extension Id="com.zwissknife.zones" Version="0.1.0" />
-        <Extension Id="com.zwissknife.loop" Version="0.1.0" />
-        <Extension Id="com.zwissknife.wiggle" Version="0.1.0" />
-        <Extension Id="com.zwissknife.spring" Version="0.1.0" />
-        <Extension Id="com.zwissknife.rail" Version="0.1.0" />
-        <Extension Id="com.zwissknife.tween" Version="0.1.0" />
-        <Extension Id="com.zwissknife.fly" Version="0.1.0" />
-        <Extension Id="com.zwissknife.layers" Version="0.1.0" />
-        <Extension Id="com.zwissknife.align" Version="0.1.0" />
-        <Extension Id="com.zwissknife.slider" Version="0.1.0" />
-        <Extension Id="com.zwissknife.carousel" Version="0.1.0" />
-        <Extension Id="com.zwissknife.hevc" Version="0.1.0" />
-        <Extension Id="com.zwissknife.cards" Version="0.1.0" />
-        <Extension Id="com.zwissknife.filter" Version="0.1.0" />
-        <Extension Id="com.zwissknife.captions" Version="0.1.0" />
-        <Extension Id="com.zwissknife.dup" Version="0.1.0" />
-        <Extension Id="com.zwissknife.duplayers" Version="0.1.0" />
-        <Extension Id="com.zwissknife.findeffects" Version="0.1.0" />
-        <Extension Id="com.zwissknife.exportcomps" Version="0.1.0" />
-        <Extension Id="com.zwissknife.screenshot" Version="0.1.0" />
-        <Extension Id="com.zwissknife.expression" Version="0.1.0" />
-        <Extension Id="com.zwissknife.findexpr" Version="0.1.0" />
-        <Extension Id="com.zwissknife.delayer" Version="0.1.0" />
-        <Extension Id="com.zwissknife.bounce" Version="0.1.0" />
-        <Extension Id="com.zwissknife.findtext" Version="0.1.0" />
-        <Extension Id="com.zwissknife.fonts" Version="0.1.0" />
-        <Extension Id="com.zwissknife.splittext" Version="0.1.0" />
-        <Extension Id="com.zwissknife.reveal" Version="0.1.0" />
-        <Extension Id="com.zwissknife.highlight" Version="0.1.0" />
-        <Extension Id="com.zwissknife.objects" Version="0.1.0" />
-        <Extension Id="com.zwissknife.sound" Version="0.1.0" />
-        <Extension Id="com.zwissknife.pictures" Version="0.1.0" />
+        <Extension Id="com.zwissknife.panel" Version="1.1.0" />
+        <Extension Id="com.zwissknife.main" Version="1.1.0" />
+        <Extension Id="com.zwissknife.markers" Version="1.1.0" />
+        <Extension Id="com.zwissknife.grid" Version="1.1.0" />
+        <Extension Id="com.zwissknife.zones" Version="1.1.0" />
+        <Extension Id="com.zwissknife.loop" Version="1.1.0" />
+        <Extension Id="com.zwissknife.wiggle" Version="1.1.0" />
+        <Extension Id="com.zwissknife.spring" Version="1.1.0" />
+        <Extension Id="com.zwissknife.rail" Version="1.1.0" />
+        <Extension Id="com.zwissknife.tween" Version="1.1.0" />
+        <Extension Id="com.zwissknife.fly" Version="1.1.0" />
+        <Extension Id="com.zwissknife.layers" Version="1.1.0" />
+        <Extension Id="com.zwissknife.align" Version="1.1.0" />
+        <Extension Id="com.zwissknife.slider" Version="1.1.0" />
+        <Extension Id="com.zwissknife.carousel" Version="1.1.0" />
+        <Extension Id="com.zwissknife.hevc" Version="1.1.0" />
+        <Extension Id="com.zwissknife.cards" Version="1.1.0" />
+        <Extension Id="com.zwissknife.filter" Version="1.1.0" />
+        <Extension Id="com.zwissknife.emoji" Version="1.1.0" />
+        <Extension Id="com.zwissknife.captions" Version="1.1.0" />
+        <Extension Id="com.zwissknife.dup" Version="1.1.0" />
+        <Extension Id="com.zwissknife.duplayers" Version="1.1.0" />
+        <Extension Id="com.zwissknife.findeffects" Version="1.1.0" />
+        <Extension Id="com.zwissknife.exportcomps" Version="1.1.0" />
+        <Extension Id="com.zwissknife.screenshot" Version="1.1.0" />
+        <Extension Id="com.zwissknife.expression" Version="1.1.0" />
+        <Extension Id="com.zwissknife.findexpr" Version="1.1.0" />
+        <Extension Id="com.zwissknife.delayer" Version="1.1.0" />
+        <Extension Id="com.zwissknife.bounce" Version="1.1.0" />
+        <Extension Id="com.zwissknife.findtext" Version="1.1.0" />
+        <Extension Id="com.zwissknife.fonts" Version="1.1.0" />
+        <Extension Id="com.zwissknife.splittext" Version="1.1.0" />
+        <Extension Id="com.zwissknife.reveal" Version="1.1.0" />
+        <Extension Id="com.zwissknife.highlight" Version="1.1.0" />
+        <Extension Id="com.zwissknife.objects" Version="1.1.0" />
+        <Extension Id="com.zwissknife.sound" Version="1.1.0" />
+        <Extension Id="com.zwissknife.pictures" Version="1.1.0" />
+        <Extension Id="com.zwissknife.card" Version="1.1.0" />
     </ExtensionList>
     <ExecutionEnvironment>
         <HostList>
@@ -511,6 +513,31 @@
                 </UI>
             </DispatchInfo>
         </Extension>
+        <Extension Id="com.zwissknife.emoji">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/index.html</MainPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Panel</Type>
+                    <Menu>ZK · Emoji</Menu>
+                    <Geometry>
+                        <Size><Height>590</Height><Width>400</Width></Size>
+                        <MinSize><Height>220</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>1600</Height><Width>900</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
         <Extension Id="com.zwissknife.captions">
             <DispatchInfo>
                 <Resources>
@@ -757,6 +784,31 @@
                         <Size><Height>360</Height><Width>320</Width></Size>
                         <MinSize><Height>320</Height><Width>280</Width></MinSize>
                         <MaxSize><Height>520</Height><Width>480</Width></MaxSize>
+                    </Geometry>
+                </UI>
+            </DispatchInfo>
+        </Extension>
+        <Extension Id="com.zwissknife.card">
+            <DispatchInfo>
+                <Resources>
+                    <MainPath>./client/card.html</MainPath>
+                    <ScriptPath>./host/index.jsx</ScriptPath>
+                    <CEFCommandLine>
+                        <Parameter>--allow-file-access-from-files</Parameter>
+                        <Parameter>--allow-file-access</Parameter>
+                        <Parameter>--enable-nodejs</Parameter>
+                        <Parameter>--mixed-context</Parameter>
+                    </CEFCommandLine>
+                </Resources>
+                <Lifecycle>
+                    <AutoVisible>false</AutoVisible>
+                </Lifecycle>
+                <UI>
+                    <Type>Modeless</Type>
+                    <Geometry>
+                        <Size><Height>318</Height><Width>320</Width></Size>
+                        <MinSize><Height>300</Height><Width>280</Width></MinSize>
+                        <MaxSize><Height>420</Height><Width>420</Width></MaxSize>
                     </Geometry>
                 </UI>
             </DispatchInfo>

@@ -1,8 +1,7 @@
-ZwissKnife third-party notices
-==============================
+ZwissKnife includes third-party open-source assets:
 
-This panel includes icon paths from:
-
-- Material Design Icons (Pictogrammers)
-  Apache License 2.0
-  https://pictogrammers.com/library/mdi/
+- Material Design Icons (Pictogrammers) - Apache License 2.0 (https://pictogrammers.com/library/mdi/)
+- Tabler Icons - MIT License (https://tabler.io/icons)
+- Lucide Icons - ISC License (https://lucide.dev/)
+- Google Noto Emoji (optional asset pack) - Apache License 2.0 (https://github.com/googlefonts/noto-emoji)
+- Twemoji (optional asset pack) - CC-BY 4.0 (https://github.com/jdecked/twemoji)

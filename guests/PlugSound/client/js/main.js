@@ -1187,7 +1187,7 @@
     function legacyLibraryStorePath() {
         var docs = documentsPath();
         if (!docs) return "";
-        return joinPath(docs, "Boombox/plugsound.json");
+        return "";
     }
 
     function parseStore(raw) {
@@ -1315,7 +1315,7 @@
             storeBroken = true;
             return null;
         }
-        /* A library copy can include the old Boombox file. Use it only to fill a settings
+        /* Legacy settings merge helper:
            file that already exists on this computer and has not been moved yet. */
         if (disk && !disk.storeRev) {
             var legacy = legacyStoreIfLocal();

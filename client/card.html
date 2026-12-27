@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Card</title>
+    <link rel="stylesheet" href="./css/styles.css?v=322" />
+    <link rel="stylesheet" href="./css/kit.css?v=44" />
+</head>
+<body class="dup-window kit-window card-window">
+    <div class="dup-card kit-card card-card">
+        <div class="card-box">
+            <div class="card-name" id="cdLayer">Select the front layer</div>
+            <div class="card-row">
+                <span>Thickness</span>
+                <input id="cdThick" type="range" min="1" max="80" step="1" value="10" />
+                <input id="cdThickNum" type="text" inputmode="numeric" value="10" autocomplete="off" spellcheck="false" />
+            </div>
+            <label class="card-back">
+                <span>Back</span>
+                <select id="cdBack"></select>
+            </label>
+            <label class="card-check">
+                <input id="cdBackFlip" type="checkbox" checked />
+                <span>Back Flip</span>
+            </label>
+            <label class="card-check">
+                <input id="cdFlipV" type="checkbox" />
+                <span>Flip Vertical</span>
+            </label>
+        </div>
+        <button type="button" class="apply-btn card-go" id="cdApply">Card</button>
+        <div id="cdStatus" class="status dup-status"></div>
+    </div>
+    <script src="./js/CSInterface.js?v=2"></script>
+    <script src="./js/host-guard.js?v=2" data-probe="swissCardInfo"></script>
+    <script src="./js/kit-win.js?v=1"></script>
+    <script src="./js/card-volume.js?v=9"></script>
+    <script src="./js/card.js?v=5"></script>
+</body>
+</html>
