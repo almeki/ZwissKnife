@@ -107,13 +107,15 @@ ZwissKnife brings 21 After Effects tools together in one dockable CEP panel for 
 3. Fully quit After Effects and open it again.
 4. Open **Window -> Extensions -> ZwissKnife**.
 
-*(Note: on macOS, if you also want the native `ZK Extrude` C++ plug-in installed automatically, use Option 2 with `install.sh`, or copy `native/ZKExtrude.plugin` from `ZwissKnife-v1.1.0.zip` into `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/`.)*
+On macOS, the `.zxp` package includes the native `ZKExtrude.plugin` effect. The first time you open ZwissKnife, the panel copies it automatically into `~/Library/Application Support/Adobe/Common/Plug-ins/7.0/MediaCore/`. After Effects loads plug-ins only at startup, so if `ZK Extrude` asks for a restart, quit After Effects and open it again once. After that, the button works normally.
+
+If you prefer `ZK Extrude` to work on the very first click, use Option 2 on macOS: `install.sh` puts the plug-in in place before you launch After Effects.
 
 ### Option 2: Manual ZIP installer (`install.sh` / `install.bat`)
 
 Download **`ZwissKnife-v1.1.0.zip`** from [GitHub Releases](https://github.com/almeki/ZwissKnife/releases/latest) and extract the archive first.
 
-- **macOS:** Open **Terminal**, type `bash ` (with a trailing space), drag `install.sh` into the Terminal window, and press **Return**. This installs both the CEP panel and the native `ZKExtrude.plugin` effect.
+- **macOS:** Open **Terminal**, type `bash ` (with a trailing space), drag `install.sh` into the Terminal window, and press **Return**. This installs both the CEP panel and the native `ZKExtrude.plugin` effect before you launch After Effects, so `ZK Extrude` works on the very first click after the restart below.
 - **Windows:** Extract the whole ZIP archive first (do not run from inside the ZIP), open the `ZwissKnife` folder, and double-click `install.bat`. If Windows SmartScreen shows *"Windows protected your PC"*, click **More info -> Run anyway**.
 
 Then fully quit After Effects, reopen it, and go to **Window -> Extensions -> ZwissKnife**.
@@ -133,7 +135,7 @@ The **Emoji** panel supports Google Noto Emoji, Twemoji, and your own custom PNG
 
 ### Platform notes
 
-- **ZK Extrude native plug-in:** macOS only (installed automatically by `install.sh`).
+- **ZK Extrude native plug-in:** macOS only. It is installed automatically by `install.sh`, or by the panel itself the first time you open ZwissKnife after a `.zxp` install (restart After Effects once to activate it).
 - **Screen eyedropper (Main & Slider):** macOS only; uses the native `NSColorSampler` via `/usr/bin/swift` (requires Xcode Command Line Tools: `xcode-select --install`). The built-in HSV color picker and HEX input work on both macOS and Windows.
 - **HEVC panel:** macOS only.
 
